@@ -1,0 +1,15 @@
+{
+  "groups": [
+    {
+      "key": "desktop|-|-",
+      "signature": "6345f95a",
+      "head": "c823cbd991af9bf11ba829ad52076221808564dd",
+      "at": "2026-11-16T14:28:00.855Z",
+      "captureIds": [
+        "4fc18a528a6d",
+        "19d1e66e05c6"
+      ],
+      "videoId": "aa0070a756a1"
+    }
+  ]
+}

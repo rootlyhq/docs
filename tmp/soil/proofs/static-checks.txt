@@ -1,0 +1,13 @@
+bytes 134730
+details 12 open: 0
+tables 4
+tables inside details 4
+viewport False charset False
+purple tokens True
+file:line links 0
+playground True
+Conclusion True
+adding-tools True
+hypothesis True
+SurfaceRenderer True
+not measured here True

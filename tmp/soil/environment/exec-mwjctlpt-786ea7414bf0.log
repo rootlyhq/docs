@@ -1,0 +1,2 @@
+ls: cannot access '/workspace/rootly/node_modules/playwright-core/package.json': No such file or directory
+ls: cannot access '/workspace/rootly/node_modules/@playwright': No such file or directory

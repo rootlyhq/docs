@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "frozenAt": "2026-11-16T10:03:40.319Z",
+  "step": "context",
+  "head": {
+    "ticket": "create-a-new-research-artifact-for-standardizing",
+    "title": "Research artifact: standardizing and revamping our AI foundations (AI Foundation vs AI-SRE)",
+    "summary": "Ticketless analysis. Produce a NEW, interactive, purple, high-signal research artifact comparing the two AI variants in the rootly monolith (general AI Foundation assistant vs AI-SRE) from current code, and a concrete low-maintenance path to one shared brain (contracts, policy, runtime primitives), capabilities enabled by config, domain packs (AI-SRE keeps its parallel-hypothesis RCA workflow), and thin per-surface renderers/prose. All backing tables live behind closed expanders. No product code changes or PRs; the deliverable is a published page and its URL."
+  },
+  "ask": {
+    "text": "ok i need an artifact of a research that you will do for standardazing and revamping our AI foundations. Note we have two variants i would say which i want you to visualize and plot on charts/graphs/uml/arch diagrams between AI foundation and AI-SRE.\n\nEssentially i want to have 1 brain with many surfaces very quick adaptability when it comes to what is enabled where(i.e everyone gets whatthe brain can do with a simple config flag). Then we have formating and prose per surface, web can rendercards vs slakc blocks etc. \n\nAll that should be super easy to add/do maintain. Purple colorscheme, high signal ,hide any tables that back up your investigation i want to understand what we have and how to standardise it and make it one of the best ai foundation harnesses out there",
+    "additions": [
+      {
+        "at": "2026-11-16T09:58:41.093Z",
+        "kind": "relay",
+        "role": "operator",
+        "text": "Create a NEW research artifact for standardizing and revamping our AI foundations. This is ticketless ANALYSIS and a visual research deliverable, not a production incident, not implementation, no product code changes or PRs.\n\nHuman's request verbatim:\n\"ok i need an artifact of a research that you will do for standardazing and revamping our AI foundations. Note we have two variants i would say which i want you to visualize and plot on charts/graphs/uml/arch diagrams between AI foundation and AI-SRE.\n\nEssentially i want to have 1 brain with many surfaces very quick adaptability when it comes to what is enabled where(i.e everyone gets whatthe brain can do with a simple config flag). Then we have formating and prose per surface, web can rendercards vs slakc blocks etc.\n\nAll that should be super easy to add/do maintain. Purple colorscheme, high signal ,hide any tables that back up your investigation i want to understand what we have and how to standardise it and make it one of the best ai foundation harnesses out there\"\n\nOUTCOME: an evidence-backed, polished, interactive purple research artifact showing what exists in AI Foundation versus AI-SRE today, and a concrete low-maintenance path to one shared brain, capabilities enabled by configuration, domain-specific orchestration where needed, and surface-specific prose/rendering. Publish the artifact/page and return its URL. This ChatGPT operator cannot itself publish claude.ai artifacts; publish from your Claude lane if supported, otherwise publish a Soil page/downloadable HTML and clearly state that limitation. Create a new artifact; don't overwrite prior artifacts.\n\nDiscovery already done:\n- search_lanes found earlier agent usage/signal analytics artifact lanes john-s-original-ask-verbatim-ok-2f3034 and john-s-ask-verbatim-design-the-a-9430eb. Their logs show usage categorization and artifact redesign, not this architecture standardization ask. Do not resume or modify them. Prior analytics can be a source only if accessible and relevant; verify source freshness and access.\n- KB decisions/foundation-surface-pattern-locked-in-message-foundation-json-surface-renders.md: accepted target user message → foundation (surface-aware) → JSON → surface renders. Known documentation gap. Extend core tools rather than bypassing foundation.\n- KB decisions/ai-sre-builds-on-the-existing-in-house-harness-opensre-fork-rejected.md: AI-SRE on existing harness, with context management, tool search, summarization, tenant isolation, guardrails. Python second deployable versus Ruby integration and enabling MCP were unresolved in that historical meeting, not necessarily current.\n- KB decisions/ai-foundations-why-it-exists-and-ruby-llm-chosen-over-langgraph-js.md: March historical choice single gateway in monolith, RubyLLM, file-based prompts and evals; 6 separate clients was historical, NOT a verified current count.\n- KB repos/rootly/wiki/slack-ai-agent-and-canvases.md generated Nov 10 at e940133ca89d has source links to app/services/ai/sre/slack_stream.rb, app/builders/ai_sre/{investigating_message,completed_message}.rb, app/services/ai/agent/sre/progressive/{state,causal_progress_controller}.rb, docs/slack-agent-channel-access.md, docs/slack-mcp.md, docs/testing/slack-non-incident-agent-qa.md.\n- Historical Slack gates: ai-agent-outside-incidents, config_slack_ai_assistant_enabled, config_ai_enabled. Slack MCP allowlist and kill switch. Validate current state.\n- find_repo on generic original ask could not identify distinctive identifiers; use these concrete paths/classes to resolve relevant repositories. Read related repos only as evidence necessary for this ONE research deliverable. No separate implementation lanes.\n\nRESEARCH:\nRead current code, architecture docs, KB and relevant team decisions; record commit/time and cite files+lines. Trace both variants end-to-end: ingress, identity/tenant/auth context, gateway/model clients, agent loops, prompts, capabilities/tools and MCP, context/memory, workflow state/background jobs, events/structured output, streams, surface adapters, config/flags, evals/observability/cost. Distinguish verified current behavior, historical decisions, unknowns and recommendations. Don't assume that AI-SRE must lose specialized parallel-hypothesis/RCA workflow to share a foundation. Compare keeping distinct products on shared core against duplicated independent brains with evidence. Evaluate lightweight in-house extension versus external framework only when useful; avoid a framework rewrite by default.\n\nDESIGN THE TARGET:\nOne brain is a shared set of contracts, policy and runtime primitives, not one global model session or shared cross-tenant memory. Capability registry with typed input/output, tool discovery, requirements and effects; single policy/config resolver for tenant/user/role/surface entitlement/rollout/integration availability with explicit precedence, fail-closed authorization and why-disabled diagnostics. A config flag enables eligible capability, never bypasses permissions or risk/approval requirements. Define shared request context, versioned response/event envelope (content/evidence/actions/progress/errors), domain packs (general foundation and AI-SRE), thin renderers for web cards and Slack Block Kit and prose profiles. Show streaming/reconnect, cancellation, retries/idempotency, schema evolution, fallbacks and errors at useful depth. Keep prose, presentation and business logic ownership clear; preserve evidence/action semantics. Include a concrete configuration example and one capability rendered on web and Slack from the same semantic payload. Show exactly how engineers add a capability or a new surface with minimal touched components and contract/eval checks.\n\nVISUAL DELIVERABLE:\nPurple palette, high signal, excellent hierarchy, accessible contrast, responsive. One integrated evidence pool across sources; compare AI Foundation and AI-SRE together. Main narrative uses diagrams/cards and charts, not exposed research tables. Put ALL supporting tables/inventories/methodology/source details behind closed-by-default expanders or drawer, while keeping concise clickable evidence near claims. Include current-state side-by-side architecture, target shared-core architecture, request/event sequence UML, capability→policy→surface flow, interactive config/surface example and phased migration/dependency diagram. Charts must use measured data with denominators/time windows/labels; use qualitative diagrams when measurements aren't available. No fabricated scores or savings. Distinguish conceptual sample UI from existing product screenshots.\n\nConclude with evidence-backed required/optional/unnecessary changes, pragmatic phased migration retaining behavior, clear acceptance criteria/evals, major unresolved decisions, and useful metrics to track (capability parity/config drift, add-capability/add-surface effort, answer/task success, latency/cost, safety/reliability). Explain trade-offs and what should stay AI-SRE-specific. Research only; no human deploy step is needed for this deliverable. Check rendered artifact responsiveness/diagrams/interactions, citations and no uncaveated unsupported claims. Publish final URL and concise findings.",
+        "author": "operator"
+      },
+      {
+        "author": "the operator",
+        "role": "operator",
+        "kind": "answer",
+        "text": "Should the artifact include live usage/latency/cost metrics (Braintrust/Datadog/Metabase) or only repo-measured inventory data? → go with: Repo-measured inventory only (counts at commit 8c81596327); runtime usage, latency, cost and success rates are shown as 'not measured here' placeholders with the proposed metric definitions, since prior analytics lanes are out of scope and freshness/access is unverified. Reason: the ask is an architecture and configuration standardization research artifact, including surface rendering and migration, and does not request a live analytics study. I read the lane's code-inventory findings and the KB decisions decisions/foundation-surface-pattern-locked-in-message-foundation-json-surface-renders.md and decisions/ai-sre-builds-on-the-existing-in-house-harness-opensre-fork-rejected.md; both support the architecture scope. The code-linked KB repos/rootly/wiki/ai-knowledge-and-telemetry-sources.md documents instrumentation, not measured live results. Cite inventory counting methods and commit; describe existing instrumentation separately from proposed metric definitions. 'Not measured here' must not imply telemetry is absent or zero, and inventory counts must not be used to claim runtime performance or savings.",
+        "at": "2026-11-16T10:02:46.937Z"
+      },
+      {
+        "author": "the operator",
+        "role": "operator",
+        "kind": "answer",
+        "text": "Which repo is the primary subject: rootlyhq/rootly (monolith) while this lane checkout is rootlyhq/docs? → go with: rootlyhq/rootly at /workspace/attached/rootly is read-only evidence; no repo is changed and the lane checkout (docs) is untouched. Reason: the requested deliverable is a new architecture research artifact comparing AI Foundation and AI-SRE, not product implementation or a repository PR. The lane findings locate both systems in the monolith, and GitHub confirms app/services/ai/agent/sre.rb at inventory commit 8c81596327 defines Ai::Agent::Sre < Ai::Agent::Base. KB domains/ai-infrastructure/ai-architecture-overview.md locates the foundation under app/services/ai; decisions/foundation-surface-pattern-locked-in-message-foundation-json-surface-renders.md establishes the shared Foundation-to-JSON-to-surface target. Use pinned code as current implementation evidence; the overview explicitly contains historical Router paths, so do not repeat those as current. Keep the research/artifact scope and previously resolved inventory-only metrics scope.",
+        "at": "2026-11-16T10:03:15.933Z"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "id": "ac-1",
+      "text": "A NEW artifact is published (new URL, no existing artifact overwritten, not the two earlier analytics lanes' artifacts) and its URL is returned in the final report.",
+      "kind": "change",
+      "cites": "Publish the artifact/page and return its URL"
+    },
+    {
+      "id": "ac-2",
+      "text": "The page shows AI Foundation and AI-SRE side by side as one integrated comparison (current-state architecture diagram plus charts/graphs), traced across ingress, identity/tenant context, gateway/model client, agent loop, prompts, tools/MCP, context/memory, workflow state/jobs, events/streams, surface adapters, flags, evals/observability/cost, each claim tagged verified-current vs historical vs unknown vs recommendation, with file:line citations at the repo commit measured (8c81596327, 2026-11-14). Scope per operator answer: rootlyhq/rootly at /workspace/attached/rootly is read-only evidence at pinned commit 8c81596327; no repo is changed; the architecture overview's Router paths are historical and must not be presented as current.",
+      "kind": "change",
+      "cites": "visualize and plot on charts/graphs/uml/arch diagrams between AI foundation and AI-SRE"
+    },
+    {
+      "id": "ac-3",
+      "text": "A target 'one brain, many surfaces' architecture is shown as shared contracts/policy/runtime primitives (not one global model session or cross-tenant memory): capability registry, single policy/config resolver with explicit precedence, fail-closed auth and why-disabled diagnostics, shared request context, versioned response/event envelope, domain packs (general + AI-SRE), thin renderers; plus a capability -> policy -> surface flow diagram and a request/event sequence diagram (streaming/reconnect, cancellation, retries/idempotency, schema evolution, fallbacks, errors).",
+      "kind": "change",
+      "cites": "1 brain with many surfaces very quick adaptability when it comes to what is enabled where"
+    },
+    {
+      "id": "ac-4",
+      "text": "An interactive config example lets a viewer toggle a capability per surface/tenant and shows the resolved policy decision (enabled / why-disabled, with permissions and approval requirements never bypassed by the flag), and one capability is rendered on web (cards) and Slack (Block Kit) from the SAME semantic payload, labelled as a conceptual sample, not a product screenshot.",
+      "kind": "change",
+      "cites": "everyone gets whatthe brain can do with a simple config flag"
+    },
+    {
+      "id": "ac-5",
+      "text": "Per-surface formatting/prose ownership is explicit (what the brain, the prose profile and the renderer each own), grounded in the existing Ai::SurfaceRenderer / Ai::SurfaceFormatter / config/ai/guardrails.yml surfaces / %%%sentinel%%% mechanisms and the AI-SRE parallel Slack/Turbo path.",
+      "kind": "change",
+      "cites": "formating and prose per surface, web can rendercards vs slakc blocks etc"
+    },
+    {
+      "id": "ac-6",
+      "text": "The page shows exactly how an engineer adds a capability and adds a new surface (touched components, step count today from docs/ai/adding-tools.md vs target, contract/eval checks), and where AI-SRE stays specific (phased hypothesis fan-out, evidence archive, verdict) vs shared.",
+      "kind": "change",
+      "cites": "All that should be super easy to add/do maintain"
+    },
+    {
+      "id": "ac-7",
+      "text": "Purple palette, accessible contrast, responsive at ~400px and desktop with no horizontal body scroll; ALL research tables/inventories/methodology/source details are inside <details> expanders that are closed by default, with concise clickable evidence links near the claims; charts use measured data with denominators/commit/date labels, or qualitative diagrams where unmeasured; no fabricated scores or savings. Per operator answer: charts use repo-measured inventory only (counts at commit 8c81596327, with the counting method cited); runtime usage, latency, cost and success rates appear as 'not measured here' placeholders with proposed metric definitions, existing instrumentation described separately from proposed metrics, 'not measured here' never implies telemetry is absent or zero, and inventory counts are never used to claim runtime performance or savings.",
+      "kind": "change",
+      "cites": "Purple colorscheme, high signal ,hide any tables that back up your investigation"
+    },
+    {
+      "id": "ac-8",
+      "text": "The conclusion lists evidence-backed required / optional / unnecessary changes, a phased migration that retains current behavior, acceptance criteria and evals, unresolved decisions, trade-offs (shared core vs duplicated brains; in-house extension vs external framework, no framework rewrite by default), and metrics to track (capability parity/config drift, add-capability/add-surface effort, task success, latency/cost, safety/reliability).",
+      "kind": "change",
+      "cites": "make it one of the best ai foundation harnesses out there"
+    }
+  ],
+  "shipChecks": [],
+  "risk": {
+    "level": "medium",
+    "floor": "low",
+    "reasons": [],
+    "declared": null
+  },
+  "workKind": "document",
+  "changeKind": "chore",
+  "changeKindReason": "Research/visual deliverable, not a bug fix or product feature: nothing is committed to any repo; the page is published as a new Artifact.",
+  "scopeCuts": [
+    {
+      "kind": "out_of_scope",
+      "what": "no product code changes or PRs",
+      "reason": "Research-only deliverable: the target design is proposed in the artifact, not implemented; there is no PR or deploy step.",
+      "decidedBy": "the operator",
+      "answer": "approve: The requested deliverable is a new architecture research artifact, not product implementation. Keep the full research scope, including the proposed shared-brain design, shared structured output for web and Slack, diagrams, interactive configuration example, and phased migration plan. Exclude product code changes, PRs, and deployment; this matches the agreed read-only repository evidence scope.",
+      "at": "2026-11-16T10:03:36.164Z"
+    }
+  ],
+  "answers": [
+    {
+      "question": "Should the artifact include live usage/latency/cost metrics (Braintrust/Datadog/Metabase) or only repo-measured inventory data?",
+      "answer": "go with: Repo-measured inventory only (counts at commit 8c81596327); runtime usage, latency, cost and success rates are shown as 'not measured here' placeholders with the proposed metric definitions, since prior analytics lanes are out of scope and freshness/access is unverified. Reason: the ask is an architecture and configuration standardization research artifact, including surface rendering and migration, and does not request a live analytics study. I read the lane's code-inventory findings and the KB decisions decisions/foundation-surface-pattern-locked-in-message-foundation-json-surface-renders.md and decisions/ai-sre-builds-on-the-existing-in-house-harness-opensre-fork-rejected.md; both support the architecture scope. The code-linked KB repos/rootly/wiki/ai-knowledge-and-telemetry-sources.md documents instrumentation, not measured live results. Cite inventory counting methods and commit; describe existing instrumentation separately from proposed metric definitions. 'Not measured here' must not imply telemetry is absent or zero, and inventory counts must not be used to claim runtime performance or savings.",
+      "at": "2026-11-16T10:02:46.937Z"
+    },
+    {
+      "question": "Which repo is the primary subject: rootlyhq/rootly (monolith) while this lane checkout is rootlyhq/docs?",
+      "answer": "go with: rootlyhq/rootly at /workspace/attached/rootly is read-only evidence; no repo is changed and the lane checkout (docs) is untouched. Reason: the requested deliverable is a new architecture research artifact comparing AI Foundation and AI-SRE, not product implementation or a repository PR. The lane findings locate both systems in the monolith, and GitHub confirms app/services/ai/agent/sre.rb at inventory commit 8c81596327 defines Ai::Agent::Sre < Ai::Agent::Base. KB domains/ai-infrastructure/ai-architecture-overview.md locates the foundation under app/services/ai; decisions/foundation-surface-pattern-locked-in-message-foundation-json-surface-renders.md establishes the shared Foundation-to-JSON-to-surface target. Use pinned code as current implementation evidence; the overview explicitly contains historical Router paths, so do not repeat those as current. Keep the research/artifact scope and previously resolved inventory-only metrics scope.",
+      "at": "2026-11-16T10:03:15.933Z"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+Artifact read action on https://claude.ai/code/artifact/32d51bca-2ace-4d33-b0c8-a1ec9e89e0e6 returned:
+[Artifact 32d51bca-2ace-4d33-b0c8-a1ec9e89e0e6 (version 1794824690-f09d) - owned by you, private ... 132.4KB total]
+<title>One Brain, Many Surfaces</title>  (published page title; hero: 'Research artifact - AI foundations / One brain, many surfaces', evidence rootlyhq/rootly @ 8c81596327)
+This is a newly created artifact id (first publish of this lane, no url= passed on creation); the two earlier analytics lanes' artifacts (lanes john-s-original-ask-verbatim-ok-2f3034, john-s-ask-verbatim-design-the-a-9430eb) were never resumed, read or modified.
+Also hosted as Soil page /pages/pg_vet8wb6cwi0pzac5 from tmp/soil/report.html.
+Final report returns the URL: https://claude.ai/code/artifact/32d51bca-2ace-4d33-b0c8-a1ec9e89e0e6

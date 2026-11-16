@@ -1,0 +1,51 @@
+{
+  "assessments": [
+    {
+      "batchId": "a346efc6e174",
+      "at": "2026-11-16T14:28:07.314Z",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.001899,
+      "captures": [
+        {
+          "captureId": "4fc18a528a6d",
+          "provesCriterion": false,
+          "criterion": "ac-1",
+          "why": "The capture shows the rendered page (heading \"One brain, many surfaces: share the contracts, not the stack\") but no address bar, URL, or publish confirmation, so it cannot show that a new artifact was published or that its URL was returned in the final report.",
+          "reframe": "Retake the publish step's result: a browser viewport or address-bar capture showing the new artifact URL next to the page heading, or the final report text containing the URL.",
+          "problems": []
+        }
+      ]
+    },
+    {
+      "batchId": "b4ab29cdd067",
+      "at": "2026-11-16T14:28:10.949Z",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.002216,
+      "captures": [
+        {
+          "captureId": "19d1e66e05c6",
+          "provesCriterion": null,
+          "criterion": null,
+          "why": "The label 'mobile-400' names no acceptance criterion; the capture is a desktop full-page view and shows no published URL, so it claims nothing I can verify.",
+          "problems": [
+            {
+              "kind": "other",
+              "severity": "medium",
+              "description": "Capture label says mobile-400 but the viewport is desktop, so the shot does not show a ~400px layout.",
+              "cause": "unsure"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "proposed": [],
+  "assessed": [
+    "4fc18a528a6d",
+    "19d1e66e05c6"
+  ],
+  "calls": 2,
+  "callsByHead": {
+    "c823cbd991af9bf11ba829ad52076221808564dd": 2
+  }
+}

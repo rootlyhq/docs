@@ -1,0 +1,30 @@
+{
+  "skip": [
+    "plan",
+    "council",
+    "ship",
+    "babysit"
+  ],
+  "depth": {
+    "level": "medium"
+  },
+  "noCode": true,
+  "noCodeConfidence": 1,
+  "contextDepth": "full",
+  "rationale": "jev: no-code yes (p=1.00), context full (p=0.63), risk medium (p=0.62)",
+  "confidence": 0.62,
+  "routingConfidence": 0.62,
+  "riskConfidence": 0.62,
+  "source": "jev",
+  "subagentClass": "M",
+  "askKind": "question",
+  "classChoice": {
+    "shift": 1,
+    "subagentClass": "M",
+    "repo": "docs",
+    "coordinatorOffset": 0,
+    "subagentOffset": 0,
+    "roundedUp": true,
+    "exploring": null
+  }
+}

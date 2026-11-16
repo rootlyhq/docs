@@ -1,0 +1,14 @@
+bytes 85174 version 1794838794-3f62 url https://claude.ai/artifact/7H4reCThRqBhiMHy6V1CBw
+details total 6 details with open attr 0
+tables 8 inside details 8
+svgs 4 h2 ['Today: <em>two stacks on one shared core</em>', 'Forks: <em>seven jobs done twice</em>', 'Target: <em>contracts, policy and primitives</em>', 'Config: <em>a flag enables, code enforces</em>', 'Surfaces: <em>three owners, one rule each</em>', 'Adding things: <em>a capability in 3 steps, a surface in 4</em>', 'Plan: <em>what to change, in what order</em>', 'Caveats']
+Try it True
+not built True
+Required True
+pg-case True
+prefers-color-scheme True
+viewport True
+data-theme True
+AI-SRE pack True
+playground False
+scripts 4

@@ -1,0 +1,280 @@
+{
+  "captures": [
+    {
+      "kind": "screenshot",
+      "id": "4fc18a528a6d",
+      "label": "desktop",
+      "phase": null,
+      "viewport": "desktop",
+      "path": "/",
+      "finalPath": "/",
+      "qa": {
+        "validity": {
+          "ok": true,
+          "reasons": [],
+          "attempts": 1,
+          "checkedAt": "2026-11-16T14:27:59.547Z"
+        },
+        "diagnostics": {
+          "status": 200,
+          "url": "http://localhost:3000/",
+          "title": "One Brain, Many Surfaces",
+          "text": "RESEARCH Â· AI FOUNDATIONS\n\nOne brain, many surfaces: share the contracts, not the stack\n\nStatus Proposed, not built; the target architecture is not validated here\nEvidence rootlyhq/rootly 8c81596327, 2026-11-14, read-only\nUpdated 2026-11-16\n\nMost of the brain already exists and is shared: the tool registry and allowlist, model tiers, RubyLLM and Braintrust. Seven layers around it are built twice, once for the AI Foundation assistant and once for AI-SRE: ingress, agent loop, context, run state, events, surface output and the on/off decision. Close them with four shared contracts (request context, capability manifest, policy resolver, event envelope), keep AI-SRE's parallel-hypothesis workflow as a domain pack, and make each surface a prose profile plus a renderer.\n\nWhat this page does not show: runtime usage, latency, cost or success rate per surface. None was queried, so there are no charts of measured data. The two charts on this page plot repo counts (observed by git grep at the pinned commit) and an analyst classification of layers; neither is performance. AI-SRE side = app/services/ai/sre, app/services/ai/agent (minus sse_streamer.rb), app/builders/ai_sre.\n\nToday: two stacks on one shared core\n\nEach row is one layer of a request. Both stacks reuse the same tool registry, allowlist, model tiers, Braintrust and credits. Everything else, from ingress to the on/off decision, has two implementations. The sharpest sign: AI-SRE code references SurfaceRenderer, StreamingEvents a",
+          "fonts": "loaded",
+          "brokenImages": [],
+          "busy": [],
+          "consoleErrors": [],
+          "pageErrors": [],
+          "failedAssets": [],
+          "networkQuiet": true,
+          "frame": {
+            "dominant": 0.787841796875,
+            "lumaStd": 12.85017624981673
+          },
+          "changed": 0,
+          "aria": "- main:\n  - paragraph: Research Â· AI foundations\n  - 'heading \"One brain, many surfaces: share the contracts, not the stack\" [level=1]':\n    - text: \"One brain, many surfaces:\"\n    - emphasis: share the contracts, not the stack\n  - paragraph:\n    - text: Status Proposed, not built; the target architecture is not validated here Evidence rootlyhq/rootly\n    - code: 8c81596327\n    - text: \", 2026-11-14, read-only Updated 2026-11-16\"\n  - paragraph: \"Most of the brain already exists and is shared: the tool registry and allowlist, model tiers, RubyLLM and Braintrust. Seven layers around it are built twice, once for the AI Foundation assistant and once for AI-SRE: ingress, agent loop, context, run state, events, surface output and the on/off decision. Close them with four shared contracts (request context, capability manifest, policy resolver, event envelope), keep AI-SRE's parallel-hypothesis workflow as a domain pack, and make each surface a prose profile plus a renderer.\"\n  - paragraph: \"What this page does not show: runtime usage, latency, cost or success rate per surface. None was queried, so there are no charts of measured data. The two charts on this page plot repo counts (observed by git grep at the pinned commit) and an analyst classification of layers; neither is performance. AI-SRE side = app/services/ai/sre, app/services/ai/agent (minus sse_streamer.rb), app/builders/ai_sre.\"\n  - 'heading \"Today: two stacks on one shared core\" [level=2]':\n    - text: \"Today:\"\n    - emphasis: two stacks on one shared core\n  - paragraph:\n    - text: \"Each row is one layer of a request. Both stacks reuse the same tool registry, allowlist, model tiers, Braintrust and credits. Everything else, from ingress to the on/off decision, has two implementations. The sharpest sign: AI-SRE code references\"\n    - code: SurfaceRenderer\n    - text: \",\"\n    - code: StreamingEvents\n    - text: and\n    - code: ConfirmationCheckpoint\n    - text: in no file at all (a code search, not runtime use).\n  - 'figure \"Green: shared by both stacks. Amber, dashed: the same job built twice with no shared contract. Grey: specific to one stack. Evidence per layer is in the closed trace below.\"':\n    - 'img \"Today: two stacks side by side with a shared core between them\"': \"AI Foundation assistant Shared by both AI-SRE Ingress Slack::AgentJob Â· GoogleChat::AgentJob web / API / mobile chat_stream controllers Ingress Ai::Sre::StartInvestigationJob â†’ Ai::Agent::Scheduler.start! Gate Assistant.enabled?(team:, surface:) + Api / Mobile / Home gating concerns Gate Sre.agent_enabled? Â· surface_enabled? Flipper flag + team column No shared policy resolver Team columns, Flipper and LaunchDarkly; precedence written at each call site Agent loop Agents::Orchestrator tool loop confirmation checkpoints Agent loop Agent::Sre phases, parallel fan-out hypotheses, score, challenge, verdict Tools + MCP Tools::Registry.for_context ToolAccess::Allowlist Â· RemoteMcp Model Ai::Client: PII scrub, tier fallback on RubyLLM Model Agent::ModelGateway < RubyLLM::Chat own timeout, retry, replay, fallbacks RubyLLM Â· tiers.yml Â· Braintrust tiers include sre_investigation, sre_rendering, sre_evidence_selection State and events Ai::Session Â· StreamingEvents SSE heartbeat Â· Redis mutex (Slack) State and events Investigation Â· PhaseRun lease Turbo RunBroadcast Â· Slack tee Credits Â· cost ledger Â· evals CostLedger, Braintrust logger, eval suites on each side Surface output SurfaceRenderer Â· SurfaceFormatter %%%type:{json}%%% sentinels Surface output V2Presentation Â· SlackProjection %%%sre_verdict:{json}%%% sentinel Two mechanisms, no shared envelope Same idea: structured payload, rendered per surface\"\n    - text: \"Green: shared by both stacks. Amber, dashed: the same job built twice with no shared contract. Grey: specific to one stack. Evidence per layer is in the closed trace below.\"\n  - figure \"Counts come from the closed table below (grep -rl per symbol at the pinned commit). They show where ea"
+        }
+      },
+      "fullPage": true,
+      "file": "tmp/soil/evidence/desktop-desktop-4fc18a528a6d.png",
+      "imageId": "7dfc4d85e86379fa890a7334",
+      "width": 1440,
+      "height": 7800,
+      "at": "2026-11-16T14:27:59.646Z",
+      "objectKey": "lane-evidence/create-a-new-research-artifact-f-dc42eb/4fc18a528a6d.png",
+      "bytes": 1010056,
+      "head": "c823cbd991af9bf11ba829ad52076221808564dd"
+    },
+    {
+      "kind": "screenshot",
+      "id": "19d1e66e05c6",
+      "label": "mobile-400",
+      "phase": null,
+      "viewport": "desktop",
+      "path": "/",
+      "finalPath": "/",
+      "qa": {
+        "validity": {
+          "ok": true,
+          "reasons": [],
+          "attempts": 1,
+          "checkedAt": "2026-11-16T14:27:59.972Z"
+        },
+        "diagnostics": {
+          "status": 200,
+          "url": "http://localhost:3000/",
+          "title": "One Brain, Many Surfaces",
+          "text": "RESEARCH Â· AI FOUNDATIONS\n\nOne brain, many surfaces: share the contracts, not the stack\n\nStatus Proposed, not built; the target architecture is not validated here\nEvidence rootlyhq/rootly 8c81596327, 2026-11-14, read-only\nUpdated 2026-11-16\n\nMost of the brain already exists and is shared: the tool registry and allowlist, model tiers, RubyLLM and Braintrust. Seven layers around it are built twice, once for the AI Foundation assistant and once for AI-SRE: ingress, agent loop, context, run state, events, surface output and the on/off decision. Close them with four shared contracts (request context, capability manifest, policy resolver, event envelope), keep AI-SRE's parallel-hypothesis workflow as a domain pack, and make each surface a prose profile plus a renderer.\n\nWhat this page does not show: runtime usage, latency, cost or success rate per surface. None was queried, so there are no charts of measured data. The two charts on this page plot repo counts (observed by git grep at the pinned commit) and an analyst classification of layers; neither is performance. AI-SRE side = app/services/ai/sre, app/services/ai/agent (minus sse_streamer.rb), app/builders/ai_sre.\n\nToday: two stacks on one shared core\n\nEach row is one layer of a request. Both stacks reuse the same tool registry, allowlist, model tiers, Braintrust and credits. Everything else, from ingress to the on/off decision, has two implementations. The sharpest sign: AI-SRE code references SurfaceRenderer, StreamingEvents a",
+          "fonts": "loaded",
+          "brokenImages": [],
+          "busy": [],
+          "consoleErrors": [],
+          "pageErrors": [],
+          "failedAssets": [],
+          "networkQuiet": true,
+          "frame": {
+            "dominant": 0.787841796875,
+            "lumaStd": 12.85017624981673
+          },
+          "changed": 0,
+          "aria": "- main:\n  - paragraph: Research Â· AI foundations\n  - 'heading \"One brain, many surfaces: share the contracts, not the stack\" [level=1]':\n    - text: \"One brain, many surfaces:\"\n    - emphasis: share the contracts, not the stack\n  - paragraph:\n    - text: Status Proposed, not built; the target architecture is not validated here Evidence rootlyhq/rootly\n    - code: 8c81596327\n    - text: \", 2026-11-14, read-only Updated 2026-11-16\"\n  - paragraph: \"Most of the brain already exists and is shared: the tool registry and allowlist, model tiers, RubyLLM and Braintrust. Seven layers around it are built twice, once for the AI Foundation assistant and once for AI-SRE: ingress, agent loop, context, run state, events, surface output and the on/off decision. Close them with four shared contracts (request context, capability manifest, policy resolver, event envelope), keep AI-SRE's parallel-hypothesis workflow as a domain pack, and make each surface a prose profile plus a renderer.\"\n  - paragraph: \"What this page does not show: runtime usage, latency, cost or success rate per surface. None was queried, so there are no charts of measured data. The two charts on this page plot repo counts (observed by git grep at the pinned commit) and an analyst classification of layers; neither is performance. AI-SRE side = app/services/ai/sre, app/services/ai/agent (minus sse_streamer.rb), app/builders/ai_sre.\"\n  - 'heading \"Today: two stacks on one shared core\" [level=2]':\n    - text: \"Today:\"\n    - emphasis: two stacks on one shared core\n  - paragraph:\n    - text: \"Each row is one layer of a request. Both stacks reuse the same tool registry, allowlist, model tiers, Braintrust and credits. Everything else, from ingress to the on/off decision, has two implementations. The sharpest sign: AI-SRE code references\"\n    - code: SurfaceRenderer\n    - text: \",\"\n    - code: StreamingEvents\n    - text: and\n    - code: ConfirmationCheckpoint\n    - text: in no file at all (a code search, not runtime use).\n  - 'figure \"Green: shared by both stacks. Amber, dashed: the same job built twice with no shared contract. Grey: specific to one stack. Evidence per layer is in the closed trace below.\"':\n    - 'img \"Today: two stacks side by side with a shared core between them\"': \"AI Foundation assistant Shared by both AI-SRE Ingress Slack::AgentJob Â· GoogleChat::AgentJob web / API / mobile chat_stream controllers Ingress Ai::Sre::StartInvestigationJob â†’ Ai::Agent::Scheduler.start! Gate Assistant.enabled?(team:, surface:) + Api / Mobile / Home gating concerns Gate Sre.agent_enabled? Â· surface_enabled? Flipper flag + team column No shared policy resolver Team columns, Flipper and LaunchDarkly; precedence written at each call site Agent loop Agents::Orchestrator tool loop confirmation checkpoints Agent loop Agent::Sre phases, parallel fan-out hypotheses, score, challenge, verdict Tools + MCP Tools::Registry.for_context ToolAccess::Allowlist Â· RemoteMcp Model Ai::Client: PII scrub, tier fallback on RubyLLM Model Agent::ModelGateway < RubyLLM::Chat own timeout, retry, replay, fallbacks RubyLLM Â· tiers.yml Â· Braintrust tiers include sre_investigation, sre_rendering, sre_evidence_selection State and events Ai::Session Â· StreamingEvents SSE heartbeat Â· Redis mutex (Slack) State and events Investigation Â· PhaseRun lease Turbo RunBroadcast Â· Slack tee Credits Â· cost ledger Â· evals CostLedger, Braintrust logger, eval suites on each side Surface output SurfaceRenderer Â· SurfaceFormatter %%%type:{json}%%% sentinels Surface output V2Presentation Â· SlackProjection %%%sre_verdict:{json}%%% sentinel Two mechanisms, no shared envelope Same idea: structured payload, rendered per surface\"\n    - text: \"Green: shared by both stacks. Amber, dashed: the same job built twice with no shared contract. Grey: specific to one stack. Evidence per layer is in the closed trace below.\"\n  - figure \"Counts come from the closed table below (grep -rl per symbol at the pinned commit). They show where ea"
+        }
+      },
+      "fullPage": true,
+      "file": "tmp/soil/evidence/mobile-400-desktop-19d1e66e05c6.png",
+      "imageId": "38a771554283b5e68f3417a4",
+      "width": 1440,
+      "height": 7800,
+      "at": "2026-11-16T14:28:00.080Z",
+      "objectKey": "lane-evidence/create-a-new-research-artifact-f-dc42eb/19d1e66e05c6.png",
+      "bytes": 1010056,
+      "head": "c823cbd991af9bf11ba829ad52076221808564dd"
+    },
+    {
+      "kind": "video",
+      "id": "aa0070a756a1",
+      "label": "Walk: desktop, mobile-400",
+      "phase": null,
+      "viewport": "desktop",
+      "path": "/",
+      "finalPath": "/",
+      "file": "tmp/soil/evidence/walk-desktop-aa0070a756a1.webm",
+      "objectKey": "lane-evidence/create-a-new-research-artifact-f-dc42eb/aa0070a756a1.webm",
+      "mime": "video/webm",
+      "bytes": 1357945,
+      "durationMs": 5016,
+      "steps": [
+        "desktop (/)",
+        "mobile-400 (/)"
+      ],
+      "chapters": [
+        {
+          "criterion": null,
+          "label": "desktop",
+          "atMs": 226,
+          "captureId": "4fc18a528a6d"
+        },
+        {
+          "criterion": null,
+          "label": "mobile-400",
+          "atMs": 2802,
+          "captureId": "19d1e66e05c6"
+        }
+      ],
+      "readyMs": 226,
+      "at": "2026-11-16T14:28:00.530Z",
+      "head": "c823cbd991af9bf11ba829ad52076221808564dd"
+    },
+    {
+      "kind": "video",
+      "id": "2bb1e5c236bd",
+      "label": "ui-actions",
+      "phase": null,
+      "viewport": "desktop",
+      "path": "/",
+      "finalPath": "/",
+      "file": "tmp/soil/evidence/videos/ui-actions-desktop-2bb1e5c236bd.webm",
+      "poster": "tmp/soil/evidence/videos/ui-actions-desktop-2bb1e5c236bd.poster.png",
+      "objectKey": "lane-evidence/create-a-new-research-artifact-f-dc42eb/2bb1e5c236bd.webm",
+      "mime": "video/webm",
+      "bytes": 1139965,
+      "durationMs": 5162,
+      "steps": [
+        "click details > summary",
+        "choose \"3\" in #pg-case"
+      ],
+      "events": [
+        {
+          "index": 0,
+          "action": "click",
+          "atMs": 1002,
+          "endMs": 1054,
+          "box": {
+            "x": 287,
+            "y": 427.875,
+            "width": 866,
+            "height": 44.1875
+          },
+          "name": "Layer-by-layer trace with file and line citation"
+        },
+        {
+          "index": 1,
+          "action": "select",
+          "atMs": 3184,
+          "endMs": 3192,
+          "box": {
+            "x": 303,
+            "y": 432.265625,
+            "width": 834,
+            "height": 36
+          },
+          "name": "Approved write on Slack, everything on Same writ"
+        }
+      ],
+      "readyMs": 160,
+      "videoMs": 5539,
+      "at": "2026-11-16T14:28:23.596Z",
+      "qa": {
+        "validity": {
+          "ok": true,
+          "reasons": [],
+          "attempts": 1,
+          "checkedAt": "2026-11-16T14:28:23.535Z"
+        },
+        "diagnostics": {
+          "status": 200,
+          "url": "http://localhost:3000/",
+          "title": "One Brain, Many Surfaces",
+          "text": "RESEARCH Â· AI FOUNDATIONS\n\nOne brain, many surfaces: share the contracts, not the stack\n\nStatus Proposed, not built; the target architecture is not validated here\nEvidence rootlyhq/rootly 8c81596327, 2026-11-14, read-only\nUpdated 2026-11-16\n\nMost of the brain already exists and is shared: the tool registry and allowlist, model tiers, RubyLLM and Braintrust. Seven layers around it are built twice, once for the AI Foundation assistant and once for AI-SRE: ingress, agent loop, context, run state, events, surface output and the on/off decision. Close them with four shared contracts (request context, capability manifest, policy resolver, event envelope), keep AI-SRE's parallel-hypothesis workflow as a domain pack, and make each surface a prose profile plus a renderer.\n\nWhat this page does not show: runtime usage, latency, cost or success rate per surface. None was queried, so there are no charts of measured data. The two charts on this page plot repo counts (observed by git grep at the pinned commit) and an analyst classification of layers; neither is performance. AI-SRE side = app/services/ai/sre, app/services/ai/agent (minus sse_streamer.rb), app/builders/ai_sre.\n\nToday: two stacks on one shared core\n\nEach row is one layer of a request. Both stacks reuse the same tool registry, allowlist, model tiers, Braintrust and credits. Everything else, from ingress to the on/off decision, has two implementations. The sharpest sign: AI-SRE code references SurfaceRenderer, StreamingEvents a",
+          "fonts": "loaded",
+          "brokenImages": [],
+          "busy": [],
+          "consoleErrors": [],
+          "pageErrors": [],
+          "failedAssets": [],
+          "networkQuiet": true,
+          "frame": {
+            "dominant": 0.916259765625,
+            "lumaStd": 10.785197450952655
+          },
+          "changed": null,
+          "aria": "- main:\n  - paragraph: Research Â· AI foundations\n  - 'heading \"One brain, many surfaces: share the contracts, not the stack\" [level=1]':\n    - text: \"One brain, many surfaces:\"\n    - emphasis: share the contracts, not the stack\n  - paragraph:\n    - text: Status Proposed, not built; the target architecture is not validated here Evidence rootlyhq/rootly\n    - code: 8c81596327\n    - text: \", 2026-11-14, read-only Updated 2026-11-16\"\n  - paragraph: \"Most of the brain already exists and is shared: the tool registry and allowlist, model tiers, RubyLLM and Braintrust. Seven layers around it are built twice, once for the AI Foundation assistant and once for AI-SRE: ingress, agent loop, context, run state, events, surface output and the on/off decision. Close them with four shared contracts (request context, capability manifest, policy resolver, event envelope), keep AI-SRE's parallel-hypothesis workflow as a domain pack, and make each surface a prose profile plus a renderer.\"\n  - paragraph: \"What this page does not show: runtime usage, latency, cost or success rate per surface. None was queried, so there are no charts of measured data. The two charts on this page plot repo counts (observed by git grep at the pinned commit) and an analyst classification of layers; neither is performance. AI-SRE side = app/services/ai/sre, app/services/ai/agent (minus sse_streamer.rb), app/builders/ai_sre.\"\n  - 'heading \"Today: two stacks on one shared core\" [level=2]':\n    - text: \"Today:\"\n    - emphasis: two stacks on one shared core\n  - paragraph:\n    - text: \"Each row is one layer of a request. Both stacks reuse the same tool registry, allowlist, model tiers, Braintrust and credits. Everything else, from ingress to the on/off decision, has two implementations. The sharpest sign: AI-SRE code references\"\n    - code: SurfaceRenderer\n    - text: \",\"\n    - code: StreamingEvents\n    - text: and\n    - code: ConfirmationCheckpoint\n    - text: in no file at all (a code search, not runtime use).\n  - 'figure \"Green: shared by both stacks. Amber, dashed: the same job built twice with no shared contract. Grey: specific to one stack. Evidence per layer is in the closed trace below.\"':\n    - 'img \"Today: two stacks side by side with a shared core between them\"': \"AI Foundation assistant Shared by both AI-SRE Ingress Slack::AgentJob Â· GoogleChat::AgentJob web / API / mobile chat_stream controllers Ingress Ai::Sre::StartInvestigationJob â†’ Ai::Agent::Scheduler.start! Gate Assistant.enabled?(team:, surface:) + Api / Mobile / Home gating concerns Gate Sre.agent_enabled? Â· surface_enabled? Flipper flag + team column No shared policy resolver Team columns, Flipper and LaunchDarkly; precedence written at each call site Agent loop Agents::Orchestrator tool loop confirmation checkpoints Agent loop Agent::Sre phases, parallel fan-out hypotheses, score, challenge, verdict Tools + MCP Tools::Registry.for_context ToolAccess::Allowlist Â· RemoteMcp Model Ai::Client: PII scrub, tier fallback on RubyLLM Model Agent::ModelGateway < RubyLLM::Chat own timeout, retry, replay, fallbacks RubyLLM Â· tiers.yml Â· Braintrust tiers include sre_investigation, sre_rendering, sre_evidence_selection State and events Ai::Session Â· StreamingEvents SSE heartbeat Â· Redis mutex (Slack) State and events Investigation Â· PhaseRun lease Turbo RunBroadcast Â· Slack tee Credits Â· cost ledger Â· evals CostLedger, Braintrust logger, eval suites on each side Surface output SurfaceRenderer Â· SurfaceFormatter %%%type:{json}%%% sentinels Surface output V2Presentation Â· SlackProjection %%%sre_verdict:{json}%%% sentinel Two mechanisms, no shared envelope Same idea: structured payload, rendered per surface\"\n    - text: \"Green: shared by both stacks. Amber, dashed: the same job built twice with no shared contract. Grey: specific to one stack. Evidence per layer is in the closed trace below.\"\n  - figure \"Counts come from the closed table below (grep -rl per symbol at the pinned commit). They show where ea"
+        }
+      },
+      "head": "c823cbd991af9bf11ba829ad52076221808564dd"
+    },
+    {
+      "kind": "screenshot",
+      "id": "5bd31f4dd3ac",
+      "label": "m400",
+      "phase": null,
+      "viewport": "desktop",
+      "path": "/",
+      "finalPath": "/",
+      "qa": {
+        "validity": {
+          "ok": true,
+          "reasons": [],
+          "attempts": 1,
+          "checkedAt": "2026-11-16T14:29:59.277Z"
+        },
+        "diagnostics": {
+          "status": 200,
+          "url": "http://localhost:3000/",
+          "title": "One Brain, Many Surfaces",
+          "text": "RESEARCH Â· AI FOUNDATIONS\n\nOne brain, many surfaces: share the contracts, not the stack\n\nStatus Proposed, not built; the target architecture is not validated here\nEvidence rootlyhq/rootly 8c81596327, 2026-11-14, read-only\nUpdated 2026-11-16\n\nMost of the brain already exists and is shared: the tool registry and allowlist, model tiers, RubyLLM and Braintrust. Seven layers around it are built twice, once for the AI Foundation assistant and once for AI-SRE: ingress, agent loop, context, run state, events, surface output and the on/off decision. Close them with four shared contracts (request context, capability manifest, policy resolver, event envelope), keep AI-SRE's parallel-hypothesis workflow as a domain pack, and make each surface a prose profile plus a renderer.\n\nWhat this page does not show: runtime usage, latency, cost or success rate per surface. None was queried, so there are no charts of measured data. The two charts on this page plot repo counts (observed by git grep at the pinned commit) and an analyst classification of layers; neither is performance. AI-SRE side = app/services/ai/sre, app/services/ai/agent (minus sse_streamer.rb), app/builders/ai_sre.\n\nToday: two stacks on one shared core\n\nEach row is one layer of a request. Both stacks reuse the same tool registry, allowlist, model tiers, Braintrust and credits. Everything else, from ingress to the on/off decision, has two implementations. The sharpest sign: AI-SRE code references SurfaceRenderer, StreamingEvents a",
+          "fonts": "loaded",
+          "brokenImages": [],
+          "busy": [],
+          "consoleErrors": [],
+          "pageErrors": [],
+          "failedAssets": [],
+          "networkQuiet": true,
+          "frame": {
+            "dominant": 0.787841796875,
+            "lumaStd": 12.85017624981673
+          },
+          "changed": 0,
+          "aria": "- main:\n  - paragraph: Research Â· AI foundations\n  - 'heading \"One brain, many surfaces: share the contracts, not the stack\" [level=1]':\n    - text: \"One brain, many surfaces:\"\n    - emphasis: share the contracts, not the stack\n  - paragraph:\n    - text: Status Proposed, not built; the target architecture is not validated here Evidence rootlyhq/rootly\n    - code: 8c81596327\n    - text: \", 2026-11-14, read-only Updated 2026-11-16\"\n  - paragraph: \"Most of the brain already exists and is shared: the tool registry and allowlist, model tiers, RubyLLM and Braintrust. Seven layers around it are built twice, once for the AI Foundation assistant and once for AI-SRE: ingress, agent loop, context, run state, events, surface output and the on/off decision. Close them with four shared contracts (request context, capability manifest, policy resolver, event envelope), keep AI-SRE's parallel-hypothesis workflow as a domain pack, and make each surface a prose profile plus a renderer.\"\n  - paragraph: \"What this page does not show: runtime usage, latency, cost or success rate per surface. None was queried, so there are no charts of measured data. The two charts on this page plot repo counts (observed by git grep at the pinned commit) and an analyst classification of layers; neither is performance. AI-SRE side = app/services/ai/sre, app/services/ai/agent (minus sse_streamer.rb), app/builders/ai_sre.\"\n  - 'heading \"Today: two stacks on one shared core\" [level=2]':\n    - text: \"Today:\"\n    - emphasis: two stacks on one shared core\n  - paragraph:\n    - text: \"Each row is one layer of a request. Both stacks reuse the same tool registry, allowlist, model tiers, Braintrust and credits. Everything else, from ingress to the on/off decision, has two implementations. The sharpest sign: AI-SRE code references\"\n    - code: SurfaceRenderer\n    - text: \",\"\n    - code: StreamingEvents\n    - text: and\n    - code: ConfirmationCheckpoint\n    - text: in no file at all (a code search, not runtime use).\n  - 'figure \"Green: shared by both stacks. Amber, dashed: the same job built twice with no shared contract. Grey: specific to one stack. Evidence per layer is in the closed trace below.\"':\n    - 'img \"Today: two stacks side by side with a shared core between them\"': \"AI Foundation assistant Shared by both AI-SRE Ingress Slack::AgentJob Â· GoogleChat::AgentJob web / API / mobile chat_stream controllers Ingress Ai::Sre::StartInvestigationJob â†’ Ai::Agent::Scheduler.start! Gate Assistant.enabled?(team:, surface:) + Api / Mobile / Home gating concerns Gate Sre.agent_enabled? Â· surface_enabled? Flipper flag + team column No shared policy resolver Team columns, Flipper and LaunchDarkly; precedence written at each call site Agent loop Agents::Orchestrator tool loop confirmation checkpoints Agent loop Agent::Sre phases, parallel fan-out hypotheses, score, challenge, verdict Tools + MCP Tools::Registry.for_context ToolAccess::Allowlist Â· RemoteMcp Model Ai::Client: PII scrub, tier fallback on RubyLLM Model Agent::ModelGateway < RubyLLM::Chat own timeout, retry, replay, fallbacks RubyLLM Â· tiers.yml Â· Braintrust tiers include sre_investigation, sre_rendering, sre_evidence_selection State and events Ai::Session Â· StreamingEvents SSE heartbeat Â· Redis mutex (Slack) State and events Investigation Â· PhaseRun lease Turbo RunBroadcast Â· Slack tee Credits Â· cost ledger Â· evals CostLedger, Braintrust logger, eval suites on each side Surface output SurfaceRenderer Â· SurfaceFormatter %%%type:{json}%%% sentinels Surface output V2Presentation Â· SlackProjection %%%sre_verdict:{json}%%% sentinel Two mechanisms, no shared envelope Same idea: structured payload, rendered per surface\"\n    - text: \"Green: shared by both stacks. Amber, dashed: the same job built twice with no shared contract. Grey: specific to one stack. Evidence per layer is in the closed trace below.\"\n  - figure \"Counts come from the closed table below (grep -rl per symbol at the pinned commit). They show where ea"
+        }
+      },
+      "fullPage": true,
+      "file": "tmp/soil/evidence/m400-desktop-5bd31f4dd3ac.png",
+      "imageId": "d819b2426d3a9ee5579fef0b",
+      "width": 1440,
+      "height": 7800,
+      "at": "2026-11-16T14:29:59.366Z",
+      "objectKey": "lane-evidence/create-a-new-research-artifact-f-dc42eb/5bd31f4dd3ac.png",
+      "bytes": 1010056,
+      "head": "c823cbd991af9bf11ba829ad52076221808564dd"
+    },
+    {
+      "kind": "video",
+      "id": "b134b47f7506",
+      "label": "Walk: m400",
+      "phase": null,
+      "viewport": "desktop",
+      "path": "/",
+      "finalPath": "/",
+      "file": "tmp/soil/evidence/walk-desktop-b134b47f7506.webm",
+      "objectKey": "lane-evidence/create-a-new-research-artifact-f-dc42eb/b134b47f7506.webm",
+      "mime": "video/webm",
+      "bytes": 537114,
+      "durationMs": 2333,
+      "steps": [
+        "m400 (/)"
+      ],
+      "chapters": [
+        {
+          "criterion": null,
+          "label": "m400",
+          "atMs": 160,
+          "captureId": "5bd31f4dd3ac"
+        }
+      ],
+      "readyMs": 159,
+      "at": "2026-11-16T14:29:59.706Z",
+      "head": "c823cbd991af9bf11ba829ad52076221808564dd"
+    }
+  ]
+}

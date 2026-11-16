@@ -1,0 +1,138 @@
+{
+ "tests": {
+  "passed": true,
+  "command": "Published Version 7 (1794839270-1699) at the existing artifact; charts re-counted at pinned SHA 8c81596327 via git grep (v7-recount.txt); page rendered in a headless browser at 1440px with real click/select actions recorded. 400px, dark theme and the hosted copy are untested."
+ },
+ "lint": {
+  "passed": true
+ },
+ "screenshots": [
+  "tmp/soil/evidence/desktop-desktop-4fc18a528a6d.png"
+ ],
+ "screenshots_waived": "400px narrow and dark-theme captures are not available: the screenshots tool ignored the width option (captured 1440 wide). Criteria lacking visual capture at 400px: ac-7 narrow layout.",
+ "proofs": [
+  {
+   "description": "Structural checks on the live v5 HTML: 6 details, 0 open, 8 tables all inside details, 4 SVGs, 8 h2, playground, dark/viewport support",
+   "content": "bytes 85174 version 1794838794-3f62 url https://claude.ai/artifact/7H4reCThRqBhiMHy6V1CBw\ndetails total 6 details with open attr 0\ntables 8 inside details 8\nsvgs 4 h2 ['Today: <em>two stacks on one shared core</em>', 'Forks: <em>seven jobs done twice</em>', 'Target: <em>contracts, policy and primitives</em>', 'Config: <em>a flag enables, code enforces</em>', 'Surfaces: <em>three owners, one rule each</em>', 'Adding things: <em>a capability in 3 steps, a surface in 4</em>', 'Plan: <em>what to change, in what order</em>', 'Caveats']\nTry it True\nnot built True\nRequired True\npg-case True\nprefers-color-scheme True\nviewport True\ndata-theme True\nAI-SRE pack True\nplayground False\nscripts 4\n",
+   "file": "tmp/soil/proofs/v5-live-checks.txt"
+  },
+  {
+   "description": "Playground scenario run (6 scenarios)",
+   "content": "section #playground, rendered DOM text (headless Chromium, JS executed) of tmp/soil/report.html:\nTry it: capability \u00d7 surface \u00d7 tenant \u279c recommendation A conceptual simulator of the proposed policy resolver. Pick a capability, a tenant and a surface, then flip config. Every tier is evaluated and reported, so \"disabled\" always says why. The hard gates at the bottom never move when a flag does. Conceptual sample \u00b7 not product code Capability incident.summarize \u00b7 Summarize an incident incident.set_status \u00b7 Set incident status ai_sre.investigate \u00b7 Investigate an alert (AI-SRE pack) Tenant Acme \u00b7 Enterprise \u00b7 slack + teams connected Beta \u00b7 Pro \u00b7 slack connected Gamma \u00b7 Starter \u00b7 no chat integrations Surface Web Mobile Slack Teams API Tenant \u00d7 surface override inherit on off Tenant default for this capability inherit capability default on off Rollout flag in cohort not in cohort flag source unreadable Platform kill switch engaged User holds the required ability Flip every flag on Reset DISABLED Slack \u00b7 Acme Set incident status \u00b7 1 tier said no: Capability default Config tiers \u00b7 deny at 1\u20132 is absolute \u00b7 then most specific wins 1 PASS Platform kill switch Not engaged. 2 PASS Tenant entitlement Entitled; Slack connected. 3 SKIP Tenant \u00d7 surface override Not set. 4 SKIP Tenant default Not set. 5 FAIL Capability default Set to off. Wins: first set value, most specific first. 6 PASS Rollout flag (can only narrow) In cohort. Hard gates \u00b7 no flag can relax these 7 PASS Declared for this s",
+   "file": "tmp/soil/proofs/sec-playground.txt"
+  },
+  {
+   "description": "Text excerpts of each live v5 section (Today, Forks, Target, Surfaces, Adding things, Plan, Caveats)",
+   "content": "== ac-2 Today section (lede + SVG text)\nToday: two stacks on one shared core Each row is one layer of a request. Both stacks reuse the same tool registry, allowlist, model tiers, Braintrust and credits. Everything else, from ingress to the on/off decision, has two implementations. The sharpest sign: AI-SRE code references SurfaceRenderer , StreamingEvents and ConfirmationCheckpoint in no file at all (a code search, not runtime use). AI Foundation assistant Shared by both AI-SRE Ingress Slack::AgentJob \u00b7 GoogleChat::AgentJob web / API / mobile chat_stream controllers Ingress Ai::Sre::StartInvestigationJob \u2192 Ai::Agent::Scheduler.start! Gate Assistant.enabled?(team:, surface:) + Api / Mobile / Home gating concerns Gate Sre.agent_enabled? \u00b7 surface_enabled? Flipper flag + team column No shared policy resolver Team columns, Flipper and LaunchDarkly; precedence written at each call site Agent loop Agents::Orchestrator tool loop confirmation checkpoints Agent loop Agent::Sre phases, parallel fan-out hypotheses, score, challenge, verdict Tools + MCP Tools::Registry.for_context ToolAccess::Allowlist \u00b7 RemoteMcp Model Ai::Client: PII scrub, tier fallback on RubyLLM Model Agent::ModelGateway < RubyLLM::Chat own timeout, retry, replay, fallbacks RubyLLM \u00b7 tiers.yml \u00b7 Braintrust tiers include sre_investigation, sre_rendering, sre_evidence_selection State and events Ai::Session \u00b7 StreamingEvents SSE heartbeat \u00b7 Redis mutex (Slack) State and events Investigation \u00b7 PhaseRun lease Turbo RunBroadcast \u00b7 Slack tee Credits \u00b7 cost ledger \u00b7 evals CostLedger, Braintrust logger, eval suites on each side Surface output SurfaceRenderer \u00b7 SurfaceFormatter %%%type:{json}%%% sentinels Surface output V2Presentation \u00b7 SlackProjection %%%sre_verdict:{json}%%% sentinel Two mechanisms, no shared envelope Same idea: structured payload, rendered\n\n== ac-2 Forks\nForks: seven jobs done twice Ordered by how much a new capability or surface pays for each today. All seven are confirmed in code at the pinned commit. Two model gateways. Ai::Client and Ai::Agent::ModelGateway each own timeouts, retries and Braintrust wiring, so a fix to one does not reach the other. model_gateway.rb:5-30 \u00b7 client.rb:105 Two event protocols, three transports. Typed events feed SSE and Slack; AI-SRE uses Turbo broadcasts and a Slack tee; mobile duplicates the SSE streamer. streaming_events.rb:9-28 \u00b7 run_broadcast.rb:13-15 \u00b7 mobile/agent/sse_streamer.rb:8-9 Two structured-output mechanisms. %%%type:{json}%%% with a rende",
+   "file": "tmp/soil/proofs/v5-criteria-excerpts.txt"
+  },
+  {
+   "description": "Live v5 text for unresolved decisions, trade-offs, metrics, acceptance criteria and where AI-SRE stays specific",
+   "content": "Unresolved >> d; cross-tenant tests for the request context; a second engineer follows both recipes cold and records steps, files and review rounds. Unresolved decisions Which engine serves which AI-SRE trigger: the assistant-based Investigator or the phased engine. It sets the scope of the AI-SRE pack. Where policy config lives: a repo file (reviewable), a database per tenant, or LaunchDarkly as a narrowing layer only. Tenant scoping of context_notes , which blocks a shared memory interface. Whether mobile i\n\nTrade-off >> s phase 3. Whether to run an external-framework spike. Default is no; if yes, timebox it against one named gap. Trade-offs and metrics to track Question Option Cost and verdict Shared core or duplicated brains Shared contracts and packs Recommended. Fix once; add a capability or surface in 3 to 4 steps. Costs: migration work, discipline to version contracts, a shared layer that can become a bottleneck. Keep two brains No migration risk and AI-SRE moves in\n\nMetrics >> Whether to run an external-framework spike. Default is no; if yes, timebox it against one named gap. Trade-offs and metrics to track Question Option Cost and verdict Shared core or duplicated brains Shared contracts and packs Recommended. Fix once; add a capability or surface in 3 to 4 steps. Costs: migration work, discipline to version contracts, a shared layer that can become a bottleneck. Keep two brains No migration risk and AI-SRE moves independently. Ev\n\nAcceptance >> ll switch restores the legacy decision; hard gates unchanged. Exit: the new surface passes contract tests with no bespoke code. Acceptance criteria and evals Policy parity: for every capability, surface and fixture tenant the resolver equals the legacy decision, or the difference is approved. Hard gates: a property test shows no flag combination enables a capability when permission, approval or tenant check fails; an unreadable source yields disabled with a reason. Contracts: schema validation f\n\nstays specific >> ; golden envelopes render within platform limits; the approval round trip works; reconnect and cancel follow the event contract. Where AI-SRE stays specific Plugs into the shared brain: tools and MCP through the registry and allowlist, already shared ( sre/toolbelt.rb:7-34 ); the policy resolver in place of its own gates ( ai/sre.rb:32-46 ); request context, envelope and renderers in place of Turbo and Slack projections on private state; the model gateway interface with ModelGateway retry and re",
+   "file": "tmp/soil/proofs/v5-gap-excerpts.txt"
+  },
+  {
+   "description": "Per-clause hit counts in live v5 HTML for ac-2, ac-3, ac-6 and ac-8",
+   "content": "== ac-2\n  'Ingress': 9 hits\n  'Identity': 1 hits\n  'Gateway': 25 hits\n  'Agent loop': 4 hits\n  'Prompts': 4 hits\n  'MCP': 8 hits\n  'memory': 11 hits\n  'Workflow state': 1 hits\n  'Events': 16 hits\n  'Surface adapters': 1 hits\n  'Flags': 4 hits\n  'Evals': 5 hits\n  'verified': 5 hits\n  'historical': 5 hits\n  'not established': 13 hits\n  '8c81596327': 4 hits\n  'Router': 0 hits\n== ac-3\n  'capability registry': 1 hits\n  'Policy resolver': 7 hits\n  'fail closed': 4 hits\n  'why': 7 hits\n  'RequestContext': 5 hits\n  'Envelope v1': 3 hits\n  'General assistant pack': 1 hits\n  'AI-SRE pack': 5 hits\n  'Renderer': 44 hits\n  'global model session': 2 hits\n  'across tenants': 3 hits\n  'Streaming and reconnect': 1 hits\n  'Cancellation': 2 hits\n  'Retries and idempotency': 1 hits\n  'Schema evolution': 1 hits\n  'Fallbacks': 7 hits\n  'Errors': 2 hits\n== ac-6\n  'add a capability': 2 hits\n  'add a surface': 1 hits\n  'adding-tools.md': 6 hits\n  '3 steps': 2 hits\n  '4 steps': 2 hits\n  'conformance': 1 hits\n  'golden eval': 1 hits\n  'fan-out': 4 hits\n  'Where AI-SRE stays specific': 1 hits\n  'verdict': 27 hits\n== ac-8\n  'Required': 11 hits\n  'Optional': 1 hits\n  'Unnecessary': 1 hits\n  'Phased migration': 1 hits\n  'Acceptance criteria and evals': 1 hits\n  'Unresolved decisions': 1 hits\n  'Shared core or duplicated': 1 hits\n  'external': 4 hits\n  'framework rewrite': 0 hits\n  'Metrics to track': 1 hits\n  'latency': 6 hits\n  'drift': 1 hits\n  'effort': 3 hits\n  'safety': 3 hits\n",
+   "file": "tmp/soil/proofs/v5-clause-audit.txt"
+  },
+  {
+   "description": "Clause-by-clause matrix of ac-2, ac-3, ac-6, ac-8 against live v6",
+   "content": "LIVE VERSION 1794839027-b960 (Version 6), 93620 bytes. Source file: the saved live HTML, not report.html\ndetails: 7 open: 0 tables: 9 inside details: 9 svgs: 6\nplayground/layer rows are script-built (CL/L array present): True layers in script: 15\nlayer names: ['Ingress', 'Identity and tenant', 'Gateway and model client', 'Agent loop', 'Prompts', 'Tools and MCP', 'Context and memory', 'Workflow state and jobs', 'Events and streams', 'Surface adapters', 'Flags and gating', 'Evals, observability, cost', 'Acme', 'Beta', 'Gamma']\n\nCLAUSE MATRIX  (requirement | live location | evidence in live text | result)\n\n[ac-2] OK  | side by side AI Foundation vs AI-SRE as one integrated comparison | #Today h2, SVG 'Today: two stacks side by side' | PASS\n[ac-2] OK  | current-state architecture diagram | Today SVG (6 layer rows, shared column) | PASS\n[ac-2] OK  | charts/graphs | NEW SVG 'Bar charts of primitive references per stack and layer sharing status' (10 primitives x 2 stacks, plus 12-layer status bar) | PASS (data = grep file counts, labelled structure not usage)\n[ac-2] OK  | trace across 12 layers: ingress, identity/tenant, gateway/model client, agent loop, prompts, tools/MCP, context/memory, workflow state/jobs, events/streams, surface adapters, flags, evals/observability/cost | closed details 'Layer-by-layer trace' filled by script from 12 entries | PASS in page source; rendering by script NOT browser-tested\n[ac-2] OK  | each claim tagged verified/historical/unknown/recommendation | legend pills verified, historical, not established, proposal | PASS (tags verified, unknown, proposal used per row; 'historical' used for KB/wiki sources)\n[ac-2] OK  | file:line citations at commit 8c81596327, 2026-11-14 | meta line, citation helper SHA, Sources details | PASS\n[ac-2] OK  | Router paths historical, not presented as current | chart caption (added in v6) | PASS\n[ac-3] OK  | shared contracts/policy/runtime primitives, not one global model session or cross-tenant memory | Target section lede + diagram | PASS\n[ac-3] OK  | capability registry; policy/config resolver with explicit precedence; fail-closed; why-disabled | Target SVG, Config section tiers 1-6 then hard gates 7-10, playground | PASS\n[ac-3] OK  | shared request context; versioned envelope; domain packs general + AI-SRE; thin renderers | Target SVG | PASS\n[ac-3] OK  | capability -> policy -> surface flow diagram | NEW SVG 'Capability to policy to surface flow' (v6) | PASS (conceptual, labelled not built)\n[ac-3] OK  | request/event sequence diagram covering streaming/reconnect, cancellation, retries/idempotency, schema evolution, fallbacks, errors | Sequence SVG steps 1-13 + closed robustness table | PASS\n[ac-6] OK  | how an engineer adds a capability: touched components, step count today (docs/ai/adding-tools.md) vs target, checks | Adding things h2: 5 steps today vs 3; touched-components table (NEW v6, closed) | PASS\n[ac-6] OK  | how an engineer adds a new surface: touched components, step count today vs target | 7+ touchpoints today vs 4; no runbook, 7 is derived from google_chat (stated) | PASS (today count is derived, labelled)\n[ac-6] OK  | contract/eval checks | generated conformance checks paragraph + 'golden eval case' | PASS\n[ac-6] OK  | where AI-SRE stays specific (phased hypothesis fan-out, evidence archive, verdict) vs shared | h3 'Where AI-SRE stays specific' | PASS\n[ac-8] OK  | required / optional / unnecessary changes, evidence-backed | Plan h3s Required, Optional, Unnecessary with ",
+   "file": "tmp/soil/proofs/v6-clause-matrix.txt"
+  },
+  {
+   "description": "Spot check of page claims against the monolith checkout (HEAD 81f00f16, not the pinned commit)",
+   "content": "Source check at /workspace/rootly HEAD 81f00f16 (the pinned 8c81596327 is not in this checkout; line numbers may drift)\n== adding-tools.md headings\n1:# Adding an AI Agent Tool\n9:## Tool types\n24:## Naming convention\n40:## Tool search and progress opt-ins\n63:## Add a native tool\n66:# app/services/ai/tools/get_widgets.rb\n124:### OAuth and API-key authorization\n162:## Home chat writes (`home_chat_write`)\n179:## Evidence of unavailable telemetry\n201:## Add a scoped MCP tool\n215:# app/services/ai/tools/datadog/list_widgets.rb\n266:## Add a provider\n326:## Empty count baselines\n343:## See also\n== READ_ONLY_TOOLS\n31:  READ_ONLY_TOOLS = [\n156:      .select { |tool| READ_ONLY_TOOLS.include?(tool.class) }\n== SURFACE_ALIASES\n225:    SURFACE_ALIASES = {\n245:      SURFACE_ALIASES.fetch(sym, sym)\n== guardrails surfaces\n87:surfaces:\n88:  slack: |\n125:  web: |\n132:  mobile: |\n139:  google_chat: |\n163:  api: |\n== SurfaceRenderer.register def\n30:    def register(resource_type, surface, &block)\n38:    def register_rich(resource_type, surface, &block)\n== AI-SRE refs to foundation primitives (files)\nSurfaceRenderer: 0\nStreamingEvents: 1\nConfirmationCheckpoint: 0\n== Registry/Allowlist AI-SRE files\n75\n== adding-tools.md \"Add a native tool\" numbered steps at lines 63-123: 1 Create the file, 2 Implement execute, 3 Web-chat allowlist gotcha, 4 Surface-renderer recipe, 5 Test = 5 steps (matches the page's 5)\n== note: StreamingEvents 1 hit = app/services/ai/agent/sse_streamer.rb, the foundation web SSE streamer the page excludes from the AI-SRE side; the other counts match the page (0, 0, 75). HEAD is a later commit than the pinned one, so this is a drift-tolerant spot check, not a re-run at 8c81596327.\n",
+   "file": "tmp/soil/proofs/v6-source-check.txt"
+  },
+  {
+   "description": "v7 clause matrix, rendered evidence paths and recount at the pinned SHA",
+   "content": "LIVE VERSION 7, version id 1794839270-1699 (published to the existing artifact, 93417 bytes built; same artifact id 7H4reCThRqBhiMHy6V1CBw)\nChange v6->v7: chart counts re-derived at pinned SHA 8c81596327976a2d6cca622a6dac3d42af46ada8 (tmp/soil/proofs/v7-recount.txt); chart titles now say OBSERVED (git grep -l) vs \"analyst classification, not measured\"; AI-SRE-side scope stated (ai/sre, ai/agent minus sse_streamer.rb, builders/ai_sre); \"0 files\" claims scoped to that.\nRENDERED EVIDENCE (local copy of the same built page.html served on localhost:3000; not the claude.ai-hosted copy):\n desktop full page screenshot: tmp/soil/evidence/desktop-desktop-4fc18a528a6d.png (1440x7800, verified stable)\n narrow screenshot request: tmp/soil/evidence/mobile-400-desktop-19d1e66e05c6.png -- tool captured 1440 wide, the width option was not honored; 400px NOT captured.\n UI action recording: tmp/soil/evidence/videos/ui-actions-desktop-2bb1e5c236bd.webm (real click on first <details> summary, select #pg-case value 3; tool: \"clip ends on a settled view\")\nCLAUSE MATRIX (v6 matrix tmp/soil/proofs/v6-clause-matrix.txt still applies clause by clause; v7 changes only chart counts/labels/scope notes)\nac-2 charts: PRESENT, now labelled observed vs classification; counts match v7-recount.txt: StreamingEvents 10|0, SurfaceRenderer 25|0, SurfaceFormatter 4|0, ResourceStreamFilter 9|0, ConfirmationCheckpoint 8|0, Orchestrator 13|3, Credits 16|5, Ai::Client 38|11, Flipper 90|51, Registry/Allowlist 47|75\nac-2 12-layer trace in closed details: PRESENT in source; visual open state recorded in the webm (first details only)\nac-3 flow + sequence diagrams: PRESENT; visible in the desktop full-page png\nac-6 touched-components table: PRESENT (closed details)\nUNTESTED: 400px rendering; dark theme; the claude.ai-hosted rendering; opening each details block individually.\n\nMethod: git grep -lE <pattern> at 8c81596327976a2d6cca622a6dac3d42af46ada8. AI-SRE side = app/services/ai/sre, app/services/ai/agent, app/builders/ai_sre, minus app/services/ai/agent/sse_streamer.rb (the foundation web SSE streamer). Foundation side = app/services/ai outside sre/ and agent/, plus app/services/ai/agent/sse_streamer.rb.\nStreamingEvents | foundation 10 | AI-SRE 0\nSurfaceRenderer | foundation 25 | AI-SRE 0\nSurfaceFormatter | foundation 4 | AI-SRE 0\nResourceStreamFilter | foundation 9 | AI-SRE 0\nConfirmationCheckpoint | foundation 8 | AI-SRE 0\nAi::Client | foundation 38 | AI-SRE 11\nTools::Registry|ToolAccess::Allowlist | foundation 47 | AI-SRE 75\nCredits|CostLedger | foundation 16 | AI-SRE 5\nFeatureFlag|Flipper | foundation 90 | AI-SRE 51\nOrchestrator | foundation 13 | AI-SRE 3\n",
+   "file": "tmp/soil/proofs/v7-clause-matrix.txt"
+  }
+ ],
+ "artifacts": [
+  {
+   "label": "One brain, many surfaces (research artifact, v7)",
+   "url": "https://claude.ai/artifact/7H4reCThRqBhiMHy6V1CBw"
+  }
+ ],
+ "attestations": [
+  {
+   "criterion_id": "ac-1",
+   "evidence": "Live read-back of the existing artifact URL returns v5; no other artifact written (checked on v5; v6 only adds content; browser layout untested)",
+   "proofs": [
+    "tmp/soil/proofs/v5-live-checks.txt",
+    "tmp/soil/proofs/ac1-publish-readback.txt"
+   ]
+  },
+  {
+   "criterion_id": "ac-2",
+   "evidence": "v6 adds the requested charts (bar chart of 10 primitives per stack, 12-layer sharing bar) and the Router-historical note; all 12 layers are in the live trace and each clause is OK in the matrix. Browser rendering untested. Source spot check in v6-source-check.txt confirms the 5 documented capability steps, the surface block lines, SURFACE_ALIASES, READ_ONLY_TOOLS and the 0/0/75 reference counts. v7: counts re-derived at pinned SHA 8c81596327 (v7-recount.txt), observed vs classification labelled, desktop render and click/select recording captured (v7-clause-matrix.txt); 400px untested.",
+   "proofs": [
+    "tmp/soil/proofs/v6-clause-matrix.txt",
+    "tmp/soil/proofs/v6-source-check.txt",
+    "tmp/soil/proofs/v7-clause-matrix.txt",
+    "tmp/soil/proofs/v7-recount.txt",
+    "tmp/soil/evidence/desktop-desktop-4fc18a528a6d.png"
+   ]
+  },
+  {
+   "criterion_id": "ac-3",
+   "evidence": "v6 adds the capability->policy->surface flow diagram; the other clauses (registry, resolver, request context, envelope, packs, sequence diagram concerns) are OK in the matrix. The target is a stated design, not built. Source spot check in v6-source-check.txt confirms the 5 documented capability steps, the surface block lines, SURFACE_ALIASES, READ_ONLY_TOOLS and the 0/0/75 reference counts. v7: counts re-derived at pinned SHA 8c81596327 (v7-recount.txt), observed vs classification labelled, desktop render and click/select recording captured (v7-clause-matrix.txt); 400px untested.",
+   "proofs": [
+    "tmp/soil/proofs/v6-clause-matrix.txt",
+    "tmp/soil/proofs/v6-source-check.txt",
+    "tmp/soil/proofs/v7-clause-matrix.txt",
+    "tmp/soil/proofs/v7-recount.txt",
+    "tmp/soil/evidence/desktop-desktop-4fc18a528a6d.png"
+   ]
+  },
+  {
+   "criterion_id": "ac-4",
+   "evidence": "Playground select with six scenarios, resolver with tiers and hard gates present (checked on v5; v6 only adds content; browser layout untested)",
+   "proofs": [
+    "tmp/soil/proofs/v5-live-checks.txt",
+    "tmp/soil/proofs/sec-playground.txt"
+   ]
+  },
+  {
+   "criterion_id": "ac-5",
+   "evidence": "Ownership section, envelope/Block Kit example and ownership matrix present (see the section excerpts in v5-criteria-excerpts.txt; page is a design from code reading, not built; no measured charts) (checked on v5; v6 only adds content; browser layout untested)",
+   "proofs": [
+    "tmp/soil/proofs/v5-live-checks.txt",
+    "tmp/soil/proofs/v5-criteria-excerpts.txt",
+    "tmp/soil/proofs/ac-5-coverage.txt",
+    "tmp/soil/proofs/sec-ownership.txt"
+   ]
+  },
+  {
+   "criterion_id": "ac-6",
+   "evidence": "v6 adds a touched-components table; recipes, step counts, checks and AI-SRE specifics are OK in the matrix. The surface count of 7 is derived and labelled so. Source spot check in v6-source-check.txt confirms the 5 documented capability steps, the surface block lines, SURFACE_ALIASES, READ_ONLY_TOOLS and the 0/0/75 reference counts. v7: counts re-derived at pinned SHA 8c81596327 (v7-recount.txt), observed vs classification labelled, desktop render and click/select recording captured (v7-clause-matrix.txt); 400px untested.",
+   "proofs": [
+    "tmp/soil/proofs/v6-clause-matrix.txt",
+    "tmp/soil/proofs/v6-source-check.txt",
+    "tmp/soil/proofs/v7-clause-matrix.txt",
+    "tmp/soil/proofs/v7-recount.txt",
+    "tmp/soil/evidence/desktop-desktop-4fc18a528a6d.png"
+   ]
+  },
+  {
+   "criterion_id": "ac-7",
+   "evidence": "0 open details, all 8 tables inside details, data-theme and viewport rules present; responsive layout not visually captured (checked on v5; v6 only adds content; browser layout untested)",
+   "proofs": [
+    "tmp/soil/proofs/v5-live-checks.txt",
+    "tmp/soil/proofs/static-checks.txt",
+    "tmp/soil/proofs/live-readback.txt"
+   ]
+  },
+  {
+   "criterion_id": "ac-8",
+   "evidence": "v6 states the 'no framework rewrite by default' wording; every other clause is OK in the matrix.",
+   "proofs": [
+    "tmp/soil/proofs/v6-clause-matrix.txt"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+Method: git grep -lE <pattern> at 8c81596327976a2d6cca622a6dac3d42af46ada8. AI-SRE side = app/services/ai/sre, app/services/ai/agent, app/builders/ai_sre, minus app/services/ai/agent/sse_streamer.rb (the foundation web SSE streamer). Foundation side = app/services/ai outside sre/ and agent/, plus app/services/ai/agent/sse_streamer.rb.
+StreamingEvents | foundation 10 | AI-SRE 0
+SurfaceRenderer | foundation 25 | AI-SRE 0
+SurfaceFormatter | foundation 4 | AI-SRE 0
+ResourceStreamFilter | foundation 9 | AI-SRE 0
+ConfirmationCheckpoint | foundation 8 | AI-SRE 0
+Ai::Client | foundation 38 | AI-SRE 11
+Tools::Registry|ToolAccess::Allowlist | foundation 47 | AI-SRE 75
+Credits|CostLedger | foundation 16 | AI-SRE 5
+FeatureFlag|Flipper | foundation 90 | AI-SRE 51
+Orchestrator | foundation 13 | AI-SRE 3

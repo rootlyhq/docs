@@ -1,0 +1,40 @@
+Source check at /workspace/rootly HEAD 81f00f16 (the pinned 8c81596327 is not in this checkout; line numbers may drift)
+== adding-tools.md headings
+1:# Adding an AI Agent Tool
+9:## Tool types
+24:## Naming convention
+40:## Tool search and progress opt-ins
+63:## Add a native tool
+66:# app/services/ai/tools/get_widgets.rb
+124:### OAuth and API-key authorization
+162:## Home chat writes (`home_chat_write`)
+179:## Evidence of unavailable telemetry
+201:## Add a scoped MCP tool
+215:# app/services/ai/tools/datadog/list_widgets.rb
+266:## Add a provider
+326:## Empty count baselines
+343:## See also
+== READ_ONLY_TOOLS
+31:  READ_ONLY_TOOLS = [
+156:      .select { |tool| READ_ONLY_TOOLS.include?(tool.class) }
+== SURFACE_ALIASES
+225:    SURFACE_ALIASES = {
+245:      SURFACE_ALIASES.fetch(sym, sym)
+== guardrails surfaces
+87:surfaces:
+88:  slack: |
+125:  web: |
+132:  mobile: |
+139:  google_chat: |
+163:  api: |
+== SurfaceRenderer.register def
+30:    def register(resource_type, surface, &block)
+38:    def register_rich(resource_type, surface, &block)
+== AI-SRE refs to foundation primitives (files)
+SurfaceRenderer: 0
+StreamingEvents: 1
+ConfirmationCheckpoint: 0
+== Registry/Allowlist AI-SRE files
+75
+== adding-tools.md "Add a native tool" numbered steps at lines 63-123: 1 Create the file, 2 Implement execute, 3 Web-chat allowlist gotcha, 4 Surface-renderer recipe, 5 Test = 5 steps (matches the page's 5)
+== note: StreamingEvents 1 hit = app/services/ai/agent/sse_streamer.rb, the foundation web SSE streamer the page excludes from the AI-SRE side; the other counts match the page (0, 0, 75). HEAD is a later commit than the pinned one, so this is a drift-tolerant spot check, not a re-run at 8c81596327.

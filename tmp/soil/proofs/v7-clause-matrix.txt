@@ -1,0 +1,12 @@
+LIVE VERSION 7, version id 1794839270-1699 (published to the existing artifact, 93417 bytes built; same artifact id 7H4reCThRqBhiMHy6V1CBw)
+Change v6->v7: chart counts re-derived at pinned SHA 8c81596327976a2d6cca622a6dac3d42af46ada8 (tmp/soil/proofs/v7-recount.txt); chart titles now say OBSERVED (git grep -l) vs "analyst classification, not measured"; AI-SRE-side scope stated (ai/sre, ai/agent minus sse_streamer.rb, builders/ai_sre); "0 files" claims scoped to that.
+RENDERED EVIDENCE (local copy of the same built page.html served on localhost:3000; not the claude.ai-hosted copy):
+ desktop full page screenshot: tmp/soil/evidence/desktop-desktop-4fc18a528a6d.png (1440x7800, verified stable)
+ narrow screenshot request: tmp/soil/evidence/mobile-400-desktop-19d1e66e05c6.png -- tool captured 1440 wide, the width option was not honored; 400px NOT captured.
+ UI action recording: tmp/soil/evidence/videos/ui-actions-desktop-2bb1e5c236bd.webm (real click on first <details> summary, select #pg-case value 3; tool: "clip ends on a settled view")
+CLAUSE MATRIX (v6 matrix tmp/soil/proofs/v6-clause-matrix.txt still applies clause by clause; v7 changes only chart counts/labels/scope notes)
+ac-2 charts: PRESENT, now labelled observed vs classification; counts match v7-recount.txt: StreamingEvents 10|0, SurfaceRenderer 25|0, SurfaceFormatter 4|0, ResourceStreamFilter 9|0, ConfirmationCheckpoint 8|0, Orchestrator 13|3, Credits 16|5, Ai::Client 38|11, Flipper 90|51, Registry/Allowlist 47|75
+ac-2 12-layer trace in closed details: PRESENT in source; visual open state recorded in the webm (first details only)
+ac-3 flow + sequence diagrams: PRESENT; visible in the desktop full-page png
+ac-6 touched-components table: PRESENT (closed details)
+UNTESTED: 400px rendering; dark theme; the claude.ai-hosted rendering; opening each details block individually.

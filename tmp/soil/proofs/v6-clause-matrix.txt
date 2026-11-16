@@ -1,0 +1,31 @@
+LIVE VERSION 1794839027-b960 (Version 6), 93620 bytes. Source file: the saved live HTML, not report.html
+details: 7 open: 0 tables: 9 inside details: 9 svgs: 6
+playground/layer rows are script-built (CL/L array present): True layers in script: 15
+layer names: ['Ingress', 'Identity and tenant', 'Gateway and model client', 'Agent loop', 'Prompts', 'Tools and MCP', 'Context and memory', 'Workflow state and jobs', 'Events and streams', 'Surface adapters', 'Flags and gating', 'Evals, observability, cost', 'Acme', 'Beta', 'Gamma']
+
+CLAUSE MATRIX  (requirement | live location | evidence in live text | result)
+
+[ac-2] OK  | side by side AI Foundation vs AI-SRE as one integrated comparison | #Today h2, SVG 'Today: two stacks side by side' | PASS
+[ac-2] OK  | current-state architecture diagram | Today SVG (6 layer rows, shared column) | PASS
+[ac-2] OK  | charts/graphs | NEW SVG 'Bar charts of primitive references per stack and layer sharing status' (10 primitives x 2 stacks, plus 12-layer status bar) | PASS (data = grep file counts, labelled structure not usage)
+[ac-2] OK  | trace across 12 layers: ingress, identity/tenant, gateway/model client, agent loop, prompts, tools/MCP, context/memory, workflow state/jobs, events/streams, surface adapters, flags, evals/observability/cost | closed details 'Layer-by-layer trace' filled by script from 12 entries | PASS in page source; rendering by script NOT browser-tested
+[ac-2] OK  | each claim tagged verified/historical/unknown/recommendation | legend pills verified, historical, not established, proposal | PASS (tags verified, unknown, proposal used per row; 'historical' used for KB/wiki sources)
+[ac-2] OK  | file:line citations at commit 8c81596327, 2026-11-14 | meta line, citation helper SHA, Sources details | PASS
+[ac-2] OK  | Router paths historical, not presented as current | chart caption (added in v6) | PASS
+[ac-3] OK  | shared contracts/policy/runtime primitives, not one global model session or cross-tenant memory | Target section lede + diagram | PASS
+[ac-3] OK  | capability registry; policy/config resolver with explicit precedence; fail-closed; why-disabled | Target SVG, Config section tiers 1-6 then hard gates 7-10, playground | PASS
+[ac-3] OK  | shared request context; versioned envelope; domain packs general + AI-SRE; thin renderers | Target SVG | PASS
+[ac-3] OK  | capability -> policy -> surface flow diagram | NEW SVG 'Capability to policy to surface flow' (v6) | PASS (conceptual, labelled not built)
+[ac-3] OK  | request/event sequence diagram covering streaming/reconnect, cancellation, retries/idempotency, schema evolution, fallbacks, errors | Sequence SVG steps 1-13 + closed robustness table | PASS
+[ac-6] OK  | how an engineer adds a capability: touched components, step count today (docs/ai/adding-tools.md) vs target, checks | Adding things h2: 5 steps today vs 3; touched-components table (NEW v6, closed) | PASS
+[ac-6] OK  | how an engineer adds a new surface: touched components, step count today vs target | 7+ touchpoints today vs 4; no runbook, 7 is derived from google_chat (stated) | PASS (today count is derived, labelled)
+[ac-6] OK  | contract/eval checks | generated conformance checks paragraph + 'golden eval case' | PASS
+[ac-6] OK  | where AI-SRE stays specific (phased hypothesis fan-out, evidence archive, verdict) vs shared | h3 'Where AI-SRE stays specific' | PASS
+[ac-8] OK  | required / optional / unnecessary changes, evidence-backed | Plan h3s Required, Optional, Unnecessary with citations | PASS
+[ac-8] OK  | phased migration that retains current behavior | Plan: 5 phases each with Keeps and Exit | PASS
+[ac-8] OK  | acceptance criteria and evals | h3 'Acceptance criteria and evals' | PASS
+[ac-8] OK  | unresolved decisions | h3 'Unresolved decisions' (8 items) | PASS
+[ac-8] OK  | trade-offs: shared core vs duplicated brains; in-house extension vs external framework, no framework rewrite by default | closed details 'Trade-offs and metrics'; v6 wording 'default is no framework rewrite' | PASS
+[ac-8] OK  | metrics: capability parity/config drift, add-capability/add-surface effort, task success, latency/cost, safety/reliability | metrics table, 5 rows, status 'not measured' | PASS (proposed metrics; not measured, stated)
+
+BROWSER CHECKS: NOT RUN. Playwright exists in the VM but the harness refused scripted page.evaluate checks and offers record/snapshot only against localhost:3000, which does not serve this page. Desktop/narrow layout, dark theme, and playground clicks are UNTESTED for v6.

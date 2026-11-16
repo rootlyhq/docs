@@ -1,0 +1,34 @@
+[
+  {
+    "criterion_id": "ac-1",
+    "evidence": "New artifact published at https://claude.ai/code/artifact/32d51bca-2ace-4d33-b0c8-a1ec9e89e0e6 (new URL, no existing artifact touched); also shared as Soil page /pages/pg_vet8wb6cwi0pzac5 from tmp/soil/report.html."
+  },
+  {
+    "criterion_id": "ac-2",
+    "evidence": "tmp/soil/report.html sections 'Today' (12-layer side-by-side lane diagram + SVG topology), 'What the inventory says' (adoption, convergence, context, write-risk, flags, footprint charts); every claim tagged verified/historical/unknown/recommendation with file:line citations at rootly 8c81596327 (2026-11-14); Router paths treated as historical in the evidence drawer."
+  },
+  {
+    "criterion_id": "ac-3",
+    "evidence": "tmp/soil/report.html sections 'Target' (layered shared-core architecture with tenant boundary), 'Capability \u2192 policy \u2192 surface' flow diagram with fail-closed hard gates, and 'Request and event sequence' SVG with reconnect, cancel, retry/idempotency, schema evolution, fallback and error notes plus six robustness cards."
+  },
+  {
+    "criterion_id": "ac-4",
+    "evidence": "tmp/soil/report.html #playground: interactive conceptual resolver (capability, tenant, surface, kill switch, override, tenant default, rollout flag, permission) that evaluates every tier, shows enabled/why-disabled, keeps permission/approval as hard gates ('Flip every flag on' still disabled without permission; set_status on API disabled because it cannot approve), plus capability x surface matrix and generated config; one Envelope v1 payload rendered as web cards, Slack Block Kit (with JSON) and text fallback, labelled 'Conceptual sample, not a product screenshot'. Logic verified in jsdom."
+  },
+  {
+    "criterion_id": "ac-5",
+    "evidence": "tmp/soil/report.html #ownership: brain / prose profile / renderer ownership cards with 'never' rules, grounded in SurfaceRenderer.register (surface_renderer.rb:30), SurfaceFormatter (surface_formatter.rb:21-30), guardrails.yml surfaces (:88-163) via prompt_registry.rb:59-62, %%%sentinel%%% (resource_stream_filter.rb:9); three-path comparison incl. AI-SRE Slack/Turbo path (render.rb:9, v2_presentation.rb:5, slack_projection.rb:31, run_broadcast.rb:6); four verified ownership leaks; ownership matrix inside a closed details."
+  },
+  {
+    "criterion_id": "ac-6",
+    "evidence": "tmp/soil/report.html #recipes: today-vs-target step bars (capability 5 -> 3 from docs/ai/adding-tools.md:63-123; surface 7 derived touchpoints -> 4, no runbook found), tabbed step lists with touched components and contract/eval checks, and a pack-boundary diagram separating shared brain from AI-SRE-specific phased hypothesis fan-out, evidence archive, durable phases and verdict contract v3."
+  },
+  {
+    "criterion_id": "ac-7",
+    "evidence": "tmp/soil/report.html (artifact v3): purple palette with light/dark tokens; WCAG contrast computed for all token pairs and, in a real Chromium over CDP, 0 low-contrast text nodes in light and dark at 400px and 1280px; document scrollWidth == viewport at both (no horizontal body scroll, closed and expanded); dark-mode on-fill token fixed white-on-light-purple failures; skip link, main landmark, focus rings. jsdom: 4 tables, 0 outside <details>, 12 details all closed by default; chart methods moved into closed 'Counting method' details with visible denominators/commit/date labels; convergence chart labelled qualitative; 181 file:line citations are links to the pinned commit (all 105 distinct targets verified to exist with valid line numbers). 'Not measured here' card separates existing instrumentation (inference_telemetry.rb, orchestrator.rb:637, cost_ledger.rb, braintrust_logger.rb) from proposed metric definitions and states it does not imply telemetry is absent or zero and that counts are not performance/savings claims."
+  },
+  {
+    "criterion_id": "ac-8",
+    "evidence": "tmp/soil/report.html #conclusion: Required (5) / Optional (6) / Unnecessary (5) changes each tagged and cited; 5-phase migration with 'behaviour kept' and exit check per phase; acceptance criteria and evals (policy, contracts, agent quality, runtime safety, effort); 8 unresolved decisions; three trade-off cards (shared core vs duplicated brains incl. rejected global brain; in-house extension vs external framework with no-rewrite default and unevaluated-framework caveat; config enables/code enforces); five metric groups (parity/drift, add-capability/surface effort, task success, latency/cost, safety/reliability) all marked not measured here, with proposed definitions vs existing signals and a closed-by-default definitions table."
+  }
+]

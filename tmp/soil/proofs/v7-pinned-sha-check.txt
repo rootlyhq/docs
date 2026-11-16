@@ -1,0 +1,36 @@
+PINNED SHA 8c81596327976a2d6cca622a6dac3d42af46ada8 (fetched via git; git grep at that tree)
+commit date 2026-11-14T05:45:01+00:00
+counts: symbol | AI-SRE-dirs files | rest of app/services/ai files (excl. AI-SRE dirs)
+StreamingEvents | 1 | 9
+SurfaceRenderer | 0 | 25
+SurfaceFormatter | 0 | 4
+ResourceStreamFilter | 1 | 8
+ConfirmationCheckpoint | 0 | 8
+Ai::Client | 11 | 38
+Tools::Registry|ToolAccess::Allowlist | 75 | 47
+Credits|CostLedger | 5 | 16
+FeatureFlag|Flipper | 51 | 90
+Orchestrator | 3 | 13
+== cited lines
+app/services/ai/features/web_chat.rb:31 =>   READ_ONLY_TOOLS = [
+app/services/ai/tools/base.rb:225 =>     SURFACE_ALIASES = {
+app/services/ai/surface_renderer.rb:30 =>     def register(resource_type, surface, &block)
+config/ai/guardrails.yml:87 => surfaces:
+config/ai/guardrails.yml:139 =>   google_chat: |
+app/services/ai/agent/sre.rb:10 =>       toolbelt { Ai::Agent::Sre::Toolbelt.new(self) }
+app/services/ai/confirmation_checkpoint.rb:21 =>   def self.from_tool_result(tool_call:, result:, task_id: nil)
+app/services/ai/streaming_events.rb:9 =>   module StreamingEvents
+app/services/ai/agent/model_gateway.rb:5 =>     class ModelGateway
+app/services/ai/sre/render.rb:9 =>       SENTINEL_RE = /%%%sre_verdict:(\{.*?\})%%%/m
+app/services/ai/resource_stream_filter.rb:9 => #   %%%sentinel_type:{json data}%%%
+app/services/ai/surface_formatter.rb:21 =>     def format(content, surface:)
+app/services/ai/agents/assistant.rb:112 =>     def enabled?(team: nil, surface: nil)
+app/services/ai/sre.rb:32 =>     def agent_enabled?(team:)
+docs/ai-sre-design/CONTRACT.md:1 => # AI SRE UX rework — shared data contract (v3)
+app/services/ai/tools/registry.rb:121 =>     def for_context(team:, incident: nil, surface: nil, session: nil,
+== adding-tools.md numbered steps
+1. **Create the file** under `app/services/ai/tools/` subclassing `Ai::Tools::Base`.
+2. **Implement `execute`.** Guard on `team`, call `enforce_required_abilities!`
+3. **Web-chat allowlist gotcha.** The web chat panel only shows tools whose
+4. **Surface-renderer recipe (only if it returns a `resource:` sentinel that
+5. **Test** (mirror `spec/services/ai/tools/get_severities_spec.rb`): a DSL

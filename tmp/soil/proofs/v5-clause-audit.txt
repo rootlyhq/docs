@@ -1,0 +1,62 @@
+== ac-2
+  'Ingress': 9 hits
+  'Identity': 1 hits
+  'Gateway': 25 hits
+  'Agent loop': 4 hits
+  'Prompts': 4 hits
+  'MCP': 8 hits
+  'memory': 11 hits
+  'Workflow state': 1 hits
+  'Events': 16 hits
+  'Surface adapters': 1 hits
+  'Flags': 4 hits
+  'Evals': 5 hits
+  'verified': 5 hits
+  'historical': 5 hits
+  'not established': 13 hits
+  '8c81596327': 4 hits
+  'Router': 0 hits
+== ac-3
+  'capability registry': 1 hits
+  'Policy resolver': 7 hits
+  'fail closed': 4 hits
+  'why': 7 hits
+  'RequestContext': 5 hits
+  'Envelope v1': 3 hits
+  'General assistant pack': 1 hits
+  'AI-SRE pack': 5 hits
+  'Renderer': 44 hits
+  'global model session': 2 hits
+  'across tenants': 3 hits
+  'Streaming and reconnect': 1 hits
+  'Cancellation': 2 hits
+  'Retries and idempotency': 1 hits
+  'Schema evolution': 1 hits
+  'Fallbacks': 7 hits
+  'Errors': 2 hits
+== ac-6
+  'add a capability': 2 hits
+  'add a surface': 1 hits
+  'adding-tools.md': 6 hits
+  '3 steps': 2 hits
+  '4 steps': 2 hits
+  'conformance': 1 hits
+  'golden eval': 1 hits
+  'fan-out': 4 hits
+  'Where AI-SRE stays specific': 1 hits
+  'verdict': 27 hits
+== ac-8
+  'Required': 11 hits
+  'Optional': 1 hits
+  'Unnecessary': 1 hits
+  'Phased migration': 1 hits
+  'Acceptance criteria and evals': 1 hits
+  'Unresolved decisions': 1 hits
+  'Shared core or duplicated': 1 hits
+  'external': 4 hits
+  'framework rewrite': 0 hits
+  'Metrics to track': 1 hits
+  'latency': 6 hits
+  'drift': 1 hits
+  'effort': 3 hits
+  'safety': 3 hits

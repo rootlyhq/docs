@@ -1,0 +1,75 @@
+ac-3 verbatim clause audit vs rendered published page (headless Chromium DOM of tmp/soil/report.html, same HTML as published artifact)
+
+1. CLAUSE: shared contracts/policy/runtime primitives
+   QUOTE: "The brain is a set of shared contracts, one policy resolver and runtime primitives. It is not one global model session and not shared memory across tenants: every run is scoped to one tenant and one request context, as Ai::FactsQu"
+   RELATION: Layered diagram: Surfaces > thin layer > Contracts > Brain core > Domain packs > Platform
+
+2. CLAUSE: not one global model session or cross-tenant memory
+   QUOTE: "It is not one global model session and not shared memory across tenants: every run is scoped to one tenant and one request context, as Ai::FactsQuery already does ( facts_query.rb:11-12 ). This is the accepted direction in the KB "
+   RELATION: and 'Why not one shared session or memory?' card; 'Tenant-scoped memory ... Never crosses tenants'
+
+3. CLAUSE: capability registry
+   QUOTE: "Capability registry one source of truth, built on Tools::Registry . Policy resolver one decision, fixed precedence, fail closed, always returns why. Runtime primitives one model gateway, tool runner, budgets, approvals, event emit"
+   RELATION: fed by Capability manifest in Contracts row; 'How the pieces connect' step 1
+
+4. CLAUSE: single policy/config resolver with explicit precedence
+   QUOTE: "Config tier (most specific wins; deny at 1–2 is absolute): Platform kill switch Tenant entitlement (plan, seat, integration) Tenant × surface override Tenant default Capability default Hard gates ( no flag can relax ): User permis"
+   RELATION: flow step 2 lists the 5-tier order, resolver reads tenant x surface config + RequestContext (wiring step 2)
+
+5. CLAUSE: fail-closed auth
+   QUOTE: "If any source cannot be read: fail closed . → 3 · Decision enabled | disabled with reasons[] (which tier said no), approval: auto | required , and the surface formatting profile. Today the "why" is spread across call sites; no sin"
+   RELATION: hard gates 'no flag can relax': user permission, approval, tenant isolation; sequence note 'Fail closed: no decision, no run'
+
+6. CLAUSE: why-disabled diagnostics
+   QUOTE: "Decision enabled | disabled with reasons[] (which tier said no), approval: auto | required , and the surface formatting profile. Today the "why" is spread across call sites; no single why-disabled API was found in the code searche"
+   RELATION: Decision returned from step 2 to step 3; playground shows the same per-tier why
+
+7. CLAUSE: shared request context
+   QUOTE: "RequestContext v1 tenant, actor, surface, locale, abilities, trace id, idempotency key. Capability manifest id, tools, required abilities, write risk, packs, surfaces, eval suite. Envelope / Event v1 typed parts (text, card, table"
+   RELATION: built by ingress adapter, consumed by resolver (sequence msg 2: resolve(RequestContext, surface, capability))
+
+8. CLAUSE: versioned response/event envelope
+   QUOTE: "Envelope / Event v1 typed parts (text, card, table, approval, verdict) with a schema version and sequence number. Brain core (shared runtime) Capability registry one source of truth, built on Tools::Registry . Policy resolver one "
+   RELATION: emitted by packs, rendered by renderers (sequence msg 9 append Event {seq, v:1, type})
+
+9. CLAUSE: domain packs (general + AI-SRE)
+   QUOTE: "General assistant pack tool loop, skills, home chat, automations. AI-SRE pack phased parallel-hypothesis RCA, evidence engine, verdict. Keeps its workflow. Future packs post-mortem, on-call, status page. Add a pack, not a new stac"
+   RELATION: AI-SRE pack keeps phased parallel-hypothesis RCA; both compose the same runtime primitives
+
+10. CLAUSE: thin renderers
+   QUOTE: "Renderer turns an Envelope into cards, Block Kit or text. Falls back to text for unknown parts. Contracts (versioned, shared) RequestContext v1 tenant, actor, surface, locale, abilities, trace id, idempotency key. Capability manif"
+   RELATION: Envelope -> prose profile + renderer -> surface; falls back to text
+
+11. CLAUSE: capability -> policy -> surface flow diagram
+   QUOTE: "1 · Declare Capability manifest: incident.summarize , its tools, abilities, write risk, packs, default surfaces, eval suite. Today: tool classes self-register; the surface list is the contexts DSL plus READ_ONLY_TOOLS in features/"
+   RELATION: 4 steps Declare -> Resolve policy -> Decision -> Render per surface, arrows between
+
+12. CLAUSE: how capabilities, tenant/surface config and rendering connect (added this round)
+   QUOTE: "How the pieces connect ➜ recommendation Capabilities are declared once in the capability manifest (tools, required abilities, write risk, pack, default surfaces, eval suite) and loaded into the capability registry. Tenant and surface configuration is data the policy resolver reads: kill switch, entitlement, tenant × surface override, tenant default, capability default. The resolver also receives the RequestContext built by the ingress adapter, and returns one decision with reasons[] . Hard gates (user ability, approval for write risk, tenant isolation) are checked by the runtime on every tool call, not by config. If the resolver or a gate cannot decide, the run does not start (fail closed). The domain pack (general assistant or AI-SRE) runs its own loop on the shared runtime primitives and appends versioned Envelope events. The prose profile shapes free text for the surface, and the renderer maps each envelope part to cards, Block Kit or text, falling back to text for unknown parts or versions. What "one brain" means here: one set of contracts, one policy decision and one set of runtime primitives that every surface and pack uses. It does not mean one global model session, one shared prompt or one memory across tenants. Each run is its own short-lived session scoped to one tenant; packs may use different prompts and tiers; memory is tenant-scoped. Surfaces and tenants therefore differ by configuration, not by code. Extend, do not rewrite: this layers contracts over the existi"
+
+13. CLAUSE: request/event sequence - streaming/reconnect
+   SVG LABEL QUOTE: "Reconnect: Last-Event-ID → replay from seq 12 cancel(run_id) via adapter 13 Event {cancell"
+   CARD QUOTE: "Streaming and reconnect ? unknown Today: SSE with a 15s heartbeat ( agent/sse_streamer.rb:13 ). No Last-Event-ID or replay handling was found in the AI controllers and services searched. ➜ recommendat"
+
+14. CLAUSE: request/event sequence - cancellation
+   SVG LABEL QUOTE: "cancel(run_id) via adapter 13 Event {cancelled} or Event {error, retryable}"
+   CARD QUOTE: "Cancellation ? unknown Today: cancel references exist in AI-SRE progressive phases; none found in the foundation chat paths searched. ➜ recommendation Target: cancel(run_id) stops at the next checkpoi"
+
+15. CLAUSE: request/event sequence - retries/idempotency
+   SVG LABEL QUOTE: "Idempotency-Key) 2 resolve(RequestContext, surface, capability) 3 Decision {enabled, reaso"
+   CARD QUOTE: "Retries and idempotency ✔ verified-current Today: AI-SRE start takes an idempotency key ( ai/sre.rb:131 ), phases use leases with generations ( phase_run.rb:57-78 ); gateway retries live in the V2 mod"
+
+16. CLAUSE: request/event sequence - schema evolution
+   SVG LABEL QUOTE: "Unknown v or part → text fallback 11 card · Block Kit · text Reconnect: Last-Event-ID → re"
+   CARD QUOTE: "Schema evolution ? unknown Today: AI-SRE verdict JSON is versioned (v3, CONTRACT.md:1 ); sentinels for foundation resources carry no version found in the code read. ➜ recommendation Target: v on every"
+
+17. CLAUSE: request/event sequence - fallbacks
+   SVG LABEL QUOTE: "fallback tier 6 stream deltas 7 call(tool, args) — re-check ability + approval 8 result | "
+   CARD QUOTE: "Fallbacks ✔ verified-current Today: cross-provider model fallback in tiers.yml and both gateways ( client.rb:249 , native_fallbacks.rb ). ➜ recommendation Target: add a renderer fallback (card → text)"
+
+18. CLAUSE: request/event sequence - errors
+   SVG LABEL QUOTE: "Event {error, retryable}"
+   CARD QUOTE: "Errors ✔ verified-current Today: typed ErrorEvent mapped to an SSE frame ( agent/sse_streamer.rb:96 ). ➜ recommendation Target: errors carry code and retryable , rendered by each surface."
+
+SEQUENCE DIAGRAM actors (SVG): Surface client, Ingress adapter, Policy resolver, Brain runtime (pack), Model gateway, Tools, Event log, Renderer; steps 1-13 as quoted in sec-sequence.txt.
+RESIDUAL (not a gap in the target design): current-state facts tagged '? unknown' (no single why-disabled API today; no Last-Event-ID replay found; no foundation cancel path found; foundation sentinels carry no version). The criterion asks for the TARGET architecture, which specifies each.

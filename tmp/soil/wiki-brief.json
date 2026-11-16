@@ -1,0 +1,39 @@
+{
+  "pages": [
+    {
+      "path": "repos/rootly/wiki/slack-ai-agent-and-canvases.md",
+      "title": "Slack AI agent and canvases",
+      "stale": true,
+      "stalePaths": [
+        "app/builders/ai_sre/completed_message.rb",
+        "app/builders/ai_sre/finished_reply_message.rb",
+        "app/builders/ai_sre/investigating_message.rb",
+        "app/builders/concerns/ai_agent_tip.rb",
+        "app/clients/slack/terminal_errors.rb",
+        "app/clients/slack/user_groups.rb",
+        "app/clients/slack_client.rb",
+        "app/controllers/api/v1/groups_controller.rb",
+        "app/controllers/api/v1/services_controller.rb",
+        "app/controllers/concerns/slack_channels_write_guard.rb",
+        "app/controllers/concerns/strip_ai_slack_unfurl_params.rb",
+        "app/jobs/concerns/slack_agent_error_handling.rb",
+        "app/jobs/slack/cache_channels.rb",
+        "app/models/integrations/slack_account.rb",
+        "app/services/ai/automations/slack_destination_write_authorization.rb",
+        "app/services/ai/sre/slack_stream.rb",
+        "app/services/slack_account_service.rb",
+        "app/services/slack_channel_write_authorizer.rb",
+        "app/services/slack_topic_formatter.rb",
+        "docs/slack-agent-channel-access.md"
+      ],
+      "summary": "The Slack AI agent answers `@Rootly` mentions and DMs in Slack, and Rootly projects AI SRE investigations into Slack threads as live progress messages. This page covers six pieces of that: - the channel-access rules the agent applies when it reads Slack; - the guards that stop users writing to Slack channels they cannot see; - Slack's hosted MCP connector; - the Genius canvas actions; - the Block Kit builders that render AI SRE progress; - the error handling shared by agent jobs. Slash commands and modals are covered on [[Slash commands and interactive modals]]. The investigation engine itself is covered on [[AI SRE investigations]]. ## Entry points | Entry point | What it does | | --- | --- | | `SlackChannelsWriteGuard` (controller concern) | Installs `before_action`s on `create`/`update` that reject Slack channel IDs the user cannot see ([src](https://github.com/rootlyhq/rootly/blob/e9…"
+    },
+    {
+      "path": "repos/rootly/wiki/ai-sre-investigations.md",
+      "title": "AI SRE investigations",
+      "stale": false,
+      "stalePaths": [],
+      "summary": "## Purpose and scope \"AI SRE\" covers two investigation back ends that share the `/investigations` vocabulary: - **TierZero.** This is an external agent product. Rootly users reach it through magic-link redirects, and its investigations are mirrored onto alerts as `tier_zero_investigations`. - **In-house `Ai::Sre::Investigation` pipelines.** These are phased runs with hypotheses, evidence and causal edges. Mycelium is one experimental variant among them. The continuous and causal-link docs cover the \"generic\" variants. Mycelium hands an alert or incident to an external agent engine. The engine investigates through an in-process, read-only gateway, and Mycelium writes the verdict from the observations the gateway recorded ([README](https://github.com/rootlyhq/rootly/blob/9456465e7e40144d9d45fdbea9d7446006d8c8ac/app/services/ai/agent/sre/mycelium/README.md#L1-L3)). Only admins can run it, b…"
+    }
+  ]
+}

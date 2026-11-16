@@ -1,0 +1,65 @@
+{
+  "ticket": "create-a-new-research-artifact-for-standardizing",
+  "title": "Research artifact: standardizing and revamping our AI foundations (AI Foundation vs AI-SRE)",
+  "summary": "Ticketless analysis. Produce a NEW, interactive, purple, high-signal research artifact comparing the two AI variants in the rootly monolith (general AI Foundation assistant vs AI-SRE) from current code, and a concrete low-maintenance path to one shared brain (contracts, policy, runtime primitives), capabilities enabled by config, domain packs (AI-SRE keeps its parallel-hypothesis RCA workflow), and thin per-surface renderers/prose. All backing tables live behind closed expanders. No product code changes or PRs; the deliverable is a published page and its URL.",
+  "change_kind": "chore",
+  "change_kind_reason": "Research/visual deliverable, not a bug fix or product feature: nothing is committed to any repo; the page is published as a new Artifact.",
+  "work_kind": "document",
+  "acceptance_criteria": [
+    {
+      "id": "ac-1",
+      "text": "A NEW artifact is published (new URL, no existing artifact overwritten, not the two earlier analytics lanes' artifacts) and its URL is returned in the final report.",
+      "kind": "change",
+      "cites": "Publish the artifact/page and return its URL"
+    },
+    {
+      "id": "ac-2",
+      "text": "The page shows AI Foundation and AI-SRE side by side as one integrated comparison (current-state architecture diagram plus charts/graphs), traced across ingress, identity/tenant context, gateway/model client, agent loop, prompts, tools/MCP, context/memory, workflow state/jobs, events/streams, surface adapters, flags, evals/observability/cost, each claim tagged verified-current vs historical vs unknown vs recommendation, with file:line citations at the repo commit measured (8c81596327, 2026-11-14). Scope per operator answer: rootlyhq/rootly at /workspace/attached/rootly is read-only evidence at pinned commit 8c81596327; no repo is changed; the architecture overview's Router paths are historical and must not be presented as current.",
+      "kind": "change",
+      "cites": "visualize and plot on charts/graphs/uml/arch diagrams between AI foundation and AI-SRE"
+    },
+    {
+      "id": "ac-3",
+      "text": "A target 'one brain, many surfaces' architecture is shown as shared contracts/policy/runtime primitives (not one global model session or cross-tenant memory): capability registry, single policy/config resolver with explicit precedence, fail-closed auth and why-disabled diagnostics, shared request context, versioned response/event envelope, domain packs (general + AI-SRE), thin renderers; plus a capability -> policy -> surface flow diagram and a request/event sequence diagram (streaming/reconnect, cancellation, retries/idempotency, schema evolution, fallbacks, errors).",
+      "kind": "change",
+      "cites": "1 brain with many surfaces very quick adaptability when it comes to what is enabled where"
+    },
+    {
+      "id": "ac-4",
+      "text": "An interactive config example lets a viewer toggle a capability per surface/tenant and shows the resolved policy decision (enabled / why-disabled, with permissions and approval requirements never bypassed by the flag), and one capability is rendered on web (cards) and Slack (Block Kit) from the SAME semantic payload, labelled as a conceptual sample, not a product screenshot.",
+      "kind": "change",
+      "cites": "everyone gets whatthe brain can do with a simple config flag"
+    },
+    {
+      "id": "ac-5",
+      "text": "Per-surface formatting/prose ownership is explicit (what the brain, the prose profile and the renderer each own), grounded in the existing Ai::SurfaceRenderer / Ai::SurfaceFormatter / config/ai/guardrails.yml surfaces / %%%sentinel%%% mechanisms and the AI-SRE parallel Slack/Turbo path.",
+      "kind": "change",
+      "cites": "formating and prose per surface, web can rendercards vs slakc blocks etc"
+    },
+    {
+      "id": "ac-6",
+      "text": "The page shows exactly how an engineer adds a capability and adds a new surface (touched components, step count today from docs/ai/adding-tools.md vs target, contract/eval checks), and where AI-SRE stays specific (phased hypothesis fan-out, evidence archive, verdict) vs shared.",
+      "kind": "change",
+      "cites": "All that should be super easy to add/do maintain"
+    },
+    {
+      "id": "ac-7",
+      "text": "Purple palette, accessible contrast, responsive at ~400px and desktop with no horizontal body scroll; ALL research tables/inventories/methodology/source details are inside <details> expanders that are closed by default, with concise clickable evidence links near the claims; charts use measured data with denominators/commit/date labels, or qualitative diagrams where unmeasured; no fabricated scores or savings. Per operator answer: charts use repo-measured inventory only (counts at commit 8c81596327, with the counting method cited); runtime usage, latency, cost and success rates appear as 'not measured here' placeholders with proposed metric definitions, existing instrumentation described separately from proposed metrics, 'not measured here' never implies telemetry is absent or zero, and inventory counts are never used to claim runtime performance or savings.",
+      "kind": "change",
+      "cites": "Purple colorscheme, high signal ,hide any tables that back up your investigation"
+    },
+    {
+      "id": "ac-8",
+      "text": "The conclusion lists evidence-backed required / optional / unnecessary changes, a phased migration that retains current behavior, acceptance criteria and evals, unresolved decisions, trade-offs (shared core vs duplicated brains; in-house extension vs external framework, no framework rewrite by default), and metrics to track (capability parity/config drift, add-capability/add-surface effort, task success, latency/cost, safety/reliability).",
+      "kind": "change",
+      "cites": "make it one of the best ai foundation harnesses out there"
+    }
+  ],
+  "open_questions": [],
+  "out_of_scope": [
+    {
+      "quote": "no product code changes or PRs",
+      "reason": "Research-only deliverable: the target design is proposed in the artifact, not implemented; there is no PR or deploy step."
+    }
+  ]
+}

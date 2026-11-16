@@ -1,0 +1,1320 @@
+<title>One Brain, Many Surfaces</title>
+<style>
+:root{
+  --bg:#faf8ff; --surface:#ffffff; --surface2:#f3effd; --ink:#1d1433; --muted:#51456f; --line:#ddd4f5;
+  --p:#6d28d9; --p-soft:#ede9fe; --p-ink:#4c1d95; --found:#6d28d9; --found-soft:#ede9fe; --sre:#a21caf; --sre-soft:#fae8ff;
+  --shared:#312e81; --shared-soft:#e0e7ff; --gap:#92400e; --gap-soft:#fef3c7; --rec:#0f766e; --rec-soft:#ccfbf1;
+  --on:#ffffff; --hist:#475569; --hist-soft:#e2e8f0; --shadow:0 1px 2px rgba(60,20,120,.08),0 6px 24px rgba(60,20,120,.06);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#14091f; --surface:#1e1230; --surface2:#271a3f; --ink:#f3eefc; --muted:#c4b8e0; --line:#3a2a5c;
+  --p:#a78bfa; --p-soft:#2e1f4f; --p-ink:#ddd0ff; --found:#a78bfa; --found-soft:#2b1d4a; --sre:#e879f9; --sre-soft:#3a1745;
+  --shared:#a5b4fc; --shared-soft:#1f2152; --gap:#fcd34d; --gap-soft:#3d2c0a; --rec:#5eead4; --rec-soft:#0c3a37;
+  --on:#14091f; --hist:#cbd5e1; --hist-soft:#2a3345; --shadow:none; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#14091f; --surface:#1e1230; --surface2:#271a3f; --ink:#f3eefc; --muted:#c4b8e0; --line:#3a2a5c;
+  --p:#a78bfa; --p-soft:#2e1f4f; --p-ink:#ddd0ff; --found:#a78bfa; --found-soft:#2b1d4a; --sre:#e879f9; --sre-soft:#3a1745;
+  --shared:#a5b4fc; --shared-soft:#1f2152; --gap:#fcd34d; --gap-soft:#3d2c0a; --rec:#5eead4; --rec-soft:#0c3a37;
+  --on:#14091f; --hist:#cbd5e1; --hist-soft:#2a3345; --shadow:none; color-scheme:dark;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-inline:max(16px,env(safe-area-inset-left,0px));overflow-x:hidden}
+.wrap{max-width:1120px;margin-inline:auto;padding-block:20px 64px}
+a{color:var(--p-ink)}
+code,.cite{font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}
+code{background:var(--p-soft);padding:1px 5px;border-radius:4px;color:var(--p-ink);word-break:break-word}
+h1{font-size:clamp(28px,5.5vw,44px);line-height:1.1;margin:.2em 0 .25em;letter-spacing:-.02em}
+h2{font-size:clamp(20px,3.2vw,26px);margin:0 0 6px;letter-spacing:-.01em}
+h3{font-size:16px;margin:0 0 4px}
+p{margin:.4em 0}
+.muted{color:var(--muted)}
+.hero{background:linear-gradient(135deg,#2e1065 0%,#5b21b6 55%,#86198f 100%);color:#fff;border-radius:20px;padding:clamp(20px,4vw,40px);box-shadow:var(--shadow)}
+.hero p{color:#ede9fe;max-width:70ch}
+.hero .kick{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#d8b4fe;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:4px 11px;font-size:12.5px;color:#fff}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:6px;overflow-x:auto;padding:10px 0;margin-top:10px;background:var(--bg);scrollbar-width:thin}
+nav.toc a{white-space:nowrap;text-decoration:none;font-size:13px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--p-ink)}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--p-soft);outline:2px solid var(--p);outline-offset:1px}
+section{margin-top:44px;scroll-margin-top:60px}
+.lede{color:var(--muted);max-width:78ch;margin-bottom:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.kpi{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--p)}
+.kpi small{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:0}
+/* tags */
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:1px 8px;border-radius:999px;border:1px solid;white-space:nowrap;vertical-align:middle}
+.t-v{background:var(--p-soft);color:var(--p-ink);border-color:var(--p)}
+.t-h{background:var(--hist-soft);color:var(--hist);border-color:var(--hist);border-style:dashed}
+.t-u{background:var(--gap-soft);color:var(--gap);border-color:var(--gap)}
+.t-r{background:var(--rec-soft);color:var(--rec);border-color:var(--rec)}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:10px 0 0;font-size:13px}
+.legend span.d{color:var(--muted)}
+.cite{color:var(--muted);display:inline-block;word-break:break-all}
+/* lane diagram */
+.lanes{display:grid;grid-template-columns:130px 1fr 1fr;gap:8px;align-items:stretch}
+.lanes .head{font-weight:800;font-size:13px;text-align:center;padding:8px;border-radius:10px}
+.lanes .head.f{background:var(--found);color:var(--on)}
+.lanes .head.s{background:var(--sre);color:var(--on)}
+.lanes .head.l{color:var(--muted);text-align:left;font-weight:600}
+.layer{display:contents}
+.layer>.lab{font-size:12.5px;font-weight:700;display:flex;align-items:center;color:var(--p-ink)}
+.lbox{appearance:none;font:inherit;text-align:left;cursor:pointer;border:1.5px solid var(--line);border-radius:10px;padding:7px 9px;background:var(--surface);color:var(--ink);font-size:12.5px;line-height:1.35;min-height:46px}
+.lbox:hover{border-color:var(--p)}
+.lbox:focus-visible{outline:3px solid var(--p);outline-offset:1px}
+.lbox.f{border-left:5px solid var(--found);background:var(--found-soft)}
+.lbox.s{border-left:5px solid var(--sre);background:var(--sre-soft)}
+.lbox.span{grid-column:span 2;border-left:5px solid var(--shared);background:var(--shared-soft)}
+.lbox[aria-pressed="true"]{outline:3px solid var(--p);outline-offset:1px}
+.lbox .st{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.lbox.span .st{color:var(--shared)}
+@media (max-width:720px){
+  .lanes{grid-template-columns:1fr}
+  .lanes .head.l{display:none}
+  .layer>.lab{margin-top:12px;border-top:2px solid var(--line);padding-top:8px}
+  .lbox.span{grid-column:auto}
+}
+.detail{margin-top:14px;border:2px solid var(--p);border-radius:14px;padding:14px;background:var(--surface)}
+.detail h3{color:var(--p-ink)}
+.detail .two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:8px}
+.detail .col{border-radius:10px;padding:10px;font-size:13.5px}
+.detail .col.f{background:var(--found-soft);border-left:5px solid var(--found)}
+.detail .col.s{background:var(--sre-soft);border-left:5px solid var(--sre)}
+.detail .col.b{background:var(--shared-soft);border-left:5px solid var(--shared)}
+.detail ul{margin:.3em 0;padding-left:1.1em}
+/* svg diagrams */
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:6px}
+.scroll svg{display:block;min-width:760px;width:100%;height:auto}
+.hint{font-size:12px;color:var(--muted);margin:4px 2px 0}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--ink)}
+svg .bx{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+svg .bf{fill:var(--found-soft);stroke:var(--found);stroke-width:1.8}
+svg .bs{fill:var(--sre-soft);stroke:var(--sre);stroke-width:1.8}
+svg .bh{fill:var(--shared-soft);stroke:var(--shared);stroke-width:1.8}
+svg .bg{fill:var(--gap-soft);stroke:var(--gap);stroke-width:1.5;stroke-dasharray:5 3}
+svg .br{fill:var(--rec-soft);stroke:var(--rec);stroke-width:1.5}
+svg .ln{stroke:var(--muted);stroke-width:1.6;fill:none}
+svg .lnf{stroke:var(--found);stroke-width:1.8;fill:none}
+svg .lns{stroke:var(--sre);stroke-width:1.8;fill:none}
+svg .life{stroke:var(--line);stroke-width:1.5;stroke-dasharray:4 4}
+svg .t1{font-size:12.5px;font-weight:700}
+svg .t2{font-size:11px;fill:var(--muted)}
+svg .t3{font-size:11.5px}
+svg .ah{fill:var(--muted)}
+/* bar charts */
+.bars{display:grid;gap:7px}
+.bar{display:grid;grid-template-columns:minmax(96px,34%) 1fr auto;gap:8px;align-items:center;font-size:13px}
+.bar .tr{background:var(--p-soft);border-radius:6px;height:16px;position:relative;overflow:hidden}
+.bar .fill{position:absolute;inset:0 auto 0 0;border-radius:6px;background:var(--p)}
+.bar .fill.f{background:var(--found)}.bar .fill.s{background:var(--sre)}.bar .fill.h{background:var(--shared)}
+.bar b{font-variant-numeric:tabular-nums}
+.pair{display:grid;grid-template-columns:minmax(110px,30%) 1fr;gap:6px 10px;align-items:center;font-size:13px}
+.pair .tr{height:12px;background:var(--p-soft);border-radius:6px;position:relative;margin-bottom:3px}
+.pair .fill{position:absolute;inset:0 auto 0 0;border-radius:6px}
+.pair .num{font-size:11.5px;color:var(--muted)}
+.donut{width:150px;height:150px;border-radius:50%;margin:auto;position:relative}
+.donut::after{content:"";position:absolute;inset:32px;border-radius:50%;background:var(--surface)}
+.donut-c{position:absolute;inset:0;display:grid;place-content:center;z-index:1;text-align:center;font-weight:800;font-size:22px}
+.donut-c small{display:block;font-size:11px;font-weight:600;color:var(--muted)}
+.swatch{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.scale{display:flex;gap:3px;height:34px}
+.scale div{display:grid;place-content:center;font-size:11px;font-weight:800;color:var(--on);border-radius:6px;min-width:0;padding:0 4px;text-align:center}
+.method{font-size:12px;color:var(--muted);margin-top:8px}
+/* target arch */
+.arch{display:grid;gap:8px}
+.row{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));align-items:stretch}
+.rl{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:6px 0 -2px}
+.nb{border-radius:12px;padding:10px 12px;border:1.5px solid var(--line);background:var(--surface);font-size:13px}
+.nb b{display:block;font-size:13.5px}
+.nb.core{background:var(--shared-soft);border-color:var(--shared)}
+.nb.core b{color:var(--shared)}
+.nb.pack{background:var(--found-soft);border-color:var(--found)}
+.nb.pack.sre{background:var(--sre-soft);border-color:var(--sre)}
+.nb.thin{background:var(--p-soft);border-color:var(--p)}
+.nb.plat{background:var(--surface2)}
+.nb.contract{background:var(--rec-soft);border-color:var(--rec)}
+.nb.contract b{color:var(--rec)}
+.surf{display:flex;flex-wrap:wrap;gap:6px}
+.surf span{border:1px solid var(--p);background:var(--surface);border-radius:999px;padding:3px 11px;font-size:12.5px;color:var(--p-ink);font-weight:600}
+.fence{border:2px dashed var(--p);border-radius:16px;padding:10px;display:grid;gap:8px}
+.fence>.fl{font-size:12px;font-weight:700;color:var(--p-ink)}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.flow>.st{flex:1 1 220px;min-width:0}
+.flow>.ar{flex:0 0 auto;align-self:center;font-size:24px;color:var(--p);font-weight:800}
+@media (max-width:640px){.flow>.ar{transform:rotate(90deg);flex-basis:100%;text-align:center;height:24px;line-height:24px}}
+ol.prec{margin:.4em 0;padding-left:1.3em;font-size:13px}
+ol.prec li{margin:3px 0}
+.tier-no{color:var(--gap);font-weight:700}
+.gaps{counter-reset:g}
+.gapc{position:relative;padding-left:44px}
+.gapc::before{counter-increment:g;content:counter(g);position:absolute;left:12px;top:14px;width:24px;height:24px;border-radius:50%;background:var(--p);color:var(--on);font-weight:800;font-size:13px;display:grid;place-content:center}
+/* details */
+details{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin-top:12px}
+details>summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:14px;color:var(--p-ink);list-style:none;display:flex;gap:8px;align-items:center}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"▸";color:var(--p);transition:transform .15s}
+details[open]>summary::before{transform:rotate(90deg)}
+details>summary:focus-visible{outline:3px solid var(--p);outline-offset:1px;border-radius:12px}
+details .body{padding:0 14px 14px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:12.5px;min-width:640px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--p-soft);color:var(--p-ink);position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+/* playground */
+.pg{display:grid;gap:14px;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:start}
+@media (max-width:860px){.pg{grid-template-columns:minmax(0,1fr)}}
+.ctl{display:grid;gap:12px}
+.ctl label,.ctl .lbl{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;display:block;margin-bottom:4px}
+select,.seg button,.btn{font:inherit;font-size:14px;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:7px 10px;min-height:38px}
+select{width:100%}
+select:focus-visible,.seg button:focus-visible,.btn:focus-visible,.tabs button:focus-visible,.cell:focus-visible{outline:3px solid var(--p);outline-offset:1px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--p);color:var(--on);border-color:var(--p);font-weight:700}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--p)}
+.btn{cursor:pointer;background:var(--p);color:var(--on);border-color:var(--p);font-weight:700}
+.btn.ghost{background:var(--surface);color:var(--p-ink)}
+.verdict{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-radius:12px;padding:12px 14px;font-weight:800;font-size:18px}
+.verdict.on{background:var(--p-soft);color:var(--p-ink);border:2px solid var(--p)}
+.verdict.off{background:var(--gap-soft);color:var(--gap);border:2px solid var(--gap)}
+.verdict small{font-size:12.5px;font-weight:600;color:var(--muted);flex-basis:100%}
+.pill{font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px;border:1.5px solid currentColor}
+.rr{display:grid;grid-template-columns:22px 52px minmax(0,1fr);gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px;align-items:start}
+.rr:last-child{border-bottom:0}
+.rr .n{font-weight:800;color:var(--muted)}
+.rr .s{font-size:11px;font-weight:800;letter-spacing:.05em;border-radius:6px;padding:1px 6px;text-align:center}
+.rr .s.pass{background:var(--p-soft);color:var(--p-ink)}
+.rr .s.fail{background:var(--gap-soft);color:var(--gap)}
+.rr .s.skip{background:var(--hist-soft);color:var(--hist)}
+.rr.fail{background:linear-gradient(90deg,var(--gap-soft),transparent)}
+.grp{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:10px 0 2px}
+.grp.hard{color:var(--gap)}
+.note-b{margin-top:10px;border-radius:10px;padding:9px 12px;font-size:13px;background:var(--rec-soft);color:var(--ink);border-left:5px solid var(--rec)}
+.mx{display:grid;grid-template-columns:minmax(110px,1.2fr) repeat(5,minmax(0,1fr));gap:5px;font-size:12px}
+.mx .h{font-weight:800;color:var(--muted);text-align:center;font-size:11.5px;align-self:end}
+.mx .rl2{font-weight:700;align-self:center;font-size:12px}
+.cell{appearance:none;font:inherit;border:1.5px solid var(--line);border-radius:8px;padding:5px 3px;text-align:center;cursor:pointer;line-height:1.25;background:var(--surface);color:var(--ink);min-width:0;font-size:11.5px}
+.cell b{display:block;font-size:12px}
+.cell.on{background:var(--p-soft);border-color:var(--p);color:var(--p-ink)}
+.cell.ap{background:var(--shared-soft);border-color:var(--shared);color:var(--shared)}
+.cell.off{background:var(--gap-soft);border-color:var(--gap);color:var(--gap)}
+.cell.sel{outline:3px solid var(--p);outline-offset:1px}
+@media (max-width:560px){.mx{grid-template-columns:minmax(70px,1fr) repeat(5,minmax(0,1fr));font-size:11px}.cell{font-size:11px;padding:4px 1px}}
+pre.cfg,pre.json{margin:0;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow-x:auto;font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink)}
+.sample{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start}
+.sample h4{margin:0 0 6px;font-size:13px;color:var(--p-ink)}
+.badge-c{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:var(--gap-soft);color:var(--gap);border:1px dashed var(--gap);border-radius:999px;padding:2px 10px}
+.wcard{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface);margin-bottom:8px;box-shadow:var(--shadow);font-size:13px}
+.wcard .wh{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sev{background:var(--sre);color:var(--on);border-radius:6px;padding:1px 7px;font-size:11px;font-weight:800}
+.wfacts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.wfacts div{background:var(--surface2);border-radius:8px;padding:6px 8px}
+.wfacts small{display:block;color:var(--muted);font-size:11px}
+.wbtn{display:inline-block;margin-top:6px;background:var(--p);color:var(--on);border-radius:8px;padding:5px 12px;font-weight:700;font-size:12.5px}
+.slk{border:1px solid var(--line);border-radius:10px;background:#fff;color:#1d1c1d;padding:10px 12px;font-size:13px;font-family:Lato,system-ui,sans-serif}
+.slk .app{font-weight:800}.slk .app span{font-size:11px;background:#e8e8e8;border-radius:3px;padding:0 4px;margin-left:4px;color:#454245}
+.slk .h{font-weight:800;font-size:15px;margin:6px 0}
+.slk .fl{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin:6px 0}
+.slk .fl small{display:block;color:#5e5d5f;font-weight:800;font-size:12px}
+.slk hr{border:0;border-top:1px solid #ddd;margin:8px 0}
+.slk .sb{display:inline-block;border:1px solid #bbb;border-radius:6px;padding:4px 12px;font-weight:700;font-size:12.5px;background:#fff;color:#1d1c1d}
+.slk .cx{color:#5e5d5f;font-size:11.5px;margin-top:6px}
+.slk ul{margin:2px 0;padding-left:1.2em}
+.txt{white-space:pre-wrap;font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+/* ownership + recipes */
+.own3{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.own3 .card h3{display:flex;gap:8px;align-items:center}
+.own3 .no{color:var(--gap);font-size:13px}
+.own3 ul{margin:.3em 0;padding-left:1.1em;font-size:13.5px}
+.own3 li{margin:2px 0}
+.hdr-b{border-radius:10px;padding:6px 10px;color:#fff;font-weight:800;font-size:14px;margin:-4px -4px 8px}
+.hdr-b.br{background:var(--shared)}.hdr-b.pr{background:var(--found)}.hdr-b.rd{background:var(--sre)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hdr-b{color:#14091f}}
+:root[data-theme="dark"] .hdr-b{color:#14091f}
+.path{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:6px 0 12px}
+.path .pn{flex:1 1 130px;min-width:0;border-radius:10px;padding:7px 9px;font-size:12.5px;border:1.5px solid var(--line);background:var(--surface)}
+.path .pn.f{border-color:var(--found);background:var(--found-soft)}
+.path .pn.s{border-color:var(--sre);background:var(--sre-soft)}
+.path .pn.t{border-color:var(--rec);background:var(--rec-soft)}
+.path .pa{align-self:center;color:var(--p);font-weight:800}
+.path-l{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
+.tabs button{font:inherit;font-size:14px;font-weight:700;padding:8px 16px;border-radius:999px;border:1.5px solid var(--p);background:var(--surface);color:var(--p-ink);cursor:pointer;min-height:40px}
+.tabs button[aria-selected="true"]{background:var(--p);color:var(--on)}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0}
+.steps li{counter-increment:s;position:relative;padding:8px 8px 8px 38px;border-bottom:1px solid var(--line);font-size:13.5px}
+.steps li:last-child{border-bottom:0}
+.steps li::before{content:counter(s);position:absolute;left:4px;top:8px;width:24px;height:24px;border-radius:50%;background:var(--p);color:var(--on);font-weight:800;font-size:12.5px;display:grid;place-content:center}
+.steps.tg li::before{background:var(--rec)}
+.steps li.warn::before{background:var(--gap)}
+.steps .tc{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.steps .tc code{font-size:11.5px}
+.cmp{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start}
+.stepbar{display:grid;grid-template-columns:minmax(90px,28%) 1fr auto;gap:8px;align-items:center;font-size:13px;margin:4px 0}
+.stepbar .tr{height:18px;border-radius:6px;background:var(--p-soft);position:relative;overflow:hidden}
+.stepbar .fill{position:absolute;inset:0 auto 0 0;border-radius:6px}
+.packbox{border:2px solid var(--shared);border-radius:16px;padding:12px;background:var(--shared-soft)}
+.packbox .in{margin-top:10px;border:2px dashed var(--sre);border-radius:12px;padding:10px;background:var(--sre-soft)}
+.packbox ul,.in ul{margin:.3em 0;padding-left:1.1em;font-size:13.5px}
+.chk-list{margin:.3em 0;padding-left:1.1em;font-size:13.5px}
+/* evidence links, denominators, conclusion */
+a.cite{color:var(--p-ink);text-decoration:underline dotted;text-underline-offset:3px;word-break:break-all}
+a.cite:hover{text-decoration-style:solid}
+a:focus-visible{outline:3px solid var(--p);outline-offset:2px;border-radius:3px}
+.skip{position:absolute;left:-999px;top:0;background:var(--p);color:var(--on);padding:8px 14px;border-radius:0 0 10px 10px;z-index:20;font-weight:700}
+.skip:focus{left:16px}
+.den{display:block;font-size:12px;color:var(--muted);margin-top:8px;border-left:3px solid var(--p);padding-left:8px}
+details.mini{margin-top:8px;border-radius:8px}
+details.mini>summary{padding:6px 10px;font-size:12.5px;min-height:32px}
+details.mini .body{padding:0 10px 10px;font-size:12.5px;color:var(--muted)}
+.three{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start}
+.chg{border-radius:16px;border:1px solid var(--line);background:var(--surface);padding:14px;box-shadow:var(--shadow);border-top:6px solid var(--p)}
+.chg.req{border-top-color:var(--p)}.chg.opt{border-top-color:var(--shared)}.chg.unn{border-top-color:var(--gap)}
+.chg h3{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chg ul{margin:.3em 0;padding-left:1.1em;font-size:13.5px}
+.chg li{margin:6px 0}
+.phases{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));counter-reset:ph}
+.phase{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:12px 12px 12px;box-shadow:var(--shadow);border-top:6px solid var(--p);font-size:13px}
+.phase::before{counter-increment:ph;content:"Phase " counter(ph);display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.phase h3{font-size:15px}
+.phase .keep{margin-top:8px;border-radius:8px;padding:6px 8px;background:var(--rec-soft);border-left:4px solid var(--rec);font-size:12.5px}
+.phase .exit{margin-top:6px;border-radius:8px;padding:6px 8px;background:var(--p-soft);border-left:4px solid var(--p);font-size:12.5px}
+.phase ul{margin:.3em 0;padding-left:1.1em}
+.dec{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:10px 12px;font-size:13.5px}
+.dec b{display:block}
+.dec .opts{font-size:12.5px;color:var(--muted);margin-top:2px}
+.tr3{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start}
+.tr3 .card h3{margin-bottom:6px}
+.tr3 .opt{border-radius:10px;padding:8px 10px;font-size:13px;margin-top:6px;border-left:5px solid var(--line);background:var(--surface2)}
+.tr3 .opt.pick{border-left-color:var(--rec);background:var(--rec-soft)}
+.tr3 .opt b{display:block}
+.mgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start}
+.mcard h3{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mcard dl{margin:.4em 0;font-size:13px}
+.mcard dt{font-weight:800;color:var(--muted);font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-top:6px}
+.mcard dd{margin:0}
+.nm{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:var(--gap-soft);color:var(--gap);border:1px dashed var(--gap);border-radius:999px;padding:1px 9px}
+.evlist{margin:.3em 0;padding-left:1.1em;font-size:13px}
+.evlist li{margin:3px 0}
+footer{margin-top:48px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}details>summary::before{transition:none}}
+</style>
+
+<a class="skip" href="#answer">Skip to content</a>
+<div class="wrap">
+
+<header class="hero">
+  <div class="kick">Research artifact · AI foundations</div>
+  <h1>One brain, many surfaces</h1>
+  <p>What the AI Foundation assistant and AI-SRE share today, where they fork, and the smallest set of contracts that turns them into one brain with capabilities switched on by config and a thin renderer per surface.</p>
+  <div class="chips">
+    <span class="chip">Evidence: <code style="background:rgba(255,255,255,.18);color:#fff">rootlyhq/rootly @ 8c81596327</code></span>
+    <span class="chip">Commit time 2026-11-14 05:45 UTC · read-only</span>
+    <span class="chip">Repo inventory only · runtime metrics not measured here</span>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sections on this page">
+  <a href="#answer">Answer</a><a href="#today">Today: side by side</a><a href="#charts">Charts</a><a href="#gaps">Forks</a><a href="#target">Target architecture</a><a href="#flow">Capability → surface</a><a href="#sequence">Request sequence</a><a href="#playground">Try it</a><a href="#ownership">Who owns what</a><a href="#recipes">Add a capability / surface</a><a href="#conclusion">Conclusion</a><a href="#evidence">Evidence drawer</a>
+</nav>
+
+<div class="legend" role="note" aria-label="Claim tags">
+  <b>Every claim is tagged:</b>
+  <span><span class="tag t-v">✔ verified-current</span> <span class="d">read in code at the pinned commit</span></span>
+  <span><span class="tag t-h">⌛ historical</span> <span class="d">from KB / docs, not re-verified</span></span>
+  <span><span class="tag t-u">? unknown</span> <span class="d">not established</span></span>
+  <span><span class="tag t-r">➜ recommendation</span> <span class="d">proposal, not current</span></span>
+</div>
+<p class="hint" style="margin-top:6px">File:line citations are links to the file at the pinned commit on GitHub (rootlyhq/rootly access needed). Long method notes and tables sit in closed expanders.</p>
+
+<main id="main">
+<section id="answer">
+  <h2>The answer first</h2>
+  <p class="lede">You already own most of one brain. The tool registry, tool-access allowlist, model tiers, RubyLLM and Braintrust are shared. What is duplicated is everything around the model: the gateway wrapper, the event stream, the approval flow, the surface renderers and the on/off decision. Those are the seams to standardise.</p>
+  <div class="grid g4">
+    <div class="card"><div class="kpi">1 <small>of 12 layers</small></div><p>fully shared: tools and MCP, resolved through <code>Ai::Tools::Registry</code> and <code>Ai::ToolAccess::Allowlist</code>. <span class="tag t-v">✔</span></p></div>
+    <div class="card"><div class="kpi">4 <small>of 12 layers</small></div><p>share a core but fork on top: identity, model gateway, prompts, evals and cost. <span class="tag t-v">✔</span></p></div>
+    <div class="card"><div class="kpi">7 <small>of 12 layers</small></div><p>run as parallel mechanisms: ingress, loop, context, state, events, surfaces, gating. Convergence is analyst judgement from the trace below.</p></div>
+    <div class="card"><div class="kpi">0 <small>files</small></div><p>in AI-SRE code reference <code>SurfaceRenderer</code>, <code>StreamingEvents</code> or <code>ConfirmationCheckpoint</code>; the foundation side references them in 25, 9 and 8 files. <span class="tag t-v">✔</span></p></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>Recommended shape <span class="tag t-r">➜ recommendation</span></h3>
+    <p><b>Share contracts, policy and runtime primitives. Do not share one model session or one memory.</b> Add one capability manifest, one policy resolver with a fixed precedence, one versioned event envelope and one request context. Keep AI-SRE's phased hypothesis workflow as a domain pack on top. Surfaces become thin: an ingress adapter in, a renderer out, and a prose profile per surface.</p>
+  </div>
+</section>
+
+<section id="today">
+  <h2>Today: two variants, side by side</h2>
+  <p class="lede">Each row is one layer of the request path. Violet is the general AI Foundation assistant, magenta is AI-SRE, indigo spans both where code is shared. Select a box for the claims, tags and file:line citations.</p>
+  <div class="lanes" id="lanes" role="group" aria-label="Layer by layer comparison"></div>
+  <div class="detail" id="detail" aria-live="polite"><p class="muted">Select any box above to see what each variant does at that layer.</p></div>
+
+  <h3 style="margin-top:22px">Request topology at HEAD <span class="tag t-v">✔ verified-current</span></h3>
+  <div class="scroll"><svg id="topo" viewBox="0 0 960 560" role="img" aria-labelledby="topo-t topo-d">
+    <title id="topo-t">Current-state topology of AI Foundation and AI-SRE</title>
+    <desc id="topo-d">Two request paths, one for the AI Foundation assistant and one for AI-SRE, meeting in shared tool registry, model tiers, Braintrust and credits, then diverging again at output.</desc>
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>
+    <text x="20" y="22" class="t1" style="fill:var(--found)">AI FOUNDATION (general assistant)</text>
+    <text x="345" y="22" class="t1" style="fill:var(--shared)">SHARED</text>
+    <text x="670" y="22" class="t1" style="fill:var(--sre)">AI-SRE</text>
+    <!-- row 1 ingress -->
+    <rect x="20" y="36" width="270" height="62" rx="10" class="bf"/><text x="32" y="56" class="t1">Ingress</text><text x="32" y="73" class="t2">Slack::AgentJob · GoogleChat::AgentJob</text><text x="32" y="87" class="t2">web / API / mobile chat_stream controllers</text>
+    <rect x="670" y="36" width="270" height="62" rx="10" class="bs"/><text x="682" y="56" class="t1">Ingress</text><text x="682" y="73" class="t2">Ai::Sre::StartInvestigationJob</text><text x="682" y="87" class="t2">→ Ai::Agent::Scheduler.start!</text>
+    <!-- row 2 gate -->
+    <rect x="20" y="124" width="270" height="62" rx="10" class="bf"/><text x="32" y="144" class="t1">Gate</text><text x="32" y="161" class="t2">Assistant.enabled?(team:, surface:)</text><text x="32" y="175" class="t2">+ Api/Mobile/Home *Gating concerns</text>
+    <rect x="345" y="124" width="270" height="62" rx="10" class="bg"/><text x="357" y="144" class="t1" style="fill:var(--gap)">GAP: no shared resolver</text><text x="357" y="161" class="t2">team columns + Flipper + LaunchDarkly,</text><text x="357" y="175" class="t2">precedence encoded per call site</text>
+    <rect x="670" y="124" width="270" height="62" rx="10" class="bs"/><text x="682" y="144" class="t1">Gate</text><text x="682" y="161" class="t2">Sre.agent_enabled? · surface_enabled?</text><text x="682" y="175" class="t2">agents_enabled? (Flipper + column)</text>
+    <!-- row 3 loop -->
+    <rect x="20" y="212" width="270" height="62" rx="10" class="bf"/><text x="32" y="232" class="t1">Agent loop</text><text x="32" y="249" class="t2">Agents::Orchestrator · 25 tool calls</text><text x="32" y="263" class="t2">confirmation checkpoints</text>
+    <rect x="345" y="212" width="270" height="62" rx="10" class="bh"/><text x="357" y="232" class="t1" style="fill:var(--shared)">Tools + MCP</text><text x="357" y="249" class="t2">Tools::Registry.for_context</text><text x="357" y="263" class="t2">ToolAccess::Allowlist · RemoteMcp</text>
+    <rect x="670" y="212" width="270" height="62" rx="10" class="bs"/><text x="682" y="232" class="t1">Agent loop</text><text x="682" y="249" class="t2">Agent::Sre phases · fan-out 6 · PhaseJob</text><text x="682" y="263" class="t2">hypotheses → score → challenge → verdict</text>
+    <!-- row 4 model -->
+    <rect x="20" y="300" width="270" height="62" rx="10" class="bf"/><text x="32" y="320" class="t1">Model gateway A</text><text x="32" y="337" class="t2">Ai::Client · PII scrub · tier fallback</text><text x="32" y="351" class="t2">RubyLLM</text>
+    <rect x="345" y="300" width="270" height="62" rx="10" class="bh"/><text x="357" y="320" class="t1" style="fill:var(--shared)">RubyLLM · tiers.yml · Braintrust</text><text x="357" y="337" class="t2">tiers incl. sre_investigation,</text><text x="357" y="351" class="t2">sre_rendering, sre_evidence_selection</text>
+    <rect x="670" y="300" width="270" height="62" rx="10" class="bs"/><text x="682" y="320" class="t1">Model gateway B</text><text x="682" y="337" class="t2">Agent::ModelGateway &lt; RubyLLM::Chat</text><text x="682" y="351" class="t2">own timeout, retry, replay, fallbacks</text>
+    <!-- row 5 events/state -->
+    <rect x="20" y="388" width="270" height="62" rx="10" class="bf"/><text x="32" y="408" class="t1">State + events</text><text x="32" y="425" class="t2">Ai::Session · StreamingEvents (typed)</text><text x="32" y="439" class="t2">SSE heartbeat 15s · Redis mutex (Slack)</text>
+    <rect x="670" y="388" width="270" height="62" rx="10" class="bs"/><text x="682" y="408" class="t1">State + events</text><text x="682" y="425" class="t2">Investigation · PhaseRun lease 1h</text><text x="682" y="439" class="t2">Turbo RunBroadcast · Slack tee</text>
+    <rect x="345" y="388" width="270" height="62" rx="10" class="bh"/><text x="357" y="408" class="t1" style="fill:var(--shared)">Cost · evals · tracing</text><text x="357" y="425" class="t2">Credits · CostLedger · Braintrust</text><text x="357" y="439" class="t2">eval suites per side (72 / 89 files)</text>
+    <!-- row 6 surface -->
+    <rect x="20" y="476" width="270" height="62" rx="10" class="bf"/><text x="32" y="496" class="t1">Surface adapters</text><text x="32" y="513" class="t2">SSE · Slack Streamer · SurfaceRenderer</text><text x="32" y="527" class="t2">%%%type:{json}%%% sentinels</text>
+    <rect x="670" y="476" width="270" height="62" rx="10" class="bs"/><text x="682" y="496" class="t1">Surface adapters</text><text x="682" y="513" class="t2">V2Presentation · SlackProjection · builders</text><text x="682" y="527" class="t2">%%%sre_verdict:{json}%%% sentinel</text>
+    <rect x="345" y="476" width="270" height="62" rx="10" class="bg"/><text x="357" y="496" class="t1" style="fill:var(--gap)">GAP: two parallel mechanisms</text><text x="357" y="513" class="t2">same idea (payload → per-surface render),</text><text x="357" y="527" class="t2">no shared envelope or registry</text>
+    <!-- lane arrows -->
+    <path d="M155 98V124" class="lnf" marker-end="url(#ar)"/><path d="M155 186V212" class="lnf" marker-end="url(#ar)"/><path d="M155 274V300" class="lnf" marker-end="url(#ar)"/><path d="M155 362V388" class="lnf" marker-end="url(#ar)"/><path d="M155 450V476" class="lnf" marker-end="url(#ar)"/>
+    <path d="M805 98V124" class="lns" marker-end="url(#ar)"/><path d="M805 186V212" class="lns" marker-end="url(#ar)"/><path d="M805 274V300" class="lns" marker-end="url(#ar)"/><path d="M805 362V388" class="lns" marker-end="url(#ar)"/><path d="M805 450V476" class="lns" marker-end="url(#ar)"/>
+    <!-- cross arrows -->
+    <path d="M290 243H345" class="ln" marker-end="url(#ar)"/><path d="M670 243H615" class="ln" marker-end="url(#ar)"/>
+    <path d="M290 331H345" class="ln" marker-end="url(#ar)"/><path d="M670 331H615" class="ln" marker-end="url(#ar)"/>
+    <path d="M290 419H345" class="ln" marker-end="url(#ar)"/><path d="M670 419H615" class="ln" marker-end="url(#ar)"/>
+    <path d="M480 274V300" class="ln" marker-end="url(#ar)"/><path d="M480 362V388" class="ln" marker-end="url(#ar)"/>
+  </svg></div>
+  <p class="hint">Narrow screen: scroll the diagram sideways. Sources: lane boxes cite the claims in the layer detail above and the evidence drawer.</p>
+</section>
+
+<section id="charts">
+  <h2>What the inventory says</h2>
+  <p class="lede">All numbers are repo counts at <code>8c81596327</code>, taken with the commands in the evidence drawer. They describe structure, not runtime behaviour or savings. Usage, latency, cost and success rate per surface are <b>not measured here</b>; that does not mean telemetry is absent or zero (see the placeholders at the end of this section).</p>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Shared primitives: who actually uses them?</h3>
+      <p class="muted" style="font-size:13px">Files referencing each primitive. Violet = foundation side, magenta = AI-SRE side. <span class="tag t-v">✔</span></p>
+      <div class="pair" id="adopt"></div>
+      <span class="den">Denominators: 1,142 AI-SRE-side and 1,207 foundation-side .rb files · commit 8c81596327 · 2026-11-14. File counts, not runtime use.</span>
+      <details class="mini"><summary>Counting method</summary><div class="body"><code>grep -rl</code> per symbol. AI-SRE side = <code>app/services/ai/{sre,agent}</code> + <code>app/builders/ai_sre</code> (1,142 .rb files, excluding <code>agent/sse_streamer.rb</code>, which is the web chat streamer). Foundation side = rest of <code>app/services/ai</code> (1,207 .rb files).</div></details>
+    </div>
+    <div class="card">
+      <h3>Convergence by layer</h3>
+      <p class="muted" style="font-size:13px">Analyst judgement from the layer trace: shared = one implementation; core = shared base, forked on top; parallel = two mechanisms.</p>
+      <div class="bars" id="conv"></div>
+      <div class="scale" style="margin-top:12px" aria-label="Totals">
+        <div style="flex:1;background:var(--shared)">1 shared</div><div style="flex:4;background:var(--p)">4 core</div><div style="flex:7;background:var(--sre)">7 parallel</div>
+      </div>
+      <span class="den">Qualitative: 12 layers classified by judgement, not measured. Bar length shows category, not a score · commit 8c81596327.</span>
+      <details class="mini"><summary>How layers were classified</summary><div class="body"><b>shared</b> = one implementation serves both variants. <b>core</b> = a shared base, forked above it. <b>parallel</b> = two mechanisms doing the same job. Each call is traced with file:line citations in the evidence drawer (layer trace).</div></details>
+    </div>
+    <div class="card">
+      <h3>Who the tools are exposed to</h3>
+      <p class="muted" style="font-size:13px">Tools declaring each surface context (a tool can declare several). 157 tool files declare <code>contexts</code>; the rest default to all surfaces. <span class="tag t-v">✔</span></p>
+      <div class="bars" id="ctx"></div>
+      <span class="den">Denominator: 157 of 456 tool files declare <code>contexts</code> · commit 8c81596327 · 2026-11-14. Declarations, not call volume.</span>
+      <details class="mini"><summary>Counting method</summary><div class="body"><code>grep -rhoE "^\s*contexts .*" app/services/ai/tools</code>, counted per context symbol.</div></details>
+    </div>
+    <div class="card">
+      <h3>Write-risk declarations</h3>
+      <p class="muted" style="font-size:13px">58 of 456 tool-directory files declare <code>write_risk</code>. High forces a confirmation before each fresh call (<span class="cite">tools/base.rb:326</span>). <span class="tag t-v">✔</span></p>
+      <div style="position:relative;width:150px;height:150px;margin:6px auto"><div class="donut" style="background:conic-gradient(var(--sre) 0 60.3%,var(--p) 60.3% 86.2%,var(--shared) 86.2% 100%)"></div><div class="donut-c">58<small>declared</small></div></div>
+      <div style="font-size:13px;margin-top:8px"><span class="swatch" style="background:var(--sre)"></span>high 35 &nbsp; <span class="swatch" style="background:var(--p)"></span>low 15 &nbsp; <span class="swatch" style="background:var(--shared)"></span>none 8</div>
+      <span class="den">Denominator: 58 of 456 tool-directory files declare <code>write_risk</code> · commit 8c81596327 · 2026-11-14. Declarations, not executed writes.</span>
+      <details class="mini"><summary>Counting method</summary><div class="body">Per-level <code>grep -rlE "^\s*write_risk :level"</code>. Whether the other ~398 files inherit a default is not counted.</div></details>
+    </div>
+    <div class="card">
+      <h3>Three ways to say "on"</h3>
+      <p class="muted" style="font-size:13px">Distinct switches related to AI/SRE, by system. Regex-based, approximate. <span class="tag t-v">✔</span></p>
+      <div class="bars" id="flags"></div>
+      <span class="den">Approximate: ~121 + 17 + 11 switches, regex-based, order of magnitude only · commit 8c81596327 · 2026-11-14. Not a count of flags in use or enabled.</span>
+      <details class="mini"><summary>Counting method</summary><div class="body">Grep of <code>FeatureFlag</code> keys matching ai-/sre- patterns, Flipper symbols with sre/ai_ names, and <code>config_*ai/sre/agent*_enabled?</code> team columns. May include non-AI matches; treat as order of magnitude.</div></details>
+    </div>
+    <div class="card">
+      <h3>Code footprint</h3>
+      <p class="muted" style="font-size:13px">.rb files by area. <span class="tag t-v">✔</span></p>
+      <div class="bars" id="foot"></div>
+      <span class="den">Unit: .rb files per directory · commit 8c81596327 · 2026-11-14. Size, not quality or usage.</span>
+      <details class="mini"><summary>Counting method</summary><div class="body"><code>find &lt;dir&gt; -name '*.rb' | wc -l</code>. The tools tree holds 456 files; 242 subclass a tool base.</div></details>
+    </div>
+  </div>
+  <div class="card" id="notmeasured" style="margin-top:14px">
+    <h3>Not measured here <span class="tag t-u">? unknown</span></h3>
+    <p><b>Runtime usage, latency, cost and success rates were not queried in this study.</b> "Not measured here" does not mean telemetry is absent or zero, and the repo counts above must not be read as runtime performance, adoption or savings.</p>
+    <div class="grid g2" style="margin-top:8px">
+      <div class="nb"><b>Existing instrumentation (read in code, not queried)</b>
+        <ul class="evlist">
+          <li>Datadog span <code>ai.client.generate</code> and StatsD namespace <code>ai.client</code> around model calls: <span class="cite">inference_telemetry.rb:19-20</span></li>
+          <li>Datadog span <code>ai.tool.execute</code> per tool call: <span class="cite">agents/orchestrator.rb:637</span></li>
+          <li>Run-scoped token usage ledger across a multi-call run: <span class="cite">cost_ledger.rb:3-6</span>; metering modes in <span class="cite">docs/ai/usage-metering.md:3-9</span></li>
+          <li>Score and log push to Braintrust: <span class="cite">braintrust_logger.rb:6-7</span></li>
+          <li>Whether the AI-SRE V2 gateway reports into the same signals is not established. <span class="tag t-u">?</span></li>
+        </ul>
+      </div>
+      <div class="nb"><b>Proposed metric definitions (not measured here)</b>
+        <ul class="evlist">
+          <li><b>Adoption:</b> runs per tenant per week, by surface and pack.</li>
+          <li><b>Latency:</b> time to first token and to final envelope, p50 and p95, by surface and tier.</li>
+          <li><b>Cost:</b> credits per run by pack and tier. No savings claim is made.</li>
+          <li><b>Success:</b> eval pass rate per capability; verdict-accepted rate for AI-SRE.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gaps">
+  <h2>Seven forks worth closing</h2>
+  <p class="lede">Each is a place where the same job is done twice. Ordered by how much a new capability or surface pays for it today.</p>
+  <div class="grid g2 gaps" id="gapcards"></div>
+</section>
+
+<section id="target">
+  <h2>Target: one brain, many surfaces <span class="tag t-r">➜ recommendation</span></h2>
+  <p class="lede">The brain is a set of shared contracts, one policy resolver and runtime primitives. It is <b>not</b> one global model session and <b>not</b> shared memory across tenants: every run is scoped to one tenant and one request context, as <code>Ai::FactsQuery</code> already does (<span class="cite">facts_query.rb:11-12</span>). This is the accepted direction in the KB decision <i>message → foundation (surface-aware) → JSON → surface renders</i>. <span class="tag t-h">⌛</span></p>
+  <div class="arch" role="group" aria-label="Target architecture">
+    <div class="rl">Surfaces</div>
+    <div class="nb"><div class="surf"><span>Web</span><span>Mobile</span><span>Slack</span><span>Microsoft Teams</span><span>Google Chat</span><span>Public API</span><span>MCP</span><span>Email</span></div></div>
+    <div class="rl">Thin per-surface layer</div>
+    <div class="row">
+      <div class="nb thin"><b>Ingress adapter</b>authenticates, builds <code>RequestContext</code>, forwards. No business rules.</div>
+      <div class="nb thin"><b>Prose profile</b>tone, length, markup rules per surface. Replaces the per-surface block in <code>guardrails.yml</code>.</div>
+      <div class="nb thin"><b>Renderer</b>turns an <code>Envelope</code> into cards, Block Kit or text. Falls back to text for unknown parts.</div>
+    </div>
+    <div class="rl">Contracts (versioned, shared)</div>
+    <div class="row">
+      <div class="nb contract"><b>RequestContext v1</b>tenant, actor, surface, locale, abilities, trace id, idempotency key.</div>
+      <div class="nb contract"><b>Capability manifest</b>id, tools, required abilities, write risk, packs, surfaces, eval suite.</div>
+      <div class="nb contract"><b>Envelope / Event v1</b>typed parts (text, card, table, approval, verdict) with a schema version and sequence number.</div>
+    </div>
+    <div class="rl">Brain core (shared runtime)</div>
+    <div class="row">
+      <div class="nb core"><b>Capability registry</b>one source of truth, built on <code>Tools::Registry</code>.</div>
+      <div class="nb core"><b>Policy resolver</b>one decision, fixed precedence, fail closed, always returns why.</div>
+      <div class="nb core"><b>Runtime primitives</b>one model gateway, tool runner, budgets, approvals, event emitter.</div>
+    </div>
+    <div class="rl">Domain packs (compose primitives)</div>
+    <div class="row">
+      <div class="nb pack"><b>General assistant pack</b>tool loop, skills, home chat, automations.</div>
+      <div class="nb pack sre"><b>AI-SRE pack</b>phased parallel-hypothesis RCA, evidence engine, verdict. Keeps its workflow.</div>
+      <div class="nb pack" style="border-style:dashed"><b>Future packs</b>post-mortem, on-call, status page. Add a pack, not a new stack.</div>
+    </div>
+    <div class="rl">Platform (already exists)</div>
+    <div class="row">
+      <div class="nb plat"><b>Tiers + Braintrust</b><code>tiers.yml</code>, gateway, traces.</div>
+      <div class="nb plat"><b>Evals</b>contract tests per capability, golden sets.</div>
+      <div class="nb plat"><b>Credits + cost</b><code>CostLedger</code>, monthly allowance.</div>
+      <div class="nb plat"><b>Tenant-scoped memory</b>facts, knowledge, evidence. Never crosses tenants.</div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px" id="wiring">
+    <h3>How the pieces connect <span class="tag t-r">➜ recommendation</span></h3>
+    <ol class="prec">
+      <li><b>Capabilities</b> are declared once in the capability manifest (tools, required abilities, write risk, pack, default surfaces, eval suite) and loaded into the capability registry.</li>
+      <li><b>Tenant and surface configuration</b> is data the policy resolver reads: kill switch, entitlement, tenant × surface override, tenant default, capability default. The resolver also receives the <code>RequestContext</code> built by the ingress adapter, and returns one decision with <code>reasons[]</code>.</li>
+      <li><b>Hard gates</b> (user ability, approval for write risk, tenant isolation) are checked by the runtime on every tool call, not by config. If the resolver or a gate cannot decide, the run does not start (fail closed).</li>
+      <li>The <b>domain pack</b> (general assistant or AI-SRE) runs its own loop on the shared runtime primitives and appends versioned <code>Envelope</code> events.</li>
+      <li>The <b>prose profile</b> shapes free text for the surface, and the <b>renderer</b> maps each envelope part to cards, Block Kit or text, falling back to text for unknown parts or versions.</li>
+    </ol>
+    <p><b>What "one brain" means here:</b> one set of contracts, one policy decision and one set of runtime primitives that every surface and pack uses. It does <b>not</b> mean one global model session, one shared prompt or one memory across tenants. Each run is its own short-lived session scoped to one tenant; packs may use different prompts and tiers; memory is tenant-scoped. Surfaces and tenants therefore differ by configuration, not by code.</p>
+    <p><b>Extend, do not rewrite:</b> this layers contracts over the existing in-house harness (<code>Tools::Registry</code>, RubyLLM, <code>tiers.yml</code>); it does not adopt an external agent framework. <span class="tag t-h">⌛ KB decision: AI-SRE builds on the in-house harness</span></p>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>Why not one shared session or memory?</h3><p>Tenant isolation, per-surface latency budgets and AI-SRE's long-running phased runs all argue for many short-lived runs sharing code, not state. The foundation already stateless-scopes reads by team. <span class="tag t-v">✔</span></p></div>
+    <div class="card"><h3>Where the gateway fork goes</h3><p>Fold <code>Ai::Client</code> and <code>Ai::Agent::ModelGateway</code> behind one gateway interface that keeps both retry strategies as options. Both already sit on RubyLLM and <code>tiers.yml</code>. <span class="tag t-r">➜</span></p></div>
+  </div>
+</section>
+
+<section id="flow">
+  <h2>Capability → policy → surface <span class="tag t-r">➜ recommendation</span></h2>
+  <p class="lede">A capability is declared once. One resolver decides, per tenant and surface, whether it is on, and always says why. Each surface only chooses how to show the result. A flag can turn a capability on; it can never bypass permissions or approval.</p>
+  <div class="flow" role="group" aria-label="Capability to policy to surface flow">
+    <div class="st card"><h3>1 · Declare</h3><p>Capability manifest: <code>incident.summarize</code>, its tools, abilities, write risk, packs, default surfaces, eval suite.</p><p class="muted" style="font-size:13px">Today: tool classes self-register; the surface list is the <code>contexts</code> DSL plus <code>READ_ONLY_TOOLS</code> in <code>features/web_chat.rb:31</code>. <span class="tag t-v">✔</span></p></div>
+    <div class="ar" aria-hidden="true">→</div>
+    <div class="st card" style="border-color:var(--shared)"><h3>2 · Resolve policy</h3>
+      <p style="font-size:13px"><b>Config tier</b> (most specific wins; deny at 1–2 is absolute):</p>
+      <ol class="prec"><li>Platform kill switch</li><li>Tenant entitlement (plan, seat, integration)</li><li>Tenant × surface override</li><li>Tenant default</li><li>Capability default</li></ol>
+      <p style="font-size:13px"><b>Hard gates</b> (<span class="tier-no">no flag can relax</span>):</p>
+      <ol class="prec" start="6"><li>User permission (ability check)</li><li>Approval for write risk</li><li>Tenant isolation</li></ol>
+      <p style="font-size:13px">If any source cannot be read: <b>fail closed</b>.</p></div>
+    <div class="ar" aria-hidden="true">→</div>
+    <div class="st card"><h3>3 · Decision</h3><p><code>enabled | disabled</code> with <code>reasons[]</code> (which tier said no), <code>approval: auto | required</code>, and the surface formatting profile.</p><p class="muted" style="font-size:13px">Today the "why" is spread across call sites; no single why-disabled API was found in the code searched. <span class="tag t-u">? unknown</span></p></div>
+    <div class="ar" aria-hidden="true">→</div>
+    <div class="st card"><h3>4 · Render per surface</h3>
+      <p><b>Web</b> cards and tables · <b>Slack</b> Block Kit · <b>Teams / Google Chat</b> native cards · <b>API</b> JSON · <b>Email</b> text.</p><p class="muted" style="font-size:13px">Same envelope, different renderer. Unknown parts degrade to text.</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>Evidence the hard gates already exist <span class="tag t-v">✔</span></h3>
+      <ul style="margin:.3em 0;padding-left:1.1em;font-size:13.5px"><li><code>write_risk :high</code> forces confirmation (<span class="cite">tools/base.rb:326-331</span>).</li><li>Commits <code>e465184344</code>, <code>5d6a34778a</code> (2026-11-07) keep that gate closed when its flag cannot be read or there is no team.</li><li><code>Registry.for_context</code> applies surface, runtime gate, MCP connection, access mode, ability and team allowlist in order (<span class="cite">tools/registry.rb:121-179</span>).</li></ul></div>
+    <div class="card"><h3>What the resolver replaces <span class="tag t-v">✔</span></h3>
+      <ul style="margin:.3em 0;padding-left:1.1em;font-size:13.5px"><li>Per-surface <code>case</code> in <span class="cite">agents/assistant.rb:112-137</span>.</li><li>Three gating concerns, e.g. <span class="cite">api_ai_chat_gating.rb:6-7</span>.</li><li>AI-SRE's own base gates, <span class="cite">ai/sre.rb:32-46</span>.</li><li>A one-off LaunchDarkly check, <span class="cite">slack_webhook.rb:310</span>.</li></ul></div>
+  </div>
+</section>
+
+<section id="sequence">
+  <h2>Request and event sequence <span class="tag t-r">➜ recommendation</span></h2>
+  <p class="lede">One run, any surface. Orange notes mark the six robustness concerns; the cards below say what exists today for each.</p>
+  <div class="scroll"><svg id="seq" role="img" aria-labelledby="seq-t seq-d"><title id="seq-t">Target request and event sequence</title><desc id="seq-d">A surface client sends a message through an ingress adapter, the policy resolver, the brain runtime, the model gateway and tools. Events are appended to an event log and rendered per surface, with reconnect, cancel, retry, schema evolution, fallback and error handling noted.</desc></svg></div>
+  <p class="hint">Solid arrows are calls, dashed arrows are returns. Scroll sideways on a narrow screen.</p>
+  <div class="grid g3" style="margin-top:14px" id="robust"></div>
+</section>
+
+<section id="playground">
+  <h2>Try it: capability × surface × tenant <span class="tag t-r">➜ recommendation</span></h2>
+  <p class="lede">A conceptual simulator of the proposed policy resolver. Pick a capability, a tenant and a surface, then flip config. Every tier is evaluated and reported, so "disabled" always says why. The hard gates at the bottom never move when a flag does. <span class="badge-c">Conceptual sample · not product code</span></p>
+  <div class="pg">
+    <div class="card ctl" aria-label="Controls">
+      <div><label for="pg-cap">Capability</label><select id="pg-cap"></select></div>
+      <div><label for="pg-ten">Tenant</label><select id="pg-ten"></select></div>
+      <div><span class="lbl">Surface</span><div class="seg" id="pg-surf" role="group" aria-label="Surface"></div></div>
+      <div><label for="pg-ovr">Tenant × surface override</label><select id="pg-ovr"><option value="inherit">inherit</option><option value="on">on</option><option value="off">off</option></select></div>
+      <div><label for="pg-tdef">Tenant default for this capability</label><select id="pg-tdef"><option value="inherit">inherit capability default</option><option value="on">on</option><option value="off">off</option></select></div>
+      <div><label for="pg-flag">Rollout flag</label><select id="pg-flag"><option value="in">in cohort</option><option value="out">not in cohort</option><option value="err">flag source unreadable</option></select></div>
+      <label class="chk"><input type="checkbox" id="pg-kill"> Platform kill switch engaged</label>
+      <label class="chk"><input type="checkbox" id="pg-perm" checked> User holds the required ability</label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="pg-all" type="button">Flip every flag on</button><button class="btn ghost" id="pg-reset" type="button">Reset</button></div>
+    </div>
+    <div class="card" id="pg-out" aria-live="polite"></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>Same tenant, every capability and surface</h3><p class="muted" style="font-size:13px">Select a cell to inspect it. Override and tenant default apply to the selected capability only.</p><div class="mx" id="pg-mx" role="group" aria-label="Resolved decisions"></div></div>
+    <div class="card"><h3>The config this produces</h3><p class="muted" style="font-size:13px">Enablement is data. Permissions and approval are not config: they live in the capability manifest.</p><pre class="cfg" id="pg-cfg"></pre></div>
+  </div>
+
+  <h3 style="margin-top:26px">One payload, rendered per surface <span class="badge-c">Conceptual sample · not a product screenshot</span></h3>
+  <p class="lede">The brain emits one semantic envelope. Each renderer maps the same parts to its native components; a part it does not know degrades to text.</p>
+  <label class="chk" style="margin-bottom:10px"><input type="checkbox" id="pg-v2"> Add a v2 part the renderers do not know yet (<code>chart</code>)</label>
+  <div class="sample">
+    <div class="card"><h4>Semantic payload (Envelope v1)</h4><pre class="json" id="pl-json"></pre></div>
+    <div class="card"><h4>Web: cards</h4><div id="pl-web"></div></div>
+    <div class="card"><h4>Slack: Block Kit</h4><div id="pl-slack"></div><details><summary>Block Kit JSON generated from the same payload</summary><div class="body"><pre class="json" id="pl-bk"></pre></div></details></div>
+    <div class="card"><h4>Text fallback (API, email)</h4><div class="txt" id="pl-txt"></div></div>
+  </div>
+</section>
+
+<section id="ownership">
+  <h2>Who owns what, per surface <span class="tag t-r">➜ recommendation</span></h2>
+  <p class="lede">Three owners, one rule each. The brain decides <b>what is said</b>, the prose profile decides <b>how free text sounds</b>, the renderer decides <b>how it looks and behaves</b>. Today those three are partly mixed together.</p>
+  <div class="own3">
+    <div class="card"><div class="hdr-b br">Brain owns meaning</div>
+      <ul><li>Which parts exist: heading, facts, table, card, approval, verdict.</li><li>Tool calls, facts, citations, confidence.</li><li>Risk and approval requests as data.</li><li>Domain logic (general or AI-SRE pack).</li></ul>
+      <p class="no"><b>Never:</b> Slack mrkdwn, Block Kit, HTML, emoji conventions.</p>
+      <p class="muted" style="font-size:12.5px">Today: tools return <code>data[:resource]</code>; the model emits <code>%%%type:{json}%%%</code> (<span class="cite">resource_stream_filter.rb:9</span>). <span class="tag t-v">✔</span></p></div>
+    <div class="card"><div class="hdr-b pr">Prose profile owns voice</div>
+      <ul><li>Tone, length and verbosity of free text.</li><li>Markup dialect: Markdown, Slack mrkdwn, Google Chat markup, plain.</li><li>Link and emphasis style, message size targets.</li><li>Config only, one entry per surface.</li></ul>
+      <p class="no"><b>Never:</b> which capabilities run, layout, buttons.</p>
+      <p class="muted" style="font-size:12.5px">Today: <code>surfaces:</code> in <span class="cite">guardrails.yml:87</span> (slack :88, web :125, mobile :132, google_chat :139, api :163) injected as a <code>&lt;surface&gt;</code> block by <span class="cite">prompt_registry.rb:59-62</span>. <span class="tag t-v">✔</span></p></div>
+    <div class="card"><div class="hdr-b rd">Renderer owns presentation</div>
+      <ul><li>Mapping each part to cards, Block Kit, Teams cards or JSON.</li><li>Interactivity: buttons, approvals, pagination, truncation to platform limits.</li><li>Fallback for unknown parts or versions.</li><li>Deterministic code with golden tests. Never rewords.</li></ul>
+      <p class="no"><b>Never:</b> decides facts or enablement.</p>
+      <p class="muted" style="font-size:12.5px">Today: <code>SurfaceRenderer.register(resource, surface)</code> (<span class="cite">surface_renderer.rb:30</span>), 16 renderer files, <code>SurfaceFormatter</code> (<span class="cite">surface_formatter.rb:21</span>). <span class="tag t-v">✔</span></p></div>
+  </div>
+
+  <h3 style="margin-top:22px">The same job, three paths</h3>
+  <div class="path-l">AI Foundation today</div>
+  <div class="path"><div class="pn f"><b>Model</b><br>text + <code>%%%type:{json}%%%</code></div><span class="pa">→</span><div class="pn f"><b>ResourceStreamFilter</b><br>resolves sentinels</div><span class="pa">→</span><div class="pn f"><b>SurfaceRenderer</b><br>(resource, surface) lookup</div><span class="pa">→</span><div class="pn f"><b>SurfaceFormatter</b><br>Slack mrkdwn only</div><span class="pa">→</span><div class="pn f"><b>Slack streamer / SSE</b></div></div>
+  <div class="path-l">AI-SRE today</div>
+  <div class="path"><div class="pn s"><b>Run state</b><br>Investigation, PhaseRun</div><span class="pa">→</span><div class="pn s"><b>V2Presentation / SlackProjection</b><br>Ruby classes</div><span class="pa">→</span><div class="pn s"><b>Builders + Turbo regions</b><br>header · timeline · results</div><span class="pa">→</span><div class="pn s"><b>Slack tee / web thread</b></div><span class="pa">+</span><div class="pn s"><b>Verdict</b><br><code>%%%sre_verdict:{json}%%%</code></div></div>
+  <div class="path-l">Target (both)</div>
+  <div class="path"><div class="pn t"><b>Brain or pack</b><br>emits typed parts</div><span class="pa">→</span><div class="pn t"><b>Envelope v1</b><br>versioned, sequenced</div><span class="pa">→</span><div class="pn t"><b>Prose profile</b><br>shapes free text only</div><span class="pa">→</span><div class="pn t"><b>Renderer per surface</b><br>with text fallback</div></div>
+  <p class="hint">Sources: <span class="cite">sre/render.rb:9</span>, <span class="cite">sre/v2_presentation.rb:5</span>, <span class="cite">sre/slack_projection.rb:31</span>, <span class="cite">sre/run_broadcast.rb:6</span> (regions header, timeline, results), <span class="cite">builders/ai_sre/investigating_message.rb:12</span>. <span class="tag t-v">✔</span></p>
+
+  <h3 style="margin-top:18px">Where ownership leaks today <span class="tag t-v">✔ verified-current</span></h3>
+  <div class="grid g2">
+    <div class="card"><b>The Slack shape is owned twice.</b><p style="font-size:13.5px">The Slack guardrail teaches the model Slack's markdown dialect, then <code>SurfaceFormatter</code> normalises paragraph breaks and converts to mrkdwn after the fact (<span class="cite">surface_formatter.rb:25-30,51</span>). Prose profile and renderer both shape the same text.</p></div>
+    <div class="card"><b>The formatter has one special case.</b><p style="font-size:13.5px"><code>format</code> branches on <code>:slack</code>; every other surface returns the resolved text unchanged (<span class="cite">surface_formatter.rb:25-31</span>). Teams and Google Chat rely on the prompt alone.</p></div>
+    <div class="card"><b>Renderer coverage is thin by surface.</b><p style="font-size:13.5px">Registrations are mostly <code>slack</code> and <code>default</code>; some resources fan out to Slack, Teams and Google Chat (<span class="cite">metric_result.rb:11</span>). Web cards are effectively the default.</p></div>
+    <div class="card"><b>AI-SRE sits outside all three.</b><p style="font-size:13.5px">Its text and layout are Ruby classes (508-line <span class="cite">slack_projection.rb</span>, 702-line <code>V2Presentation</code>), so neither the prose profile nor the renderer registry reaches them.</p></div>
+  </div>
+  <details>
+    <summary>Ownership matrix: where each concern lives today and in the target</summary>
+    <div class="body"><div class="tw"><table><thead><tr><th>Concern</th><th>AI Foundation today</th><th>AI-SRE today</th><th>Target owner</th></tr></thead><tbody>
+      <tr><td>Which facts and parts</td><td>Tool results <code>data[:resource]</code> plus model prose</td><td>Phase output, verdict JSON v3 (<span class="cite">docs/ai-sre-design/CONTRACT.md:19</span>)</td><td>Brain / pack</td></tr>
+      <tr><td>Voice and markup dialect</td><td><code>guardrails.yml</code> surfaces (<span class="cite">config/ai/guardrails.yml:88-163</span>)</td><td>Ruby builders</td><td>Prose profile</td></tr>
+      <tr><td>Card or block layout</td><td><code>SurfaceRenderer</code> + recipes in <code>registry_loader.rb</code></td><td><code>SlackProjection</code>, Turbo regions</td><td>Renderer</td></tr>
+      <tr><td>Slack text normalisation</td><td><code>SurfaceFormatter</code> (<span class="cite">surface_formatter.rb:21-30</span>)</td><td>Builders</td><td>Renderer</td></tr>
+      <tr><td>Approval UI</td><td>Confirmation checkpoints (<span class="cite">confirmation_checkpoint.rb:21</span>)</td><td>None found</td><td>Brain requests, renderer shows</td></tr>
+      <tr><td>Unknown or newer parts</td><td>Generic key/value dump (<span class="cite">docs/ai/adding-tools.md:106-108</span>)</td><td>Not established</td><td>Renderer: text fallback</td></tr>
+    </tbody></table></div></div>
+  </details>
+</section>
+
+<section id="recipes">
+  <h2>Adding a capability and adding a surface <span class="tag t-r">➜ recommendation</span></h2>
+  <p class="lede">Today's step counts come from the repo docs and code; the target is a proposal. Fewer steps is not a time claim: it means fewer places a person can forget.</p>
+  <div class="grid g2" style="margin-bottom:14px">
+    <div class="card"><h3>Steps to ship, today vs target</h3>
+      <div class="stepbar"><span>Add a capability: today</span><div class="tr"><div class="fill" style="width:100%;background:var(--sre)"></div></div><b>5</b></div>
+      <div class="stepbar"><span>Add a capability: target</span><div class="tr"><div class="fill" style="width:60%;background:var(--rec)"></div></div><b>3</b></div>
+      <div class="stepbar"><span>Add a surface: today</span><div class="tr"><div class="fill" style="width:140%;max-width:100%;background:var(--sre)"></div></div><b>7+</b></div>
+      <div class="stepbar"><span>Add a surface: target</span><div class="tr"><div class="fill" style="width:57%;background:var(--rec)"></div></div><b>4</b></div>
+      <p class="method">Capability: the five documented steps in <span class="cite">docs/ai/adding-tools.md:63-123</span>. Surface: no runbook was found in <code>docs/</code> or <code>app/services/ai/README.md</code>; 7 touchpoints are derived from the existing <code>google_chat</code> surface (grep). Bars scale to 7.</p></div>
+    <div class="card"><h3>What the target adds</h3>
+      <ul class="chk-list"><li>A <b>manifest</b> replaces edits to <code>READ_ONLY_TOOLS</code> and renderer lists, so exposure is declared once.</li><li>A <b>generated check</b> runs the contract, policy matrix and eval for the new capability or surface.</li><li>An <b>unknown-part fallback</b> means a missing renderer degrades instead of silently failing.</li></ul></div>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Recipe">
+    <button role="tab" id="tab-cap" aria-selected="true" aria-controls="rec-cap" type="button">Add a capability</button>
+    <button role="tab" id="tab-surf" aria-selected="false" aria-controls="rec-surf" type="button">Add a surface</button>
+  </div>
+  <div id="rec-cap" role="tabpanel" aria-labelledby="tab-cap" class="cmp">
+    <div class="card"><h3>Today: 5 steps <span class="tag t-v">✔</span></h3>
+      <ol class="steps">
+        <li>Create the tool file; declare description, params, <code>contexts</code>, abilities, title.<div class="tc"><code>tools/get_widgets.rb</code></div></li>
+        <li>Implement <code>execute</code>: team guard, <code>enforce_required_abilities!</code>, scoped query, <code>ToolResult</code>.<div class="tc"><code>tools/get_widgets.rb</code></div></li>
+        <li class="warn">Add the class to <code>READ_ONLY_TOOLS</code> or it is silently invisible in web chat.<div class="tc"><code>features/web_chat.rb:31</code></div></li>
+        <li>If it returns a <code>resource:</code> sentinel: add a recipe and add the name to a loader list (both halves, or it falls back to a key/value dump).<div class="tc"><code>surface_renderers/table.rb</code><code>surface_renderers/registry_loader.rb</code></div></li>
+        <li>Write the spec: DSL, missing team, authorization denial, happy path.<div class="tc"><code>spec/services/ai/tools/get_widgets_spec.rb</code></div></li>
+      </ol>
+      <p class="muted" style="font-size:12.5px">Up to 5 files in 4 directories. Checks today: the spec you write; <code>registry_spec</code> covers generic discovery once. Source <span class="cite">docs/ai/adding-tools.md:91-123</span>.</p></div>
+    <div class="card" style="border-color:var(--rec)"><h3>Target: 3 steps <span class="tag t-r">➜</span></h3>
+      <ol class="steps tg">
+        <li>Declare the capability manifest: id, tool, abilities, write risk, surfaces, part type, eval ref.<div class="tc"><code>capabilities/get_widgets.yml</code></div></li>
+        <li>Implement the tool; it returns typed parts. Ability enforcement and tenant scoping come from the base.<div class="tc"><code>tools/get_widgets.rb</code></div></li>
+        <li>Run the generated check; add one golden eval case.<div class="tc"><code>ai:capability:check get_widgets</code><code>eval/get_widgets.yml</code></div></li>
+      </ol>
+      <p style="font-size:13px;margin:.6em 0 .2em"><b>The check asserts</b> (conceptual):</p>
+      <ul class="chk-list"><li>Manifest validates; the tool class exists.</li><li>Required ability is declared and enforced in <code>execute</code>.</li><li><code>write_risk: high</code> implies an approval part and an approval-capable surface.</li><li>Every declared surface has a renderer or the text fallback.</li><li>Policy matrix snapshot over capability × surface × fixture tenants.</li><li>Golden eval case passes.</li></ul></div>
+  </div>
+  <div id="rec-surf" role="tabpanel" aria-labelledby="tab-surf" class="cmp" hidden>
+    <div class="card"><h3>Today: 7 touchpoints, no runbook <span class="tag t-v">✔</span></h3>
+      <ol class="steps">
+        <li>Add a surface block to the guardrails.<div class="tc"><code>config/ai/guardrails.yml:139</code></div></li>
+        <li>Map surface values onto tool contexts (alias explosion risk).<div class="tc"><code>tools/base.rb:225-236</code></div></li>
+        <li>Add a gate branch and a team column.<div class="tc"><code>agents/assistant.rb:112-137</code></div></li>
+        <li>Register renderers per resource, or fall back to <code>default</code>.<div class="tc"><code>surface_renderers/metric_result.rb:11</code></div></li>
+        <li>Teach the formatter if the markup is not Markdown (only <code>:slack</code> is special).<div class="tc"><code>surface_formatter.rb:25</code></div></li>
+        <li>Build the ingress job and streamer.<div class="tc"><code>jobs/google_chat/agent_job.rb:3</code></div></li>
+        <li>Add a formatting eval scorer.<div class="tc"><code>eval/scorer_registry.rb:37</code></div></li>
+      </ol>
+      <p class="muted" style="font-size:12.5px">Derived from the <code>google_chat</code> surface, which touches 346 files across <code>app</code>, <code>config</code> and <code>lib</code> by name (most are Google Chat integration code, not AI). Treat 7 as a floor. Marked verified for the touchpoints, unknown for completeness.</p></div>
+    <div class="card" style="border-color:var(--rec)"><h3>Target: 4 steps <span class="tag t-r">➜</span></h3>
+      <ol class="steps tg">
+        <li>Add one surface profile: id, prose profile, markup dialect, approval support, message limits, default capability set.<div class="tc"><code>surfaces/teams.yml</code></div></li>
+        <li>Write the ingress adapter: authenticate, build <code>RequestContext</code>, start the run, subscribe to events.<div class="tc"><code>adapters/teams_ingress.rb</code></div></li>
+        <li>Write the renderer: Envelope parts to native components; unknown parts to text.<div class="tc"><code>renderers/teams.rb</code></div></li>
+        <li>Run the generated conformance check.<div class="tc"><code>ai:surface:check teams</code></div></li>
+      </ol>
+      <p style="font-size:13px;margin:.6em 0 .2em"><b>The check asserts</b> (conceptual):</p>
+      <ul class="chk-list"><li>Every golden envelope renders without error and within platform limits.</li><li>Policy matrix: a capability that needs approval is disabled here if the surface cannot ask.</li><li>Approval round trip works end to end.</li><li>Formatting eval scorer for the prose profile passes.</li><li>Reconnect and cancel behave per the event contract.</li></ul></div>
+  </div>
+
+  <h3 style="margin-top:26px">Where AI-SRE stays specific, and where it plugs in</h3>
+  <div class="packbox" role="group" aria-label="Shared brain with AI-SRE pack">
+    <b style="color:var(--shared)">Shared brain: AI-SRE uses these like any pack</b>
+    <ul>
+      <li><b>Tools and MCP</b> through the registry and allowlist (<span class="cite">sre/toolbelt.rb:7-34</span>). Already shared. <span class="tag t-v">✔</span></li>
+      <li><b>Policy resolver</b> in place of <span class="cite">ai/sre.rb:32-46</span> gates. <span class="tag t-r">➜</span></li>
+      <li><b>Request context, Envelope and renderers</b> in place of Turbo and Slack projections built on private state. <span class="tag t-r">➜</span></li>
+      <li><b>Model gateway interface</b>, with <code>ModelGateway</code>'s retry and replay kept as options. <span class="tag t-r">➜</span></li>
+      <li><b>Evals harness and credits</b>; the cost-limit check stays pack policy (<span class="cite">start_investigation_job.rb:52</span>).</li>
+    </ul>
+    <div class="in">
+      <b style="color:var(--sre)">AI-SRE pack: stays specific</b>
+      <ul>
+        <li><b>Phased hypothesis fan-out</b>: draft, investigate each hypothesis (concurrency 6), score, attribute, challenge, verdict (<span class="cite">agent/sre.rb:10-25</span>). <span class="tag t-v">✔</span></li>
+        <li><b>Evidence engine and archive</b>: 33 <code>evidence_*.rb</code> files, readback through <code>get_investigation_evidence</code> (<span class="cite">tools/catalog.rb</span>). <span class="tag t-v">✔</span></li>
+        <li><b>Durable phases</b>: leases, generations and recovery (<span class="cite">phase_run.rb:57-78</span>, <span class="cite">phase_job.rb:20</span>). <span class="tag t-v">✔</span></li>
+        <li><b>Verdict semantics</b>: contract v3 (<span class="cite">CONTRACT.md:19</span>). The content is pack-owned; it ships as a typed <code>verdict</code> part and the renderer owns how it looks. <span class="tag t-r">➜</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="conclusion">
+  <h2>Conclusion: what to change, and in what order <span class="tag t-r">➜ recommendation</span></h2>
+  <p class="lede">The evidence says the expensive part is not the model or the tools; it is the seven layers that are built twice. The plan below changes the smallest set of them, keeps every current behaviour until a check proves parity, and leaves AI-SRE's investigation workflow alone. Each call carries the tag of its evidence.</p>
+
+  <h3>Required, optional, unnecessary</h3>
+  <div class="three" id="changes">
+    <div class="chg req">
+      <h3>Required <span class="tag t-r">➜</span></h3>
+      <p class="muted" style="font-size:13px">Without these, "enable a capability everywhere by config" cannot be true.</p>
+      <ul>
+        <li><b>One policy resolver with fixed precedence and a why-disabled answer.</b> Three flag systems, with precedence written into per-surface <code>case</code> statements. <span class="tag t-v">✔</span> <span class="cite">assistant.rb:112-137</span> · <span class="cite">ai/sre.rb:32-46</span></li>
+        <li><b>One versioned event and response envelope, one renderer registry.</b> Two sentinel mechanisms; AI-SRE code references <code>StreamingEvents</code> and <code>SurfaceRenderer</code> in 0 files (foundation: 9 and 25). <span class="tag t-v">✔</span> <span class="cite">resource_stream_filter.rb:9</span> · <span class="cite">sre/render.rb:9</span></li>
+        <li><b>Surface exposure declared, not inferred.</b> <code>SURFACE_ALIASES</code> collapses web, mobile and api onto <code>:general</code>, and web chat needs an extra allowlist edit. <span class="tag t-v">✔</span> <span class="cite">tools/base.rb:225-236</span> · <span class="cite">web_chat.rb:31</span></li>
+        <li><b>A request context object.</b> Tenant is passed by hand today; no single context object was found in the code searched. <span class="tag t-u">? unknown</span></li>
+        <li><b>A capability × surface contract test.</b> Shared Braintrust and credits exist, but no common test says every capability must pass on every surface it claims. <span class="tag t-u">? unknown</span></li>
+      </ul>
+    </div>
+    <div class="chg opt">
+      <h3>Optional <span class="tag t-r">➜</span></h3>
+      <p class="muted" style="font-size:13px">Worth doing once the required set is in; each has a cost that should be weighed on its own.</p>
+      <ul>
+        <li><b>Merge the two model gateways behind one interface.</b> Both work and share <code>tiers.yml</code>; merging gives one place to fix retries but touches a hot path. <span class="tag t-v">✔</span> <span class="cite">client.rb:105</span> · <span class="cite">model_gateway.rb:5-30</span></li>
+        <li><b>Unify the web and mobile SSE streamers.</b> The mobile file says a cleanup can do it. <span class="tag t-v">✔</span> <span class="cite">mobile/agent/sse_streamer.rb:8-9</span></li>
+        <li><b>Move surface-facing AI-SRE prose into prose profiles.</b> Phase instructions stay in code; only text a surface shows moves. <span class="tag t-v">✔</span> <span class="cite">slack_projection.rb:31</span></li>
+        <li><b>Approval primitive for packs that add writes.</b> <code>ConfirmationCheckpoint</code> is referenced by 8 foundation files and 0 AI-SRE files; needed only if AI-SRE gains a write capability. <span class="tag t-u">? unknown</span> <span class="cite">confirmation_checkpoint.rb:21</span></li>
+        <li><b>Resumable runs for long foundation capabilities</b>, reusing the lease idea. <span class="tag t-v">✔</span> <span class="cite">phase_run.rb:57-78</span></li>
+        <li><b>Event replay from a sequence number.</b> No replay handling was found; whether it is worth it depends on reconnect behaviour that is not measured here. <span class="tag t-u">? unknown</span></li>
+      </ul>
+    </div>
+    <div class="chg unn">
+      <h3>Unnecessary <span class="tag t-r">➜</span></h3>
+      <p class="muted" style="font-size:13px">The evidence argues against these, or shows they already exist.</p>
+      <ul>
+        <li><b>Rewriting AI-SRE's phased workflow into the chat loop.</b> The divergence is intentional: fan-out of 6, durable phases with leases and recovery, 33 evidence files. Keep it as a pack. <span class="tag t-v">✔</span> <span class="cite">agent/sre.rb:10-25</span> · <span class="cite">phase_job.rb:20</span></li>
+        <li><b>One global model session or shared memory across tenants.</b> Reads are scoped per tenant by design. <span class="tag t-v">✔</span> <span class="cite">facts_query.rb:11-12</span></li>
+        <li><b>Replacing the tool registry, allowlist, tiers, RubyLLM or Braintrust.</b> Already shared by both variants. <span class="tag t-v">✔</span> <span class="cite">tools/registry.rb:121-179</span> · <span class="cite">config/ai/tiers.yml:11-62</span></li>
+        <li><b>A new eval stack.</b> Both sides already have eval suites (72 and 89 files); extend them with the contract layer. <span class="tag t-v">✔</span> <span class="cite">app/services/ai/eval/</span></li>
+        <li><b>Identical prose on every surface.</b> Voice and markup are per surface on purpose; only the brain's meaning is shared. <span class="tag t-v">✔</span> <span class="cite">config/ai/guardrails.yml:88-163</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="margin-top:26px">Phased migration that keeps today's behaviour</h3>
+  <p class="lede" style="margin-bottom:8px">Each phase ships behind a switch that returns to the legacy path, and a phase only advances when its exit check passes. Nothing here is scheduled or sized; effort is not estimated.</p>
+  <div class="phases" id="phases" role="list">
+    <div class="phase" role="listitem"><h3>Baseline and observe</h3><ul><li>Generate the current capability × surface matrix from code.</li><li>Freeze golden outputs per surface and AI-SRE verdict v3 samples.</li><li>Pick the proposed metrics and read the existing signals.</li></ul><div class="keep"><b>Behaviour kept:</b> everything; no runtime change.</div><div class="exit"><b>Exit:</b> matrix and goldens reproduce from a clean checkout.</div></div>
+    <div class="phase" role="listitem"><h3>Resolver in shadow</h3><ul><li>Compute the new decision next to the old gate; log differences.</li><li>Add why-disabled output to the diagnostics only.</li></ul><div class="keep"><b>Behaviour kept:</b> legacy gates still decide.</div><div class="exit"><b>Exit:</b> every difference is explained or approved, per surface.</div></div>
+    <div class="phase" role="listitem"><h3>Envelope adapters</h3><ul><li>Wrap the existing <code>%%%type%%%</code> and <code>%%%sre_verdict%%%</code> payloads in Envelope v1 parts.</li><li>Renderers keep producing the same output.</li></ul><div class="keep"><b>Behaviour kept:</b> same cards, same Block Kit, same verdict v3.</div><div class="exit"><b>Exit:</b> golden snapshots match; unknown parts fall back to text.</div></div>
+    <div class="phase" role="listitem"><h3>Manifest and declared exposure</h3><ul><li>Generate the capability manifest from current declarations.</li><li>Replace alias inference and the web allowlist, tenant by tenant.</li></ul><div class="keep"><b>Behaviour kept:</b> manifest is generated from today's declarations, so the matrix is identical at cutover.</div><div class="exit"><b>Exit:</b> a canary capability ships via the 3-step recipe.</div></div>
+    <div class="phase" role="listitem"><h3>Resolver authoritative</h3><ul><li>Flip one surface at a time; legacy gate stays as the fallback.</li><li>Ship one new surface through the 4-step recipe as the proof.</li></ul><div class="keep"><b>Behaviour kept:</b> kill switch restores the legacy decision; hard gates unchanged.</div><div class="exit"><b>Exit:</b> new surface passes the contract tests with no bespoke code.</div></div>
+  </div>
+
+  <h3 style="margin-top:26px">Acceptance criteria and evals</h3>
+  <div class="grid g2" id="accept">
+    <div class="card"><h3>Policy</h3><ul class="evlist"><li><b>Parity:</b> for every (capability, surface, tenant fixture) the resolver equals the legacy decision, or the difference is an approved diff.</li><li><b>Hard gates:</b> a property test shows no flag combination enables a capability when permission, approval or tenant check fails.</li><li><b>Fail closed:</b> an unreadable source yields disabled with a reason.</li></ul></div>
+    <div class="card"><h3>Contracts</h3><ul class="evlist"><li><b>Envelope:</b> schema validation for both packs; unknown version or part renders as text.</li><li><b>Round trip:</b> golden snapshot per capability per surface.</li><li><b>AI-SRE:</b> verdict contract v3 passes through unchanged.</li></ul></div>
+    <div class="card"><h3>Agent quality</h3><ul class="evlist"><li>Existing eval suites run unchanged before and after each phase; the allowed regression is a decision to set, not assumed.</li><li>A parity eval layer asks the same task on each surface a capability claims.</li></ul></div>
+    <div class="card"><h3>Runtime safety</h3><ul class="evlist"><li>Lease, recovery and fan-out tests for AI-SRE run untouched.</li><li>Cross-tenant tests for the request context.</li><li>Retry, cancel and reconnect scenarios from the sequence diagram become tests.</li></ul></div>
+    <div class="card"><h3>Effort</h3><ul class="evlist"><li>A second engineer follows the add-capability and add-surface recipes cold; steps, files touched and review rounds are recorded.</li></ul></div>
+  </div>
+
+  <h3 style="margin-top:26px">Unresolved decisions</h3>
+  <p class="lede" style="margin-bottom:8px">These are not settled by the evidence. Each is a decision for the people who own the area.</p>
+  <div class="grid g3" id="decisions">
+    <div class="dec"><b>Which engine serves which AI-SRE trigger?</b><span class="opts">Investigator (assistant subclass) or the phased engine. Sets the scope of the AI-SRE pack. <span class="tag t-u">?</span></span></div>
+    <div class="dec"><b>Where does policy config live?</b><span class="opts">Repo file (reviewable), database per tenant, or LaunchDarkly as a narrowing rollout layer only.</span></div>
+    <div class="dec"><b>Tenant scoping of <code>context_notes</code></b><span class="opts">Not established; blocks a shared memory interface. <span class="tag t-u">?</span></span></div>
+    <div class="dec"><b>Is mobile a first-class AI-SRE surface?</b><span class="opts">Parity not established. <span class="tag t-u">?</span></span></div>
+    <div class="dec"><b>Replay and cancellation on chat</b><span class="opts">None found on the foundation side; decide after reconnect and cancel behaviour is measured.</span></div>
+    <div class="dec"><b>Do AI-SRE packs need write approvals?</b><span class="opts">Depends on whether a write capability is planned.</span></div>
+    <div class="dec"><b>Shadow window and mismatch threshold</b><span class="opts">How long, and what unexplained mismatch rate blocks phase 2.</span></div>
+    <div class="dec"><b>External framework spike: yes or no?</b><span class="opts">Default is no. If yes, timebox it against one named gap.</span></div>
+  </div>
+
+  <h3 style="margin-top:26px">Trade-offs</h3>
+  <div class="tr3" id="tradeoffs">
+    <div class="card">
+      <h3>Shared core or duplicated brains</h3>
+      <div class="opt pick"><b>Shared contracts and packs (recommended)</b>Fix once, add a capability or surface in 3 to 4 steps. Costs: migration work, discipline to version the contracts, a shared layer that can become a bottleneck.</div>
+      <div class="opt"><b>Keep two brains</b>No migration risk and AI-SRE moves independently. Cost: every new capability or surface pays twice across 7 parallel layers.</div>
+      <div class="opt"><b>One global brain</b>Rejected: it would need one session or memory across tenants.</div>
+    </div>
+    <div class="card">
+      <h3>In-house extension or external framework</h3>
+      <div class="opt pick"><b>Extend what exists (default)</b>RubyLLM, the registry, allowlist, tiers, Braintrust and credits are already shared. No framework rewrite by default.</div>
+      <div class="opt"><b>Adopt an external agent framework</b>Might supply durable execution or graph tooling. Costs: re-implementing two loops and re-integrating tenant checks, allowlists and credits. No framework was evaluated here, so there is no evidence it would beat the current stack. <span class="tag t-u">? unknown</span></div>
+      <div class="opt"><b>Revisit if</b> a bounded spike against one named gap (for example durable foundation runs) shows a clear gain.</div>
+    </div>
+    <div class="card">
+      <h3>Config enables, code enforces</h3>
+      <div class="opt pick"><b>Config selects, hard gates stay in code (recommended)</b>A flag can turn a capability on; it can never bypass permission, approval or tenant checks, as the simulator shows.</div>
+      <div class="opt"><b>Everything in config</b>Fastest to change, but a bad edit could relax a safety rule.</div>
+      <div class="opt"><b>Everything in code</b>Safest, but each enablement needs a deploy, which is the friction this work removes.</div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:26px">Metrics to track</h3>
+  <p class="lede" style="margin-bottom:8px"><b>None of these is measured in this study.</b> The definitions are proposals. "Existing signal" names instrumentation found in the code; this study did not query it, and "not measured here" does not mean it is absent or zero. The inventory counts on this page are not evidence of runtime performance or savings.</p>
+  <div class="mgrid" id="metrics">
+    <div class="card mcard"><h3>Capability parity and config drift <span class="nm">not measured here</span></h3><dl><dt>Proposed</dt><dd>Share of (capability, surface) cells where the resolver matches declared intent; count of switches not expressed in the manifest.</dd><dt>Existing signal</dt><dd>None found. Could be computed from the repo in CI.</dd></dl></div>
+    <div class="card mcard"><h3>Add-capability and add-surface effort <span class="nm">not measured here</span></h3><dl><dt>Proposed</dt><dd>Steps, files touched, review rounds and time to merge for the recipes in a cold run.</dd><dt>Existing signal</dt><dd>Documented steps today: 5 for a capability (<span class="cite">docs/ai/adding-tools.md:63-123</span>). Surface steps are my derivation. Targets 3 and 4 are design goals.</dd></dl></div>
+    <div class="card mcard"><h3>Task success <span class="nm">not measured here</span></h3><dl><dt>Proposed</dt><dd>Eval pass rate per capability and surface; verdict-accepted rate for AI-SRE.</dd><dt>Existing signal</dt><dd>Eval suites and Braintrust scoring (<span class="cite">braintrust_logger.rb:6-7</span>), agent feedback to Braintrust.</dd></dl></div>
+    <div class="card mcard"><h3>Latency and cost <span class="nm">not measured here</span></h3><dl><dt>Proposed</dt><dd>Time to first token and to final envelope (p50, p95) per surface and tier; credits per run by pack.</dd><dt>Existing signal</dt><dd>Datadog spans <code>ai.client.generate</code> (<span class="cite">inference_telemetry.rb:19-20</span>) and <code>ai.tool.execute</code> (<span class="cite">agents/orchestrator.rb:637</span>); run cost ledger (<span class="cite">cost_ledger.rb:3-6</span>).</dd></dl></div>
+    <div class="card mcard"><h3>Safety and reliability <span class="nm">not measured here</span></h3><dl><dt>Proposed</dt><dd>Policy denials by reason; approvals requested, granted, declined; run failure, retry and fallback rate; cancel latency; unknown-part fallback rate.</dd><dt>Existing signal</dt><dd>A tenant isolation error type exists (<span class="cite">tenant_isolation_error.rb:10</span>); the others are proposed.</dd></dl></div>
+  </div>
+  <details>
+    <summary>Metric definitions, sources and status (table)</summary>
+    <div class="body"><div class="tw"><table>
+      <thead><tr><th>Group</th><th>Metric (proposed)</th><th>Unit and cut</th><th>Existing source in code</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Parity and drift</td><td>Parity rate</td><td>matching cells ÷ declared cells, per tenant fixture</td><td>none found; generated from manifest</td><td>not measured here</td></tr>
+        <tr><td>Parity and drift</td><td>Drift count</td><td>switches outside the manifest; legacy vs resolver mismatches in shadow</td><td>none found</td><td>not measured here</td></tr>
+        <tr><td>Effort</td><td>Add-capability / add-surface effort</td><td>steps, files, review rounds, time to merge</td><td><span class="cite">docs/ai/adding-tools.md:63-123</span> (steps only)</td><td>not measured here</td></tr>
+        <tr><td>Task success</td><td>Eval pass rate</td><td>per capability, surface, pack</td><td>eval suites, <span class="cite">scorer_registry.rb</span>, Braintrust scores</td><td>not measured here</td></tr>
+        <tr><td>Task success</td><td>Verdict accepted rate</td><td>accepted ÷ delivered verdicts, AI-SRE</td><td>not identified</td><td>not measured here</td></tr>
+        <tr><td>Latency</td><td>Time to first token; time to final envelope</td><td>p50 / p95 per surface and tier</td><td>Datadog spans and StatsD namespace <code>ai.client</code></td><td>not measured here</td></tr>
+        <tr><td>Cost</td><td>Credits per run</td><td>per pack and tier</td><td><span class="cite">cost_ledger.rb:3-6</span>, <span class="cite">docs/ai/usage-metering.md:3-9</span></td><td>not measured here</td></tr>
+        <tr><td>Safety</td><td>Policy denials by reason; approval outcomes; tenant isolation errors</td><td>count and rate per surface</td><td><span class="cite">tenant_isolation_error.rb:10</span> (error type only)</td><td>not measured here</td></tr>
+        <tr><td>Reliability</td><td>Failure, retry, fallback, cancel latency, unknown-part fallback</td><td>rate per run, per surface</td><td>gateway retry and fallback modules (<span class="cite">native_fallbacks.rb</span>)</td><td>not measured here</td></tr>
+      </tbody>
+    </table></div></div>
+  </details>
+</section>
+
+<section id="evidence">
+  <h2>Evidence drawer</h2>
+  <p class="lede">Everything behind the visuals. Closed by default.</p>
+  <details>
+    <summary>Layer-by-layer trace with citations (12 layers)</summary>
+    <div class="body"><div class="tw"><table id="tbl-layers"><thead><tr><th>Layer</th><th>AI Foundation</th><th>AI-SRE</th><th>Convergence</th></tr></thead><tbody></tbody></table></div></div>
+  </details>
+  <details>
+    <summary>Counting methods and raw counts</summary>
+    <div class="body"><div class="tw"><table><thead><tr><th>Measure</th><th>Value</th><th>Command or method</th></tr></thead><tbody>
+      <tr><td>Tool-directory .rb files</td><td>456 (204 top-level)</td><td><code>find app/services/ai/tools -name '*.rb' | wc -l</code></td></tr>
+      <tr><td>Tool files declaring <code>contexts</code></td><td>157</td><td><code>grep -rlE "^\s*contexts " app/services/ai/tools</code></td></tr>
+      <tr><td>Context declarations</td><td>incident_channel 133 · general 131 · dm 128 · sre_investigation 18 · web 7</td><td><code>grep -rhoE "^\s*contexts .*"</code> then per symbol</td></tr>
+      <tr><td>write_risk declarations</td><td>high 35 · low 15 · none 8</td><td><code>grep -rlE "^\s*write_risk :&lt;level&gt;"</code></td></tr>
+      <tr><td>Eval files</td><td>ai/eval 72 · ai/sre/eval 89</td><td><code>find … -name '*.rb' | wc -l</code></td></tr>
+      <tr><td>Prompt files</td><td>55 entries in config/ai/prompts</td><td><code>ls config/ai/prompts | wc -l</code></td></tr>
+      <tr><td>Surface renderer files</td><td>16</td><td><code>ls app/services/ai/surface_renderers | wc -l</code></td></tr>
+      <tr><td>AI-SRE-side / foundation-side .rb files</td><td>1,142 / 1,207</td><td>see adoption chart method</td></tr>
+      <tr><td>Primitive adoption (files, SRE vs foundation)</td><td>StreamingEvents 0 / 9 · SurfaceRenderer 0 / 25 · SurfaceFormatter 0 / 4 · ResourceStreamFilter 0 / 8 · ConfirmationCheckpoint 0 / 8 · Ai::Client 11 / 37 · Registry or Allowlist 75 / 47 · Credits or CostLedger 4 / 15 · FeatureFlag or Flipper 51 / 89 · Orchestrator 2 / 7</td><td><code>grep -rl</code> per symbol, scopes as above</td></tr>
+    </tbody></table></div></div>
+  </details>
+  <details>
+    <summary>Sources, freshness and what was not read</summary>
+    <div class="body">
+      <ul>
+        <li><b>Code:</b> <code>rootlyhq/rootly</code> at <code>8c81596327976a2d6cca622a6dac3d42af46ada8</code>, committed 2026-11-14T05:45:01Z. Read-only; no repository was changed. <span class="tag t-v">✔</span></li>
+        <li><b>KB (historical, labelled as such):</b> architecture overview (its Router box is historical; Router removal RAI-638), foundation-surface decision, AI-SRE-on-existing-harness decision, RubyLLM choice decision, wiki pages for AI-SRE investigations and the Slack agent. <span class="tag t-h">⌛</span></li>
+        <li><b>KB claim not found at HEAD:</b> <code>Ai::Sre::PartialVerdict</code>; the equivalent role is now <code>V2Presentation#verdict</code> / <code>PublicVerdict</code> (<span class="cite">v2_presentation.rb:103</span>, <span class="cite">public_verdict.rb:6</span>).</li>
+        <li><b>Not read:</b> Notion planning docs, live metrics (Braintrust, Datadog, Metabase), the earlier usage-analytics artifacts. <span class="tag t-u">? unknown</span></li>
+        <li><b>Still open:</b> whether <code>Ai::Sre::Investigator</code> (assistant subclass) or the phased engine handles each trigger in production; tenant scoping of <code>context_notes</code>; mobile AI-SRE parity.</li>
+      </ul>
+    </div>
+  </details>
+</section>
+
+</main>
+<footer>Research artifact · evidence pinned at rootlyhq/rootly 8c81596327 (2026-11-14) · no product code was changed. Counts are structural and approximate where noted; they do not claim runtime performance or savings. Runtime usage, latency, cost and success are not measured here, which does not imply telemetry is absent or zero.</footer>
+</div>
+
+<script>
+// Evidence links: citation text -> file at the pinned commit on GitHub.
+(function(){
+  var SHA='8c81596327976a2d6cca622a6dac3d42af46ada8',BASE='https://github.com/rootlyhq/rootly/';
+  var CM={
+ "CONTRACT.md": "docs/ai-sre-design/CONTRACT.md",
+ "agent/sre.rb": "app/services/ai/agent/sre.rb",
+ "agent/sse_streamer.rb": "app/services/ai/agent/sse_streamer.rb",
+ "agents/assistant.rb": "app/services/ai/agents/assistant.rb",
+ "agents/orchestrator.rb": "app/services/ai/agents/orchestrator.rb",
+ "ai/sre.rb": "app/services/ai/sre.rb",
+ "api_ai_chat_gating.rb": "app/controllers/concerns/api_ai_chat_gating.rb",
+ "assistant.rb": "app/services/ai/agents/assistant.rb",
+ "braintrust_logger.rb": "app/services/ai/braintrust_logger.rb",
+ "builders/ai_sre/investigating_message.rb": "app/builders/ai_sre/investigating_message.rb",
+ "client.rb": "app/services/ai/client.rb",
+ "confirmation_checkpoint.rb": "app/services/ai/confirmation_checkpoint.rb",
+ "cost_ledger.rb": "app/services/ai/cost_ledger.rb",
+ "facts_query.rb": "app/services/ai/facts_query.rb",
+ "guardrails.yml": "config/ai/guardrails.yml",
+ "inference_telemetry.rb": "app/services/ai/inference_telemetry.rb",
+ "metric_result.rb": "app/services/ai/surface_renderers/metric_result.rb",
+ "mobile/agent/sse_streamer.rb": "app/services/mobile/agent/sse_streamer.rb",
+ "model_gateway.rb": "app/services/ai/agent/model_gateway.rb",
+ "native_fallbacks.rb": "app/services/ai/agent/model_gateway/native_fallbacks.rb",
+ "phase_job.rb": "app/jobs/ai/agent/phase_job.rb",
+ "phase_run.rb": "app/models/ai/agent/phase_run.rb",
+ "prompt_registry.rb": "app/services/ai/prompt_registry.rb",
+ "public_verdict.rb": "app/services/ai/sre/public_verdict.rb",
+ "render.rb": "app/services/ai/sre/render.rb",
+ "resource_stream_filter.rb": "app/services/ai/resource_stream_filter.rb",
+ "run_broadcast.rb": "app/services/ai/sre/run_broadcast.rb",
+ "scorer_registry.rb": "app/services/ai/eval/scorer_registry.rb",
+ "slack_projection.rb": "app/services/ai/sre/slack_projection.rb",
+ "slack_webhook.rb": "app/models/webhooks/incoming/slack_webhook.rb",
+ "sre/render.rb": "app/services/ai/sre/render.rb",
+ "sre/run_broadcast.rb": "app/services/ai/sre/run_broadcast.rb",
+ "sre/slack_projection.rb": "app/services/ai/sre/slack_projection.rb",
+ "sre/toolbelt.rb": "app/services/ai/agent/sre/toolbelt.rb",
+ "sre/v2_presentation.rb": "app/services/ai/sre/v2_presentation.rb",
+ "sse_streamer.rb": "app/services/ai/agent/sse_streamer.rb",
+ "start_investigation_job.rb": "app/jobs/ai/sre/start_investigation_job.rb",
+ "streaming_events.rb": "app/services/ai/streaming_events.rb",
+ "surface_formatter.rb": "app/services/ai/surface_formatter.rb",
+ "surface_renderer.rb": "app/services/ai/surface_renderer.rb",
+ "tenant_isolation_error.rb": "app/services/ai/tenant_isolation_error.rb",
+ "tools/base.rb": "app/services/ai/tools/base.rb",
+ "tools/catalog.rb": "app/services/ai/tools/catalog.rb",
+ "tools/registry.rb": "app/services/ai/tools/registry.rb",
+ "v2_presentation.rb": "app/services/ai/sre/v2_presentation.rb",
+ "web_chat.rb": "app/services/ai/features/web_chat.rb"
+};
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+  function one(t){
+    t=t.trim();
+    var m=/^(.*?)(?::([\d,\-]+))?$/.exec(t),path=m[1],ln=m[2],full=CM[path]||(/^(app|config|docs|lib)\//.test(path)?path:null);
+    if(!full)return esc(t);
+    var url,dir=/\/$/.test(full);
+    if(dir)url=BASE+'tree/'+SHA+'/'+full.replace(/\/$/,'');
+    else{
+      url=BASE+'blob/'+SHA+'/'+full;
+      if(ln){var r=ln.split(',')[0].split('-');url+='#L'+r[0]+(r[1]?'-L'+r[1]:'')}
+    }
+    return '<a class="cite" href="'+url+'" target="_blank" rel="noopener noreferrer" title="Open '+esc(full)+' at commit 8c81596327 (GitHub, repo access needed)">'+esc(t)+'</a>';
+  }
+  window.CL=function(txt){return String(txt).split(/\s·\s/).map(one).join(' · ')};
+  window.CLALL=function(root){
+    [].forEach.call((root||document).querySelectorAll('span.cite'),function(s){
+      var a=document.createElement('span');a.innerHTML=window.CL(s.textContent);
+      while(a.firstChild)s.parentNode.insertBefore(a.firstChild,s);
+      s.parentNode.removeChild(s);
+    });
+  };
+})();
+</script>
+<script>
+(function(){
+  // ---------- layer data ----------
+  var T={v:'<span class="tag t-v">✔ verified-current</span>',h:'<span class="tag t-h">⌛ historical</span>',u:'<span class="tag t-u">? unknown</span>',r:'<span class="tag t-r">➜ recommendation</span>'};
+  var L=[
+   {id:'ingress',name:'Ingress',st:'parallel',
+    f:{t:'Per-surface entry points: Slack and Google Chat jobs wrap the assistant; web, API, mobile and home chat each have a stream controller that feeds an SSE streamer.',c:['app/jobs/slack/agent_job.rb:3-7','app/jobs/google_chat/agent_job.rb:3','app/controllers/account/ai/chat/stream_controller.rb:6','app/controllers/api/v1/ai/chat_stream_controller.rb:8','app/controllers/mobile/v1/ai/chat_stream_controller.rb:10','app/controllers/account/ai/home_chat/stream_controller.rb:11'],tg:'v'},
+    s:{t:'Triggers create an Investigation and enqueue a job that starts a scheduler. A separate job still routes through the assistant-based Investigator.',c:['app/jobs/ai/sre/start_investigation_job.rb:38-42','app/jobs/ai/sre/investigation_job.rb:15,510','app/services/ai/agent/scheduler.rb:3'],tg:'v'},
+    n:'Which engine serves which trigger in production is not established.',nt:'u'},
+   {id:'identity',name:'Identity and tenant',st:'core',
+    f:{t:'Team is passed explicitly: gate takes <code>team:</code>, sessions belong to a team, tool allowlists resolve per team, facts reads are scoped per query.',c:['app/services/ai/agents/assistant.rb:112','app/models/ai/session.rb:27-29','app/services/ai/tool_access/allowlist.rb:4','app/services/ai/facts_query.rb:11-12','app/services/ai/tenant_isolation_error.rb:10'],tg:'v'},
+    s:{t:'Same convention: the execution carries a team and the toolbelt runs the same allowlist for it.',c:['app/services/ai/agent/sre/toolbelt.rb:25-26'],tg:'v'},
+    n:'Tenant is a convention passed by hand; no single request-context object was found in the code searched. Tenant scoping of context_notes is not established.',nt:'u'},
+   {id:'gateway',name:'Gateway and model client',st:'core',
+    f:{t:'<code>Ai::Client</code>: tier selection, PII scrubbing, Braintrust gateway, cross-provider fallback model.',c:['app/services/ai/client.rb:5-7','app/services/ai/client.rb:105','app/services/ai/client.rb:249,278'],tg:'v'},
+    s:{t:'V2 phases use <code>Ai::Agent::ModelGateway</code>, a RubyLLM::Chat subclass with its own 150s timeout, feature name <code>ai_sre_v2</code>, Braintrust headers, rate-limit retry, continuation recovery and native fallbacks. Only context triage and the narrator call <code>Ai::Client</code>.',c:['app/services/ai/agent/model_gateway.rb:5-30','app/services/ai/agent/model_gateway/rate_limit_retry.rb:3','app/services/ai/agent/model_gateway/native_fallbacks.rb','app/services/ai/sre/context_triage.rb:38','app/services/ai/sre/narrator.rb:80'],tg:'v'},
+    b:{t:'Both read model tiers from <code>config/ai/tiers.yml</code> (tiers include <code>sre_investigation</code>, <code>sre_rendering</code>).',c:['config/ai/tiers.yml:11-62','app/models/concerns/ai/model_configurable.rb:69'],tg:'v'}},
+   {id:'loop',name:'Agent loop',st:'parallel',
+    f:{t:'<code>Orchestrator</code> is a surface-agnostic loop with a 25 tool-call cap, a missing-field retry budget and confirmation checkpoints.',c:['app/services/ai/agents/orchestrator.rb:14,17','app/services/ai/confirmation_checkpoint.rb:21'],tg:'v'},
+    s:{t:'Declarative phases: known facts, triage (repeat up to 3), draft hypotheses, investigate each hypothesis (concurrency 6), score, attribute, challenge, verdict, discuss. Each phase runs as a job with a lease.',c:['app/services/ai/agent/sre.rb:10-25','app/jobs/ai/agent/phase_job.rb:11,13'],tg:'v'},
+    n:'This divergence is intentional and is the domain pack. Keep it. Variants under agent/sre (generic, progressive, mycelium, inquest, claude, dingdong, signal) exist; which are default per trigger is not established.',nt:'r'},
+   {id:'prompts',name:'Prompts',st:'core',
+    f:{t:'Three layers: shared guardrails, a per-surface formatting block, then rules and instructions, assembled from YAML; 55 entries in <code>config/ai/prompts</code>.',c:['app/services/ai/README.md:44-60','config/ai/guardrails.yml:13,87'],tg:'v'},
+    s:{t:'Investigator uses the YAML prompt <code>sre_investigation</code>; V2 phase instructions are Ruby classes under <code>agent/sre/*/instructions</code>.',c:['app/services/ai/sre/investigator.rb:14','app/services/ai/agent/sre/generic/instructions/measure_excursion.rb'],tg:'v'},
+    n:'Prompts have a shared mechanism, but V2 instruction text lives in code, so prose profiles cannot be swapped by config there.',nt:'v'},
+   {id:'tools',name:'Tools and MCP',st:'shared',
+    f:{t:'<code>Registry.for_context</code> filters by surface, runtime gate, MCP connection, access mode, ability and team allowlist.',c:['app/services/ai/tools/registry.rb:121-179','app/services/ai/tools/base.rb:225-236'],tg:'v'},
+    s:{t:'The toolbelt composes native, SRE-only, knowledge-graph, remote MCP and private-connect tools, then applies the same <code>Allowlist</code>.',c:['app/services/ai/agent/sre/toolbelt.rb:7-34'],tg:'v'},
+    b:{t:'Shared and healthy. Weak spot: <code>SURFACE_ALIASES</code> maps web, mobile, api and others onto <code>:general</code>, so exposure is inferred, not declared; new read tools stay invisible in web chat until added to <code>READ_ONLY_TOOLS</code>.',c:['app/services/ai/tools/base.rb:225-236','app/services/ai/features/web_chat.rb:31','docs/ai/adding-tools.md:100-104'],tg:'v'}},
+   {id:'context',name:'Context and memory',st:'parallel',
+    f:{t:'Prompt context is assembled and compacted per request.',c:['app/services/ai/context_manager.rb:30','app/services/ai/context_assembly.rb:3','app/services/ai/compaction.rb:3'],tg:'v'},
+    s:{t:'Evidence engine with archive and readback, an investigation memory, and phase-scoped context.',c:['app/services/ai/agent/sre/memory.rb:12','docs/ai-sre-continuous-investigation.md'],tg:'v'},
+    n:'Two context systems. Keep tenant-scoped, per-run memory in both; share only the interface.',nt:'r'},
+   {id:'state',name:'Workflow state and jobs',st:'parallel',
+    f:{t:'<code>Ai::Session</code> plus a Redis-based mutex around the Slack agent job.',c:['app/models/ai/session.rb:20','app/jobs/slack/agent_job.rb:3'],tg:'v'},
+    s:{t:'<code>Investigation</code> with <code>PhaseRun</code> rows: lease (1 hour), lease generation, recovery job, and an idempotency key on start.',c:['app/models/ai/sre/investigation.rb:3','app/models/ai/agent/phase_run.rb:57,73-78','app/jobs/ai/agent/phase_job.rb:20','app/services/ai/sre.rb:131'],tg:'v'},
+    n:'AI-SRE already has durable, resumable runs; the assistant does not need them for chat but would gain them for long capabilities.',nt:'r'}  ,
+   {id:'events',name:'Events and streams',st:'parallel',
+    f:{t:'A typed, surface-agnostic event vocabulary (text, thinking, tool start/result/progress, plan/task, status, error) consumed by the Slack streamer and an SSE streamer with a 15s heartbeat.',c:['app/services/ai/streaming_events.rb:9-28','app/services/slack/agent/streamer.rb:19','app/services/ai/agent/sse_streamer.rb:13,28'],tg:'v'},
+    s:{t:'Turbo Stream broadcasts into regions of the web thread, and a Slack stream that tees the live snapshot ("web is the system of record, Slack is a projection").',c:['app/services/ai/sre/run_broadcast.rb:13-15','app/services/ai/sre/slack_stream.rb:12'],tg:'v'},
+    n:'Mobile has its own near-identical SSE streamer; the file says a future cleanup can unify it. SRE code references <code>StreamingEvents</code> in 0 files.',nt:'v'},
+   {id:'surface',name:'Surface adapters',st:'parallel',
+    f:{t:'LLM embeds <code>%%%type:{json}%%%</code> sentinels; a registry maps (resource, surface) to a renderer; a formatter normalises Slack markdown. 16 renderer files.',c:['app/services/ai/resource_stream_filter.rb:9','app/services/ai/surface_renderer.rb:30,38','app/services/ai/surface_formatter.rb:21,37'],tg:'v'},
+    s:{t:'A <code>%%%sre_verdict:{json}%%%</code> sentinel (contract v3), then presentation and Slack projection classes plus Block Kit builders.',c:['app/services/ai/sre/render.rb:4,9','docs/ai-sre-design/CONTRACT.md:1,19','app/services/ai/sre/v2_presentation.rb:5','app/services/ai/sre/slack_projection.rb:31','app/builders/ai_sre/investigating_message.rb:12'],tg:'v'},
+    n:'Same idea twice: structured payload, per-surface render. This is the clearest unification candidate and matches the accepted KB direction.',nt:'r'},
+   {id:'flags',name:'Flags and gating',st:'parallel',
+    f:{t:'Per-surface <code>case</code> picks a different team column per surface; API, mobile and home add their own gating concerns with LaunchDarkly flags.',c:['app/services/ai/agents/assistant.rb:112-137','app/controllers/concerns/api_ai_chat_gating.rb:6-7','app/models/webhooks/incoming/slack_webhook.rb:310'],tg:'v'},
+    s:{t:'Own team column, a Flipper flag plus column for agents, and onboarding for the surface. Cost-limit mode is a LaunchDarkly variation.',c:['app/services/ai/sre.rb:32,38,44','app/jobs/ai/sre/start_investigation_job.rb:52'],tg:'v'},
+    n:'Three flag systems with precedence encoded in code. No single resolver or why-disabled API was found.',nt:'u'},
+   {id:'evals',name:'Evals, observability, cost',st:'core',
+    f:{t:'72 eval files (scorers, golden sets), Braintrust logging and feedback, cost ledger and credits.',c:['app/services/ai/eval/','app/services/ai/braintrust_logger.rb','app/services/ai/cost_ledger.rb:18','app/services/ai/inference_telemetry.rb'],tg:'v'},
+    s:{t:'89 AI-SRE eval files, V2 Braintrust headers, and an enforce/warn cost-limit check against monthly credit allowance.',c:['app/services/ai/sre/eval/','app/services/ai/agent/model_gateway.rb:13-16','app/jobs/ai/sre/start_investigation_job.rb:52-60'],tg:'v'},
+    n:'Shared Braintrust and credits; no common contract test that every capability must pass on every surface.',nt:'u'}
+  ];
+  var ST={shared:'Shared',core:'Core shared, forked on top',parallel:'Parallel'};
+  function esc(s){return s}
+  function cites(a){return (a||[]).map(function(c){return window.CL(c)}).join(' · ')}
+  var lanes=document.getElementById('lanes');
+  var out='<div class="head l">Layer</div><div class="head f">AI Foundation</div><div class="head s">AI-SRE</div>';
+  L.forEach(function(l,i){
+    var short=function(o){return o.t.replace(/<[^>]+>/g,'').split(/(?<=\.)\s/)[0]};
+    out+='<div class="layer"><div class="lab">'+(i+1)+'. '+l.name+'</div>';
+    if(l.st==='shared'){
+      out+='<button class="lbox span" data-i="'+i+'" aria-pressed="false"><span class="st">Shared by both</span>'+short(l.b)+'</button>';
+    }else{
+      out+='<button class="lbox f" data-i="'+i+'" aria-pressed="false"><span class="st">'+ST[l.st]+'</span>'+short(l.f)+'</button>';
+      out+='<button class="lbox s" data-i="'+i+'" aria-pressed="false"><span class="st">'+ST[l.st]+'</span>'+short(l.s)+'</button>';
+    }
+    out+='</div>';
+  });
+  lanes.innerHTML=out;
+  var detail=document.getElementById('detail');
+  function show(i){
+    var l=L[i];
+    var h='<h3>'+(i+1)+'. '+l.name+' · '+ST[l.st]+'</h3><div class="two">';
+    h+='<div class="col f"><b>AI Foundation</b> '+T[l.f.tg]+'<p>'+l.f.t+'</p><p>'+cites(l.f.c)+'</p></div>';
+    h+='<div class="col s"><b>AI-SRE</b> '+T[l.s.tg]+'<p>'+l.s.t+'</p><p>'+cites(l.s.c)+'</p></div>';
+    h+='</div>';
+    if(l.b)h+='<div class="col b" style="margin-top:10px;border-radius:10px;padding:10px;font-size:13.5px"><b>Shared</b> '+T[l.b.tg]+'<p>'+l.b.t+'</p><p>'+cites(l.b.c)+'</p></div>';
+    if(l.n)h+='<p style="margin-top:10px">'+T[l.nt]+' '+l.n+'</p>';
+    detail.innerHTML=h;
+    [].forEach.call(lanes.querySelectorAll('.lbox'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-i')==i?'true':'false')});
+  }
+  lanes.addEventListener('click',function(e){var b=e.target.closest('.lbox');if(b)show(+b.getAttribute('data-i'))});
+  show(0);
+  // evidence table
+  var tb=document.querySelector('#tbl-layers tbody'),rows='';
+  L.forEach(function(l,i){
+    rows+='<tr><td><b>'+(i+1)+'. '+l.name+'</b></td><td>'+T[l.f.tg]+' '+l.f.t+'<br>'+cites(l.f.c)+'</td><td>'+T[l.s.tg]+' '+l.s.t+'<br>'+cites(l.s.c)+(l.b?'<br><b>Shared:</b> '+l.b.t+'<br>'+cites(l.b.c):'')+(l.n?'<br>'+T[l.nt]+' '+l.n:'')+'</td><td>'+ST[l.st]+'</td></tr>';
+  });
+  tb.innerHTML=rows;
+
+  // ---------- charts ----------
+  function bars(id,data,cls){
+    var max=Math.max.apply(null,data.map(function(d){return d[1]}));
+    document.getElementById(id).innerHTML=data.map(function(d){
+      return '<div class="bar"><span>'+d[0]+'</span><div class="tr"><div class="fill '+(d[2]||cls||'')+'" style="width:'+Math.max(2,d[1]/max*100)+'%"></div></div><b>'+d[1]+'</b></div>';
+    }).join('');
+  }
+  bars('ctx',[['incident_channel',133],['general',131],['dm',128],['sre_investigation',18],['web',7]],'f');
+  bars('flags',[['LaunchDarkly keys (~)',121],['Team config columns',17],['Flipper flags',11]],'h');
+  bars('foot',[['ai/agent/ (runtime + AI-SRE variants)',637],['ai/sre/ (AI-SRE services)',496],['tools/',456],['ai/eval/',72],['ai/sre/eval/',89]],'');
+  var conv=[['Tools and MCP','shared'],['Identity and tenant','core'],['Gateway and model client','core'],['Prompts','core'],['Evals, observability, cost','core'],['Ingress','parallel'],['Agent loop','parallel'],['Context and memory','parallel'],['Workflow state and jobs','parallel'],['Events and streams','parallel'],['Surface adapters','parallel'],['Flags and gating','parallel']];
+  var cw={shared:100,core:50,parallel:12},cc={shared:'h',core:'',parallel:'s'};
+  document.getElementById('conv').innerHTML=conv.map(function(d){
+    return '<div class="bar"><span>'+d[0]+'</span><div class="tr"><div class="fill '+cc[d[1]]+'" style="width:'+cw[d[1]]+'%"></div></div><b style="font-size:11.5px">'+d[1]+'</b></div>';
+  }).join('');
+  var ad=[['StreamingEvents',0,9],['SurfaceRenderer',0,25],['SurfaceFormatter',0,4],['ResourceStreamFilter',0,8],['ConfirmationCheckpoint',0,8],['Ai::Client',11,37],['Credits / CostLedger',4,15],['Tools Registry / Allowlist',75,47],['FeatureFlag / Flipper',51,89]];
+  var am=Math.max.apply(null,ad.map(function(d){return Math.max(d[1],d[2])}));
+  document.getElementById('adopt').innerHTML=ad.map(function(d){
+    return '<div><b>'+d[0]+'</b></div><div><div class="tr"><div class="fill" style="background:var(--found);width:'+(d[2]/am*100)+'%"></div></div><div class="tr"><div class="fill" style="background:var(--sre);width:'+(d[1]/am*100)+'%"></div></div><div class="num">foundation '+d[2]+' · AI-SRE '+d[1]+'</div></div>';
+  }).join('');
+
+  // ---------- forks ----------
+  var G=[
+   ['Two model gateways','<code>Ai::Client</code> and <code>Ai::Agent::ModelGateway</code> each own timeouts, retries and Braintrust wiring. Fixes to one do not reach the other.','model_gateway.rb:5-30 · client.rb:105'],
+   ['Two event protocols (three transports)','Typed events feed SSE and Slack; AI-SRE uses Turbo broadcasts and a Slack tee; mobile duplicates the SSE streamer.','streaming_events.rb:9-28 · run_broadcast.rb:13 · mobile/agent/sse_streamer.rb:8-9'],
+   ['Two structured-output mechanisms','<code>%%%type:{json}%%%</code> with a renderer registry, and <code>%%%sre_verdict:{json}%%%</code> with presentation classes. Same idea, no shared envelope.','resource_stream_filter.rb:9 · render.rb:9'],
+   ['Approvals only on one side','Confirmation checkpoints are referenced by 8 foundation files and 0 AI-SRE files. Whether AI-SRE needs write approvals is not established; any write capability added there would need its own approval path today.','confirmation_checkpoint.rb:21 · tools/base.rb:326'],
+   ['Gating encoded per call site','Team columns, Flipper and LaunchDarkly, with per-surface precedence in <code>case</code> statements and concerns. No shared why-disabled answer.','assistant.rb:112-137 · ai/sre.rb:32-46'],
+   ['Surface exposure by inference','<code>SURFACE_ALIASES</code> collapses web, mobile and api to <code>:general</code>; web chat additionally needs an allowlist edit.','tools/base.rb:225-236 · web_chat.rb:31'],
+   ['Prose lives in two places','Surface formatting rules are in <code>guardrails.yml</code>; AI-SRE presentation text is Ruby code, so prose cannot be tuned per surface by config there.','guardrails.yml:87-163 · slack_projection.rb:31']
+  ];
+  document.getElementById('gapcards').innerHTML=G.map(function(g){
+    return '<div class="card gapc"><h3>'+g[0]+' '+T.v+'</h3><p style="font-size:13.5px">'+g[1]+'</p><p><span class="cite">'+g[2]+'</span></p></div>';
+  }).join('');
+
+  // ---------- sequence diagram ----------
+  var P=['Surface client','Ingress adapter','Policy resolver','Brain runtime (pack)','Model gateway','Tools','Event log','Renderer'];
+  var X0=70,DX=117,TOP=14,ROW=40,Y0=84;
+  var steps=[
+   [0,1,'send(message, Idempotency-Key)','c'],
+   [1,2,'resolve(RequestContext, surface, capability)','c'],
+   [2,1,'Decision {enabled, reasons[], approval}','r'],
+   ['n',1,3,'Fail closed: no decision, no run','warn'],
+   [1,3,'start(run_id, ctx)  — duplicate key returns same run','c'],
+   [3,4,'generate(tier, tools, ctx)','c'],
+   ['n',4,4,'Retry w/ backoff, then fallback tier','warn'],
+   [4,3,'stream deltas','r'],
+   [3,5,'call(tool, args) — re-check ability + approval','c'],
+   [5,3,'result | approval_required','r'],
+   [3,6,'append Event {seq, v:1, type}','c'],
+   [6,7,'events since seq','c'],
+   ['n',6,7,'Unknown v or part → text fallback','warn'],
+   [7,0,'card · Block Kit · text','r'],
+   ['n',0,1,'Reconnect: Last-Event-ID → replay from seq','warn'],
+   [0,3,'cancel(run_id) via adapter','c'],
+   [3,6,'Event {cancelled}  or  Event {error, retryable}','c']
+  ];
+  var rowsN=steps.length,H=Y0+rowsN*ROW+30,W=X0*2+DX*(P.length-1)+0;
+  var svg='<defs><marker id="sa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>';
+  P.forEach(function(p,i){
+    var x=X0+i*DX;
+    var cls=i===3?'bf':(i===2||i===4?'bh':'bx');
+    svg+='<rect x="'+(x-54)+'" y="'+TOP+'" width="108" height="46" rx="9" class="'+cls+'"/>';
+    var w=p.split(' ');var a=w.length>2?w.slice(0,2).join(' '):w[0];var b=w.length>2?w.slice(2).join(' '):w.slice(1).join(' ');
+    svg+='<text x="'+x+'" y="'+(TOP+20)+'" text-anchor="middle" class="t1">'+a+'</text><text x="'+x+'" y="'+(TOP+36)+'" text-anchor="middle" class="t1">'+b+'</text>';
+    svg+='<line x1="'+x+'" y1="'+(TOP+46)+'" x2="'+x+'" y2="'+(H-10)+'" class="life"/>';
+  });
+  var n=0;
+  steps.forEach(function(s,i){
+    var y=Y0+i*ROW;
+    if(s[0]==='n'){
+      var a=X0+Math.min(s[1],s[2])*DX,b=X0+Math.max(s[1],s[2])*DX;
+      var x1=a-52,wid=Math.max(b-a,0)+104;
+      if(s[1]===s[2]){x1=a-60;wid=120}
+      svg+='<rect x="'+x1+'" y="'+(y-14)+'" width="'+wid+'" height="28" rx="7" class="bg"/><text x="'+(x1+wid/2)+'" y="'+(y+4)+'" text-anchor="middle" class="t3" style="font-size:11px">'+s[3]+'</text>';
+      return;
+    }
+    n++;
+    var x1=X0+s[0]*DX,x2=X0+s[1]*DX,dir=x2>x1?1:-1;
+    var dash=s[3]==='r'?' stroke-dasharray="5 3"':'';
+    svg+='<line x1="'+x1+'" y1="'+y+'" x2="'+(x2-dir*3)+'" y2="'+y+'" class="ln"'+dash+' marker-end="url(#sa)"/>';
+    var mx=(x1+x2)/2;
+    svg+='<text x="'+mx+'" y="'+(y-6)+'" text-anchor="middle" class="t3" style="font-size:11px"><tspan style="font-weight:800;fill:var(--p)">'+n+'  </tspan>'+s[2]+'</text>';
+  });
+  var seq=document.getElementById('seq');
+  seq.setAttribute('viewBox','0 0 '+W+' '+H);
+  seq.innerHTML=svg;
+  seq.style.minWidth='900px';
+
+  // ---------- robustness cards ----------
+  var R=[
+   ['Streaming and reconnect','Today: SSE with a 15s heartbeat (<span class="cite">agent/sse_streamer.rb:13</span>). No Last-Event-ID or replay handling was found in the AI controllers and services searched.','u','Target: every Event has a <code>seq</code>; clients resume from the last one.'],
+   ['Cancellation','Today: cancel references exist in AI-SRE progressive phases; none found in the foundation chat paths searched.','u','Target: <code>cancel(run_id)</code> stops at the next checkpoint and emits a terminal event.'],
+   ['Retries and idempotency','Today: AI-SRE start takes an idempotency key (<span class="cite">ai/sre.rb:131</span>), phases use leases with generations (<span class="cite">phase_run.rb:57-78</span>); gateway retries live in the V2 modules.','v','Target: one idempotency key on every run start; one retry policy per gateway option.'],
+   ['Schema evolution','Today: AI-SRE verdict JSON is versioned (v3, <span class="cite">CONTRACT.md:1</span>); sentinels for foundation resources carry no version found in the code read.','u','Target: <code>v</code> on every envelope part; renderers ignore unknown fields and fall back to text.'],
+   ['Fallbacks','Today: cross-provider model fallback in <code>tiers.yml</code> and both gateways (<span class="cite">client.rb:249</span>, <span class="cite">native_fallbacks.rb</span>).','v','Target: add a renderer fallback (card → text) so a surface never shows an empty message.'],
+   ['Errors','Today: typed <code>ErrorEvent</code> mapped to an SSE frame (<span class="cite">agent/sse_streamer.rb:96</span>).','v','Target: errors carry <code>code</code> and <code>retryable</code>, rendered by each surface.']
+  ];
+  document.getElementById('robust').innerHTML=R.map(function(r){
+    return '<div class="card"><h3>'+r[0]+'</h3><p style="font-size:13.5px">'+T[r[2]]+' '+r[1]+'</p><p style="font-size:13.5px">'+T.r+' '+r[3]+'</p></div>';
+  }).join('');
+})();
+</script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  // ---------- conceptual policy resolver ----------
+  var CAPS={
+    'incident.summarize':{label:'Summarize an incident',risk:'none',surfaces:['web','mobile','slack','teams','api'],ability:'read Incident',def:true,ent:['acme','beta']},
+    'incident.set_status':{label:'Set incident status',risk:'high',surfaces:['web','mobile','slack','teams'],ability:'update Incident',def:false,ent:['acme','beta']},
+    'ai_sre.investigate':{label:'Investigate an alert (AI-SRE pack)',risk:'none',surfaces:['web','slack','api'],ability:'read Alert, read Incident',def:true,ent:['acme']}
+  };
+  var TEN={acme:{name:'Acme',plan:'Enterprise',int:['slack','teams']},beta:{name:'Beta',plan:'Pro',int:['slack']},gamma:{name:'Gamma',plan:'Starter',int:[]}};
+  var SURF=['web','mobile','slack','teams','api'],SN={web:'Web',mobile:'Mobile',slack:'Slack',teams:'Teams',api:'API'};
+  var CAN_ASK={web:1,mobile:1,slack:1,teams:1,api:0},INTEG={slack:'slack',teams:'teams'};
+  var D={cap:'incident.set_status',ten:'acme',surf:'slack',kill:false,ovr:'inherit',tdef:'inherit',flag:'in',perm:true};
+  var S=JSON.parse(JSON.stringify(D));
+
+  function resolve(cid,surf,isCell){
+    var c=CAPS[cid],t=TEN[S.ten],isCap=cid===S.cap,rows=[];
+    var o=isCell?S.ovr:'inherit',td=isCap?S.tdef:'inherit',cd=c.def?'on':'off';
+    rows.push({n:1,g:'c',name:'Platform kill switch',st:S.kill?'fail':'pass',short:'kill switch',msg:S.kill?'Engaged. Absolute: nothing below can re-enable it.':'Not engaged.'});
+    var ent=c.ent.indexOf(S.ten)>=0,integ=!INTEG[surf]||t.int.indexOf(INTEG[surf])>=0;
+    rows.push({n:2,g:'c',name:'Tenant entitlement',st:(ent&&integ)?'pass':'fail',short:!ent?'not entitled':'no '+SN[surf]+' link',
+      msg:!ent?t.name+' ('+t.plan+') is not entitled to this capability. Absolute.':(!integ?SN[surf]+' is not connected for '+t.name+'. Absolute.':'Entitled'+(INTEG[surf]?'; '+SN[surf]+' connected.':'; no integration needed.'))});
+    var win=o!=='inherit'?3:(td!=='inherit'?4:5),val=win===3?o:(win===4?td:cd);
+    [[3,'Tenant × surface override',o],[4,'Tenant default',td],[5,'Capability default',cd]].forEach(function(r){
+      var isWin=r[0]===win,set=r[2]!=='inherit';
+      rows.push({n:r[0],g:'c',name:r[1],st:isWin?(val==='on'?'pass':'fail'):'skip',short:'config off',
+        msg:(set?'Set to '+r[2]:'Not set')+(isWin?'. Wins: first set value, most specific first.':(set?'. Shadowed by a more specific value.':'.'))});
+    });
+    rows.push({n:6,g:'c',name:'Rollout flag (can only narrow)',st:S.flag==='in'?'pass':'fail',short:S.flag==='err'?'flag unreadable':'not in rollout',
+      msg:S.flag==='in'?'In cohort.':(S.flag==='out'?'Not in cohort.':'Flag source unreadable: fail closed, treated as off.')});
+    var decl=c.surfaces.indexOf(surf)>=0;
+    rows.push({n:7,g:'h',name:'Declared for this surface',st:decl?'pass':'fail',short:'not declared',msg:decl?'Manifest lists '+SN[surf]+'.':'Manifest does not list '+SN[surf]+'.'});
+    rows.push({n:8,g:'h',name:'User permission',st:S.perm?'pass':'fail',short:'no permission',msg:(S.perm?'Holds: ':'Missing: ')+c.ability+'. Checked on every call; no flag relaxes it.'});
+    var ap='auto',apst='pass',apmsg='Not required (write_risk none).';
+    if(c.risk==='high'){ if(CAN_ASK[surf]){ap='required';apmsg='Required before every fresh call (write_risk high). No flag relaxes it.'}else{apst='fail';apmsg='Approval is required but '+SN[surf]+' cannot ask for it.'} }
+    rows.push({n:9,g:'h',name:'Approval requirement',st:apst,short:'cannot approve',msg:apmsg});
+    rows.push({n:10,g:'h',name:'Tenant isolation',st:'pass',short:'',msg:'Run scoped to '+t.name+'. No cross-tenant memory.'});
+    var fails=rows.filter(function(r){return r.st==='fail'});
+    return {rows:rows,on:fails.length===0,approval:ap,fails:fails,cfgOn:rows.filter(function(r){return r.g==='c'&&r.st==='fail'}).length===0};
+  }
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+  function renderOut(){
+    var r=resolve(S.cap,S.surf,true),c=CAPS[S.cap],h='';
+    h+='<div class="verdict '+(r.on?'on':'off')+'" role="status"><span>'+(r.on?'ENABLED':'DISABLED')+'</span>';
+    h+='<span class="pill">'+SN[S.surf]+' · '+TEN[S.ten].name+'</span>';
+    if(r.on)h+='<span class="pill">approval: '+r.approval+'</span>';
+    h+='<small>'+esc(c.label)+' · '+(r.on?'every tier passed':r.fails.length+' tier'+(r.fails.length>1?'s':'')+' said no: '+r.fails.map(function(f){return f.name}).join(', '))+'</small></div>';
+    var row=function(x){return '<div class="rr '+(x.st==='fail'?'fail':'')+'"><span class="n">'+x.n+'</span><span class="s '+x.st+'">'+x.st.toUpperCase()+'</span><span><b>'+x.name+'</b><br><span class="muted">'+esc(x.msg)+'</span></span></div>'};
+    h+='<div class="grp">Config tiers · deny at 1–2 is absolute · then most specific wins</div>'+r.rows.filter(function(x){return x.g==='c'}).map(row).join('');
+    h+='<div class="grp hard">Hard gates · no flag can relax these</div>'+r.rows.filter(function(x){return x.g==='h'}).map(row).join('');
+    var hard=r.fails.filter(function(f){return f.g==='h'});
+    if(r.cfgOn&&hard.length)h+='<div class="note-b"><b>Every flag says on, and it is still disabled.</b> '+hard.map(function(f){return f.name}).join(' and ')+' is a hard gate; config cannot override it.</div>';
+    else if(r.on&&r.approval==='required')h+='<div class="note-b"><b>Enabled, but not unattended.</b> The flag turned the capability on; approval is still required for each fresh call.</div>';
+    else if(!r.on&&!r.cfgOn)h+='<div class="note-b">Fix the first failing config tier, then re-check the hard gates: enabling one does not skip the other.</div>';
+    $('pg-out').innerHTML=h;
+  }
+  function renderMx(){
+    var h='<span></span>'+SURF.map(function(s){return '<span class="h">'+SN[s]+'</span>'}).join('');
+    Object.keys(CAPS).forEach(function(cid){
+      h+='<span class="rl2">'+cid+'</span>';
+      SURF.forEach(function(s){
+        var r=resolve(cid,s,cid===S.cap&&s===S.surf),cls=r.on?(r.approval==='required'?'ap':'on'):'off';
+        var lab=r.on?(r.approval==='required'?'ON<br>+ approval':'ON'):'OFF<br>'+(r.fails[0]?r.fails[0].short:'');
+        h+='<button type="button" class="cell '+cls+(cid===S.cap&&s===S.surf?' sel':'')+'" data-c="'+cid+'" data-s="'+s+'" aria-label="'+cid+' on '+SN[s]+': '+(r.on?'enabled':'disabled')+'"><b>'+lab.split('<br>')[0]+'</b>'+(lab.split('<br>')[1]||'')+'</button>';
+      });
+    });
+    $('pg-mx').innerHTML=h;
+  }
+  function renderCfg(){
+    var t=S.ten,y='# conceptual capabilities.yml (not in the repo today)\nplatform:\n  kill_switch: '+S.kill+'\ntenants:\n  '+t+':\n    '+S.cap+':\n      default: '+(S.tdef==='inherit'?'inherit   # capability default: '+(CAPS[S.cap].def?'on':'off'):S.tdef)+'\n';
+    y+=S.ovr==='inherit'?'      surfaces: {}\n':'      surfaces:\n        '+S.surf+': '+S.ovr+'\n';
+    y+='rollout:\n  '+S.cap+': '+(S.flag==='in'?'in-cohort':(S.flag==='out'?'not-in-cohort':'unreadable  # fails closed'))+'\n';
+    y+='# not config: abilities, write_risk and approval live in the capability manifest\n';
+    $('pg-cfg').textContent=y;
+  }
+  function syncControls(){
+    $('pg-cap').value=S.cap;$('pg-ten').value=S.ten;$('pg-ovr').value=S.ovr;$('pg-tdef').value=S.tdef;$('pg-flag').value=S.flag;$('pg-kill').checked=S.kill;$('pg-perm').checked=S.perm;
+    [].forEach.call($('pg-surf').children,function(b){b.setAttribute('aria-pressed',b.getAttribute('data-s')===S.surf?'true':'false')});
+  }
+  function all(){syncControls();renderOut();renderMx();renderCfg()}
+  $('pg-cap').innerHTML=Object.keys(CAPS).map(function(k){return '<option value="'+k+'">'+k+' · '+CAPS[k].label+'</option>'}).join('');
+  $('pg-ten').innerHTML=Object.keys(TEN).map(function(k){return '<option value="'+k+'">'+TEN[k].name+' · '+TEN[k].plan+' · '+(TEN[k].int.length?TEN[k].int.join(' + ')+' connected':'no chat integrations')+'</option>'}).join('');
+  $('pg-surf').innerHTML=SURF.map(function(s){return '<button type="button" data-s="'+s+'" aria-pressed="false">'+SN[s]+'</button>'}).join('');
+  $('pg-surf').addEventListener('click',function(e){var b=e.target.closest('button');if(b){S.surf=b.getAttribute('data-s');all()}});
+  $('pg-cap').addEventListener('change',function(e){S.cap=e.target.value;S.ovr='inherit';S.tdef='inherit';all()});
+  $('pg-ten').addEventListener('change',function(e){S.ten=e.target.value;all()});
+  $('pg-ovr').addEventListener('change',function(e){S.ovr=e.target.value;all()});
+  $('pg-tdef').addEventListener('change',function(e){S.tdef=e.target.value;all()});
+  $('pg-flag').addEventListener('change',function(e){S.flag=e.target.value;all()});
+  $('pg-kill').addEventListener('change',function(e){S.kill=e.target.checked;all()});
+  $('pg-perm').addEventListener('change',function(e){S.perm=e.target.checked;all()});
+  $('pg-all').addEventListener('click',function(){S.kill=false;S.ovr='on';S.tdef='on';S.flag='in';all()});
+  $('pg-reset').addEventListener('click',function(){S=JSON.parse(JSON.stringify(D));all()});
+  $('pg-mx').addEventListener('click',function(e){var b=e.target.closest('.cell');if(b){S.cap=b.getAttribute('data-c');S.surf=b.getAttribute('data-s');S.ovr='inherit';S.tdef='inherit';all()}});
+  all();
+
+  // ---------- one payload, three renderers ----------
+  var PARTS=[
+    {type:'heading',text:'INC-1042 · API latency spike',severity:'SEV2'},
+    {type:'facts',items:[['Status','Investigating'],['Commander','A. Rivera'],['Started','14:02 UTC'],['Impact','Checkout p95 +900 ms']]},
+    {type:'bullets',title:'What we know',items:['Deploy 4821 finished at 13:58 UTC','Error rate on /checkout tripled after it','No database alerts firing']},
+    {type:'approval',label:'Set status to Mitigated',capability:'incident.set_status'}
+  ];
+  var CHART={type:'chart',v:2,fallback:'Checkout p95 latency rose from 300 ms to 1.2 s between 14:00 and 14:10 UTC.'};
+  var KNOWN={heading:1,facts:1,bullets:1,approval:1};
+  function parts(){var p=PARTS.slice();if($('pg-v2').checked)p.splice(3,0,CHART);return p}
+  function env(){return {v:1,capability:'incident.summarize',run:'run_demo',parts:parts().map(function(p){return p.type==='facts'?{type:'facts',items:p.items.map(function(i){return {k:i[0],v:i[1]}})}:p})}}
+  function web(ps){return ps.map(function(p){
+    if(!KNOWN[p.type])return '<div class="wcard"><em class="muted">Shown as text:</em> '+esc(p.fallback)+'</div>';
+    if(p.type==='heading')return '<div class="wcard"><div class="wh"><span class="sev">'+p.severity+'</span><b>'+esc(p.text)+'</b></div></div>';
+    if(p.type==='facts')return '<div class="wcard"><div class="wfacts">'+p.items.map(function(i){return '<div><small>'+i[0]+'</small>'+esc(i[1])+'</div>'}).join('')+'</div></div>';
+    if(p.type==='bullets')return '<div class="wcard"><b>'+p.title+'</b><ul style="margin:.3em 0;padding-left:1.1em">'+p.items.map(function(i){return '<li>'+esc(i)+'</li>'}).join('')+'</ul></div>';
+    return '<div class="wcard"><b>Approval needed</b><br><span class="muted">Requires the incident commander.</span><br><span class="wbtn">Request approval: '+esc(p.label)+'</span></div>';
+  }).join('')}
+  function slackBlocks(ps){var b=[];ps.forEach(function(p){
+    if(!KNOWN[p.type]){b.push({type:'context',elements:[{type:'mrkdwn',text:'_Shown as text:_ '+p.fallback}]});return}
+    if(p.type==='heading')b.push({type:'header',text:{type:'plain_text',text:p.severity+' · '+p.text}});
+    if(p.type==='facts')b.push({type:'section',fields:p.items.map(function(i){return {type:'mrkdwn',text:'*'+i[0]+'*\n'+i[1]}})});
+    if(p.type==='bullets')b.push({type:'section',text:{type:'mrkdwn',text:'*'+p.title+'*\n'+p.items.map(function(i){return '• '+i}).join('\n')}});
+    if(p.type==='approval'){b.push({type:'divider'});b.push({type:'actions',elements:[{type:'button',text:{type:'plain_text',text:'Request approval'},action_id:'approve:'+p.capability}]});b.push({type:'context',elements:[{type:'mrkdwn',text:p.label+' · approval required'}]})}
+  });return b}
+  function slackHtml(bl){return '<div class="slk"><div class="app">Rootly<span>APP</span></div>'+bl.map(function(b){
+    if(b.type==='header')return '<div class="h">'+esc(b.text.text)+'</div>';
+    if(b.type==='section'&&b.fields)return '<div class="fl">'+b.fields.map(function(f){var s=f.text.split('\n');return '<div><small>'+esc(s[0].replace(/\*/g,''))+'</small>'+esc(s[1])+'</div>'}).join('')+'</div>';
+    if(b.type==='section'){var s=b.text.text.split('\n');return '<div><b>'+esc(s[0].replace(/\*/g,''))+'</b><ul>'+s.slice(1).map(function(l){return '<li>'+esc(l.replace('• ',''))+'</li>'}).join('')+'</ul></div>'}
+    if(b.type==='divider')return '<hr>';
+    if(b.type==='actions')return '<span class="sb">'+esc(b.elements[0].text.text)+'</span>';
+    return '<div class="cx">'+esc(b.elements[0].text.replace(/_/g,''))+'</div>';
+  }).join('')+'</div>'}
+  function text(ps){return ps.map(function(p){
+    if(!KNOWN[p.type])return p.fallback;
+    if(p.type==='heading')return p.severity+' '+p.text;
+    if(p.type==='facts')return p.items.map(function(i){return i[0]+': '+i[1]}).join('\n');
+    if(p.type==='bullets')return p.title+'\n'+p.items.map(function(i){return '- '+i}).join('\n');
+    return 'Approval required: '+p.label+' (reply to confirm)';
+  }).join('\n\n')}
+  function renderPayload(){
+    var ps=parts(),bl=slackBlocks(ps);
+    $('pl-json').textContent=JSON.stringify(env(),null,1).replace(/\n\s+/g,function(m){return m}).slice(0,2400);
+    $('pl-web').innerHTML=web(ps);$('pl-slack').innerHTML=slackHtml(bl);$('pl-bk').textContent=JSON.stringify(bl,null,2);$('pl-txt').textContent=text(ps);
+  }
+  $('pg-v2').addEventListener('change',renderPayload);renderPayload();
+
+  // ---------- recipe tabs ----------
+  function tab(w){
+    var cap=w==='cap';
+    $('tab-cap').setAttribute('aria-selected',cap);$('tab-surf').setAttribute('aria-selected',!cap);
+    $('rec-cap').hidden=!cap;$('rec-surf').hidden=cap;
+  }
+  $('tab-cap').addEventListener('click',function(){tab('cap')});$('tab-surf').addEventListener('click',function(){tab('surf')});
+})();
+</script>
+<script>window.CLALL(document);</script>
